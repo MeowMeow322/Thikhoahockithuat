@@ -2,36 +2,61 @@ html {
   scroll-behavior: smooth;
 }
 
+html, * {
+  scrollbar-width: thin;
+  scrollbar-color: #c8bfb0 transparent;
+}
+
+html.dark, html.dark * {
+  scrollbar-color: #362e3d #0e0e0e;
+}
+
+::selection {
+  background-color: #151510;
+  color: #f5efe2;
+}
+
+html.dark ::selection {
+  background-color: rgba(156, 123, 224, 0.35);
+  color: #f5efe2;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8f9fa;
+  background: transparent;
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #171717;
+html.dark::-webkit-scrollbar-track,
+html.dark ::-webkit-scrollbar-track {
+  background: #0e0e0e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #dadce0;
-  border-radius: 3px;
+  background: #c8bfb0;
+  border-radius: 9999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #5f6368;
+::-webkit-scrollbar-thumb:hover {
+  background: #a59b8b;
+}
+
+html.dark::-webkit-scrollbar-thumb,
+html.dark ::-webkit-scrollbar-thumb {
+  background: #362e3d;
 }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-6px); }
-  40%, 80% { transform: translateX(6px); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
 }
 
 .shake-input {
-  animation: shake 0.3s ease-in-out;
+  animation: shake 0.28s ease-in-out;
 }
 
 button, a, input, select {

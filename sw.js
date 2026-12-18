@@ -1,6 +1,6 @@
-const CACHE = 'mindart-v83';
-const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png'];
-const SKIP = /youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com|\/sounds\/|\.mp3(\?|$)|mandalas_data\.js(\?|$)/;
+const CACHE = 'mindart-v107';
+const CORE = ['./', './index.html', './wasm_status.js', './bg-calm-dark.jpg', './bg-calm-light.jpg', './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png'];
+const SKIP = /youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com|cloudfront\.net|\/sounds\/|\.(mp3|mp4)(\?|$)|mandalas_data\.js(\?|$)/;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
