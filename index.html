@@ -1491,11 +1491,6 @@
       border: 1px solid var(--iuh-border) !important;
       box-shadow: none !important;
     }
-    @media (min-width: 1024px) {
-      #screen-canvas div:has(> #art-canvas) {
-        max-height: calc(100dvh - 17rem);
-      }
-    }
     #art-canvas {
       display: block;
     }
@@ -4528,6 +4523,7 @@
     let currentTool = 'brush';
 
     let canvas, ctx;
+    let masterCanvas = null;
     let isDrawing = false;
     let currentColor = '#1f5c4a';
     let strokeCount = 0;
@@ -5358,21 +5354,41 @@
       document.getElementById('screen-dass-result')?.classList.remove('hidden');
     }
 
+    function syncCanvasMaster() {
+      if (!canvas || !canvas.width || !canvas.height || activeArtMode === 'coloring') return;
+      if (!masterCanvas) masterCanvas = document.createElement('canvas');
+      masterCanvas.width = canvas.width;
+      masterCanvas.height = canvas.height;
+      const mctx = masterCanvas.getContext('2d');
+      mctx.globalAlpha = 1;
+      mctx.shadowBlur = 0;
+      mctx.drawImage(canvas, 0, 0);
+    }
+    window.__syncCanvasMaster = syncCanvasMaster;
+
     function getCanvasAvailBox(container) {
       const parent = container.parentElement;
       const pStyle = parent ? getComputedStyle(parent) : null;
       const padX = pStyle ? (parseFloat(pStyle.paddingLeft) || 0) + (parseFloat(pStyle.paddingRight) || 0) : 0;
-      const padBottom = pStyle ? (parseFloat(pStyle.paddingBottom) || 0) : 0;
-      const maxW = Math.max(240, (parent ? parent.clientWidth - padX : window.innerWidth - 48));
-      const cTop = Math.max(0, container.getBoundingClientRect().top);
+      const cardPadY = pStyle ? (parseFloat(pStyle.paddingTop) || 0) + (parseFloat(pStyle.paddingBottom) || 0) : 0;
+      const maxW = Math.max(240, Math.floor(parent ? parent.clientWidth - padX : window.innerWidth - 48));
+      const vh = window.innerHeight;
+      const headerEl = document.querySelector('header');
       const footerEl = document.querySelector('footer');
-      const fRect = footerEl ? footerEl.getBoundingClientRect() : null;
-      const footerH = fRect && fRect.height > 0 ? fRect.height : 48;
-      const bottomLimit = Math.min(window.innerHeight - footerH, fRect && fRect.top > 200 ? fRect.top : window.innerHeight - footerH);
-      const availFromTop = cTop > 0 ? (bottomLimit - cTop - padBottom - 16) : (window.innerHeight - 280);
-      const baseH = Math.max(260, Math.min(window.innerHeight - 260, availFromTop));
-      const cssMaxH = parseFloat(getComputedStyle(container).maxHeight);
-      const maxH = Number.isFinite(cssMaxH) && cssMaxH > 0 ? Math.min(baseH, cssMaxH) : baseH;
+      const mainEl = document.querySelector('main');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 56;
+      const footerH = footerEl ? footerEl.getBoundingClientRect().height : 44;
+      const mStyle = mainEl ? getComputedStyle(mainEl) : null;
+      const mainPadY = mStyle ? (parseFloat(mStyle.paddingTop) || 0) + (parseFloat(mStyle.paddingBottom) || 0) : 24;
+      let chromeH = 0;
+      ['canvas-top-bar', 'canvas-draw-bar', 'canvas-extra-drawer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none') return;
+        chromeH += el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      });
+      const maxH = Math.max(240, Math.floor(vh - headerH - footerH - mainPadY - cardPadY - chromeH - 14));
       return { maxW, maxH };
     }
 
@@ -5381,52 +5397,116 @@
       const wide = window.innerWidth >= 1024;
       if (wide) {
         const { maxW, maxH } = getCanvasAvailBox(container);
-        const bw = constrain ? maxW : (parseFloat(container.dataset.bw) || maxW);
-        const bh = constrain ? maxH : (parseFloat(container.dataset.bh) || maxH);
-        const sc = Math.min(bw / (canvas.width || 1), bh / (canvas.height || 1));
         container.style.flex = 'none';
         container.style.minHeight = '';
         container.style.aspectRatio = '';
+        container.style.width = '100%';
         container.style.maxWidth = '100%';
-        container.style.width = Math.round(canvas.width * sc) + 'px';
-        container.style.height = Math.round(canvas.height * sc) + 'px';
+        container.style.height = Math.round(maxH) + 'px';
+        if (activeArtMode === 'coloring') {
+          container.style.display = 'flex';
+          container.style.alignItems = 'center';
+          container.style.justifyContent = 'center';
+          container.style.background = '#ffffff';
+          const sc = Math.min(maxW / (canvas.width || 1), maxH / (canvas.height || 1));
+          canvas.style.width = Math.round(canvas.width * sc) + 'px';
+          canvas.style.height = Math.round(canvas.height * sc) + 'px';
+        } else {
+          container.style.display = '';
+          container.style.alignItems = '';
+          container.style.justifyContent = '';
+          container.style.background = '';
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+        }
       } else {
         container.style.flex = '';
         container.style.minHeight = '';
+        container.style.display = '';
+        container.style.alignItems = '';
+        container.style.justifyContent = '';
+        container.style.background = '';
         container.style.width = '100%';
         container.style.maxWidth = '100%';
         container.style.height = '';
         container.style.aspectRatio = `${canvas.width} / ${canvas.height}`;
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
       }
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
     }
 
     function refitCanvas() {
       const sc = document.getElementById('screen-canvas');
-      if (!canvas || !sc || sc.classList.contains('hidden')) return;
+      if (!canvas || !ctx || !sc || sc.classList.contains('hidden')) return;
+      const container = canvas.parentElement;
       if (window.innerWidth < 1024) {
         fitCanvasDisplaySize(false);
         return;
       }
-      if (strokeCount === 0 && activeArtMode !== 'coloring') { initCanvas(); return; }
-      fitCanvasDisplaySize(true);
+      if (activeArtMode === 'coloring') {
+        fitCanvasDisplaySize(true);
+        return;
+      }
+      const { maxW, maxH } = getCanvasAvailBox(container);
+      const dpr = Math.max(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(maxW * dpr);
+      const targetH = Math.round(maxH * dpr);
+      container.style.flex = 'none';
+      container.style.minHeight = '';
+      container.style.aspectRatio = '';
+      container.style.display = '';
+      container.style.alignItems = '';
+      container.style.justifyContent = '';
+      container.style.background = '';
+      container.style.width = '100%';
+      container.style.maxWidth = '100%';
+      container.style.height = Math.round(maxH) + 'px';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      if (Math.abs(canvas.width - targetW) > 1 || Math.abs(canvas.height - targetH) > 1) {
+        let src = null;
+        if (strokeCount > 0 && masterCanvas && masterCanvas.width > 0 && masterCanvas.height > 0) {
+          src = masterCanvas;
+        } else if (canvas.width > 0 && canvas.height > 0) {
+          src = document.createElement('canvas');
+          src.width = canvas.width;
+          src.height = canvas.height;
+          src.getContext('2d').drawImage(canvas, 0, 0);
+        }
+        canvas.width = targetW;
+        canvas.height = targetH;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+        if (src && src.width > 0 && src.height > 0) {
+          const scale = Math.min(1, targetW / src.width, targetH / src.height);
+          const dw = Math.round(src.width * scale);
+          const dh = Math.round(src.height * scale);
+          const dx = Math.round((targetW - dw) / 2);
+          const dy = Math.round((targetH - dh) / 2);
+          ctx.drawImage(src, 0, 0, src.width, src.height, dx, dy, dw, dh);
+        }
+      }
     }
 
-    let refitTimer = null;
-    window.addEventListener('resize', () => {
+    let refitTimer1 = null, refitTimer2 = null;
+    function scheduleRefitCanvas() {
       if (window.innerWidth < 1024 && canvas && canvas.parentElement) {
         canvas.parentElement.style.width = '100%';
         canvas.parentElement.style.maxWidth = '100%';
         canvas.parentElement.style.height = '';
       }
-      clearTimeout(refitTimer);
-      refitTimer = setTimeout(refitCanvas, 120);
-    });
-    document.addEventListener('fullscreenchange', () => {
-      clearTimeout(refitTimer);
-      refitTimer = setTimeout(refitCanvas, 120);
-    });
+      requestAnimationFrame(refitCanvas);
+      clearTimeout(refitTimer1);
+      clearTimeout(refitTimer2);
+      refitTimer1 = setTimeout(refitCanvas, 120);
+      refitTimer2 = setTimeout(refitCanvas, 260);
+    }
+    window.addEventListener('resize', scheduleRefitCanvas);
+    document.addEventListener('fullscreenchange', scheduleRefitCanvas);
 
     function initCanvas() {
       canvas = document.getElementById('art-canvas');
@@ -5513,6 +5593,7 @@
         loadCORSImage();
       }
       strokeCount = 0;
+      syncCanvasMaster();
       updateAI();
     }
 
@@ -5638,6 +5719,7 @@
         const fillColor = currentTool === 'eraser' ? { r: 255, g: 255, b: 255 } : hexToRgb(currentColor);
         floodFill(Math.round(pos.x), Math.round(pos.y), fillColor);
         strokeCount++;
+        syncCanvasMaster();
         updateAI();
         return;
       }
@@ -5657,6 +5739,7 @@
       if (!window.__artSessionStart) window.__artSessionStart = Date.now();
       if (window.__symStart) window.__symStart(pos);
       strokeCount++;
+      syncCanvasMaster();
       updateAI();
     }
 
@@ -5774,6 +5857,7 @@
         window.__trameLast = null;
         window.__drawPrev = null;
         window.__drawMid = null;
+        syncCanvasMaster();
       }
     }
 
@@ -6340,7 +6424,7 @@
       handBtn.classList.toggle('dark:ring-[#8ab4f8]', hand);
     }
     const local = (cx, cy) => { const r = frame.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };
-    window.__brushScale = () => (cv.width / (frame.clientWidth || 1)) / (window.devicePixelRatio || 1) / z;
+    window.__brushScale = () => (cv.width / (cv.getBoundingClientRect().width || frame.clientWidth || 1)) / (window.devicePixelRatio || 1);
 
     bar.addEventListener('click', e => {
       const t = e.target.closest('[data-z]'); if (!t) return;
@@ -8803,7 +8887,7 @@
     var cv = document.getElementById('screen-canvas'); if (!cv) return; dockBuilt = true;
     var st = document.createElement('style');
     st.textContent = '#aid-input,#ai-input{min-height:2.5rem}#ai-side-panel{height:28rem}@media (min-width:768px) and (max-width:1023px){#screen-canvas{flex-wrap:wrap}#ai-side-panel{flex-basis:100%}}' +
-      '@media (min-width:1024px){main:has(#screen-canvas:not(.hidden)){max-width:76rem}#screen-canvas{flex:1 1 0;min-height:30rem;margin-block:0}#ai-side-panel{order:-1;width:20rem;flex:0 0 20rem;height:auto;min-height:28rem}}';
+      '@media (min-width:1024px){main:has(#screen-canvas:not(.hidden)){max-width:min(94vw,86rem)}#screen-canvas{flex:0 0 auto;min-height:0;margin-block:auto}#ai-side-panel{order:-1;width:20rem;flex:0 0 20rem;height:auto;min-height:28rem}}';
     document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'ai-side-panel'; d.className = 'hidden relative order-last w-full shrink-0';
     d.innerHTML = '<div class="lg-surface absolute inset-0 flex flex-col overflow-hidden rounded-3xl shadow-xl border border-teal-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200">' +
@@ -10515,8 +10599,11 @@
     var cv = D.getElementById('art-canvas');
     if (!cv || !cv.width || !cv.height) return;
     try {
-      var x = cv.getContext('2d');
-      undoStack.push(x.getImageData(0, 0, cv.width, cv.height));
+      var off = D.createElement('canvas');
+      off.width = cv.width;
+      off.height = cv.height;
+      off.getContext('2d').drawImage(cv, 0, 0);
+      undoStack.push(off);
       if (undoStack.length > 20) undoStack.shift();
     } catch (_) {}
   }
@@ -10524,8 +10611,25 @@
     var cv = D.getElementById('art-canvas');
     if (!cv || !undoStack.length) return;
     try {
-      var img = undoStack.pop();
-      cv.getContext('2d').putImageData(img, 0, 0);
+      var off = undoStack.pop();
+      var x = cv.getContext('2d');
+      x.save();
+      x.globalAlpha = 1;
+      x.shadowBlur = 0;
+      x.fillStyle = '#ffffff';
+      x.fillRect(0, 0, cv.width, cv.height);
+      if (off.width === cv.width && off.height === cv.height) {
+        x.drawImage(off, 0, 0);
+      } else {
+        var sc = Math.min(1, cv.width / (off.width || 1), cv.height / (off.height || 1));
+        var dw = Math.round(off.width * sc);
+        var dh = Math.round(off.height * sc);
+        var dx = Math.round((cv.width - dw) / 2);
+        var dy = Math.round((cv.height - dh) / 2);
+        x.drawImage(off, 0, 0, off.width, off.height, dx, dy, dw, dh);
+      }
+      x.restore();
+      if (typeof window.__syncCanvasMaster === 'function') window.__syncCanvasMaster();
     } catch (_) {}
   }
   function setup() {
@@ -10704,6 +10808,7 @@
         cx2.lineTo(last.x, last.y);
         cx2.stroke();
         cx2.restore();
+        if (typeof window.__syncCanvasMaster === 'function') window.__syncCanvasMaster();
         var isEn = !!(window.__lang && window.__lang() === 'en');
         var msg = isEn
           ? 'Look at this curve from different angles—what does it remind you of? Add your own lines to turn it into anything you imagine.'
@@ -10752,6 +10857,7 @@
           } else {
             cx2.restore();
             disBusy = false;
+            if (typeof window.__syncCanvasMaster === 'function') window.__syncCanvasMaster();
             var isEn = !!(window.__lang && window.__lang() === 'en');
             var msg = isEn
               ? 'The lines have dissolved away. Take a slow breath and let your mind rest.'
