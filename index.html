@@ -220,7 +220,11 @@
       background-color: transparent !important;
     }
     html:not(.dark):not([data-user-bg="1"]):not([data-hc="1"]):not([data-canvas-active="1"]) body {
-      background-image: radial-gradient(circle at 16% 12%, rgba(196, 172, 245, 0.36), transparent 46%), radial-gradient(circle at 84% 16%, rgba(255, 194, 222, 0.34), transparent 48%), radial-gradient(circle at 78% 84%, rgba(255, 216, 168, 0.30), transparent 52%) !important;
+      background-color: #e6e4e0 !important;
+      background-image:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.72) 0%, rgba(182, 186, 194, 0.24) 11%, rgba(255, 255, 255, 0.68) 21%, rgba(164, 170, 180, 0.28) 33%, rgba(255, 255, 255, 0.74) 44%, rgba(176, 180, 188, 0.24) 56%, rgba(255, 255, 255, 0.68) 67%, rgba(168, 174, 184, 0.26) 79%, rgba(255, 255, 255, 0.72) 90%, rgba(196, 192, 186, 0.28) 100%),
+        radial-gradient(circle at 18% 16%, rgba(212, 204, 234, 0.30), transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(236, 214, 194, 0.32), transparent 52%) !important;
     }
 
     #lilac-valley {
@@ -363,12 +367,17 @@
     }
     #aurevon-nav-pill {
       background-color: rgba(255, 255, 255, 0.08) !important;
-      border: 1px solid rgba(255, 255, 255, 0.24) !important;
-      color: rgba(255, 255, 255, 0.92) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0.01) 68%, rgba(255, 255, 255, 0.14) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.52) !important;
+      color: rgba(255, 255, 255, 0.96) !important;
       border-radius: 9999px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
-      backdrop-filter: blur(16px) saturate(165%) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.56), inset 0 -2px 4px rgba(255, 255, 255, 0.28), inset 2px 0 3px rgba(255, 255, 255, 0.24), inset -2px 0 3px rgba(255, 255, 255, 0.20), inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 10px 28px -6px rgba(0, 0, 0, 0.42) !important;
+      -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+      backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+    }
+    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]) #aurevon-nav-pill {
+      -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
+      backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
     }
     #aurevon-nav-pill:hover {
       background-color: rgba(255, 255, 255, 0.16) !important;
@@ -1890,86 +1899,86 @@
       main > section:not(#screen-canvas) { padding: 1.25rem !important; }
     }
 
-    html[data-glass="1"]:not([data-hc="1"]) :is(header, header.lg-surface) {
-      background-color: rgba(255, 252, 246, 0.54) !important;
-      background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 252, 246, 0.14)) !important;
-      border-bottom: 1px solid rgba(21, 21, 16, 0.10) !important;
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.65) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
-      backdrop-filter: blur(20px) saturate(185%) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header, header.lg-surface) {
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.20) 100%) !important;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.82) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.88), inset 0 -2px 3px rgba(255, 255, 255, 0.54), inset 2px 0 3px rgba(255, 255, 255, 0.42), inset -2px 0 3px rgba(255, 255, 255, 0.38), inset 0 0 0 3px rgba(15, 23, 42, 0.06), 0 10px 26px -10px rgba(15, 23, 42, 0.14) !important;
     }
-    html.dark[data-glass="1"]:not([data-hc="1"]) :is(header, header.lg-surface) {
-      background-color: rgba(18, 15, 26, 0.36) !important;
-      background-image: linear-gradient(to bottom, rgba(255, 250, 244, 0.08), rgba(14, 12, 20, 0.18)) !important;
-      border-bottom: 1px solid rgba(255, 248, 238, 0.14) !important;
-      box-shadow: inset 0 -1px 0 rgba(255, 250, 244, 0.08) !important;
-    }
-    html[data-glass="2"]:not([data-hc="1"]) :is(header, header.lg-surface) {
-      background-color: rgba(255, 252, 246, 0.66) !important;
-      border-bottom: 1px solid rgba(21, 21, 16, 0.10) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(175%) !important;
-      backdrop-filter: blur(12px) saturate(175%) !important;
-    }
-    html.dark[data-glass="2"]:not([data-hc="1"]) :is(header, header.lg-surface) {
-      background-color: rgba(18, 15, 26, 0.50) !important;
-      background-image: none !important;
-      border-bottom: 1px solid rgba(255, 248, 238, 0.14) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header, header.lg-surface) {
+      background-color: rgba(8, 12, 20, 0.28) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(8, 12, 20, 0.06) 38%, rgba(8, 12, 20, 0.10) 68%, rgba(255, 255, 255, 0.10) 100%) !important;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.54), inset 0 -2px 4px rgba(255, 255, 255, 0.26), inset 2px 0 3px rgba(255, 255, 255, 0.22), inset -2px 0 3px rgba(255, 255, 255, 0.18), inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 12px 30px -10px rgba(0, 0, 0, 0.44) !important;
     }
 
-    html[data-glass="1"]:not([data-hc="1"]) :is(footer, footer.lg-surface) {
-      background-color: rgba(255, 252, 246, 0.52) !important;
-      background-image: linear-gradient(to top, rgba(255, 255, 255, 0.38), rgba(255, 252, 246, 0.12)) !important;
-      border-top: 1px solid rgba(21, 21, 16, 0.10) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.70) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
-      backdrop-filter: blur(20px) saturate(185%) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(footer, footer.lg-surface) {
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.20) 100%) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.82) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.88), inset 0 -2px 3px rgba(255, 255, 255, 0.54), inset 2px 0 3px rgba(255, 255, 255, 0.42), inset -2px 0 3px rgba(255, 255, 255, 0.38), inset 0 0 0 3px rgba(15, 23, 42, 0.06), 0 -10px 26px -10px rgba(15, 23, 42, 0.12) !important;
     }
-    html.dark[data-glass="1"]:not([data-hc="1"]) :is(footer, footer.lg-surface) {
-      background-color: rgba(18, 15, 26, 0.40) !important;
-      background-image: linear-gradient(to top, rgba(14, 12, 20, 0.36), rgba(255, 250, 244, 0.05)) !important;
-      border-top: 1px solid rgba(255, 248, 238, 0.14) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 244, 0.14) !important;
-    }
-    html[data-glass="2"]:not([data-hc="1"]) :is(footer, footer.lg-surface) {
-      background-color: rgba(255, 252, 246, 0.66) !important;
-      border-top: 1px solid rgba(21, 21, 16, 0.10) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(175%) !important;
-      backdrop-filter: blur(12px) saturate(175%) !important;
-    }
-    html.dark[data-glass="2"]:not([data-hc="1"]) :is(footer, footer.lg-surface) {
-      background-color: rgba(18, 15, 26, 0.54) !important;
-      background-image: none !important;
-      border-top: 1px solid rgba(255, 248, 238, 0.14) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(footer, footer.lg-surface) {
+      background-color: rgba(8, 12, 20, 0.28) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(8, 12, 20, 0.06) 38%, rgba(8, 12, 20, 0.10) 68%, rgba(255, 255, 255, 0.10) 100%) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.54), inset 0 -2px 4px rgba(255, 255, 255, 0.26), inset 2px 0 3px rgba(255, 255, 255, 0.22), inset -2px 0 3px rgba(255, 255, 255, 0.18), inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 -12px 30px -10px rgba(0, 0, 0, 0.44) !important;
     }
 
-    html[data-glass="1"]:not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
-      background-color: rgba(255, 253, 248, 0.56) !important;
-      background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 252, 246, 0.34) 54%, rgba(232, 220, 255, 0.18) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.80) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.22) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.82) !important;
+      border-radius: 26px !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(255, 255, 255, 0.62), inset 2px 0 3px rgba(255, 255, 255, 0.52), inset -2px 0 3px rgba(255, 255, 255, 0.48), inset 0 0 0 3px rgba(15, 23, 42, 0.07), 0 18px 42px -12px rgba(15, 23, 42, 0.16) !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
+      background-color: rgba(8, 12, 20, 0.28) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(8, 12, 20, 0.06) 38%, rgba(8, 12, 20, 0.10) 68%, rgba(255, 255, 255, 0.10) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.56), inset 0 -2px 4px rgba(255, 255, 255, 0.28), inset 2px 0 3px rgba(255, 255, 255, 0.26), inset -2px 0 3px rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 22px 48px -12px rgba(0, 0, 0, 0.54) !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header, header :is(h1, h2, p, span, a), footer, footer :is(p, span, a), main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai) :is(h1, h2, h3, h4, p, label, span, a, li):not(#dass-question-text)) {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.82), 0 0 10px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+      background-color: rgba(255, 255, 255, 0.30) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.10) 36%, rgba(255, 255, 255, 0.04) 66%, rgba(255, 255, 255, 0.26) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.84) !important;
       border-radius: 24px !important;
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 0 rgba(255, 255, 255, 0.55), 0 18px 44px -12px rgba(21, 21, 16, 0.12) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
-      backdrop-filter: blur(28px) saturate(195%) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.94), inset 0 -2px 4px rgba(255, 255, 255, 0.64), inset 2px 0 3px rgba(255, 255, 255, 0.54), inset -2px 0 3px rgba(255, 255, 255, 0.50), inset 0 0 0 3px rgba(15, 23, 42, 0.08), 0 22px 50px -10px rgba(15, 23, 42, 0.20) !important;
     }
-    html.dark[data-glass="1"]:not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
-      background-color: rgba(22, 18, 30, 0.36) !important;
-      background-image: linear-gradient(145deg, rgba(255, 250, 244, 0.12) 0%, rgba(220, 200, 255, 0.045) 44%, rgba(14, 12, 20, 0.28) 100%) !important;
-      border: 1px solid rgba(255, 248, 238, 0.24) !important;
-      box-shadow: inset 0 1px 0 0 rgba(255, 252, 246, 0.42), inset 1px 0 0 0 rgba(255, 248, 240, 0.18), inset 0 -1px 0 0 rgba(210, 185, 255, 0.16), inset 0 0 28px 0 rgba(255, 248, 240, 0.045), 0 26px 58px -14px rgba(0, 0, 0, 0.64) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+      background-color: rgba(16, 14, 24, 0.24) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.12) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.50) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.58), inset 0 -2px 4px rgba(255, 255, 255, 0.30), inset 2px 0 3px rgba(255, 255, 255, 0.26), inset -2px 0 3px rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(0, 0, 0, 0.22), 0 26px 58px -12px rgba(0, 0, 0, 0.72) !important;
     }
 
-    html[data-glass="2"]:not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
-      background-color: rgba(255, 253, 248, 0.68) !important;
-      border: 1px solid rgba(255, 255, 255, 0.75) !important;
-      border-radius: 22px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 14px 34px -10px rgba(21, 21, 16, 0.10) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
-      backdrop-filter: blur(14px) saturate(180%) !important;
+    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+      -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
+      backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
     }
-    html.dark[data-glass="2"]:not([data-hc="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
-      background-color: rgba(20, 17, 28, 0.48) !important;
-      border: 1px solid rgba(255, 248, 238, 0.22) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.34), 0 18px 40px -12px rgba(0, 0, 0, 0.58) !important;
+    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]):not([data-canvas-active="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
+      -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
+      backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
+    }
+    html[data-glass="1"]:not([data-glass-svg="1"]):not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+      -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+      backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+    }
+    html[data-glass="1"]:not([data-glass-svg="1"]):not([data-hc="1"]):not([data-canvas-active="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
+      -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+      backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
+    }
+    html[data-glass="2"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+      -webkit-backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
+      backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
+    }
+    html[data-glass="2"]:not([data-hc="1"]):not([data-canvas-active="1"]):not([data-overlay-open="1"]) :is(main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai), #screen-canvas .lg-studio-side, #ai-side.lg-surface, #screen-ai #ai-wrap > div.flex-1.lg-surface, #ai-side-panel > div.lg-surface, #mx2-studio > div:first-child, #st-tools) {
+      -webkit-backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
+      backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
     }
 
     html:is([data-glass="1"], [data-glass="2"]) #mx2-studio > div:first-child {
@@ -1982,91 +1991,141 @@
       border-radius: 9999px !important;
     }
 
-    html[data-glass="1"]:not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
-      background-color: rgba(255, 253, 249, 0.72) !important;
-      background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 252, 246, 0.44) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.84) !important;
-      border-radius: 22px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 22px 50px -10px rgba(21, 21, 16, 0.18) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-      backdrop-filter: blur(28px) saturate(190%) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-canvas > div.relative.flex-1, #screen-melody) {
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.20) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.82) !important;
+      border-radius: 24px !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.90), inset 0 -2px 4px rgba(255, 255, 255, 0.60), inset 2px 0 3px rgba(255, 255, 255, 0.50), inset -2px 0 3px rgba(255, 255, 255, 0.46), inset 0 0 0 3px rgba(15, 23, 42, 0.06), 0 16px 38px -12px rgba(15, 23, 42, 0.15) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
     }
-    html.dark[data-glass="1"]:not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
-      background-color: rgba(22, 18, 30, 0.64) !important;
-      background-image: linear-gradient(150deg, rgba(255, 250, 244, 0.12) 0%, rgba(16, 14, 24, 0.42) 100%) !important;
-      border: 1px solid rgba(255, 248, 238, 0.26) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.40), inset 0 -1px 0 rgba(210, 185, 255, 0.14), 0 28px 60px -12px rgba(0, 0, 0, 0.80) !important;
-    }
-
-    html[data-glass="2"]:not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
-      background-color: rgba(255, 253, 249, 0.80) !important;
-      border: 1px solid rgba(255, 255, 255, 0.80) !important;
-      border-radius: 20px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 18px 40px -10px rgba(21, 21, 16, 0.16) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
-      backdrop-filter: blur(14px) saturate(180%) !important;
-    }
-    html.dark[data-glass="2"]:not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
-      background-color: rgba(22, 18, 30, 0.76) !important;
-      border: 1px solid rgba(255, 248, 238, 0.24) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.32), 0 22px 48px -10px rgba(0, 0, 0, 0.75) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-canvas > div.relative.flex-1, #screen-melody) {
+      background-color: rgba(255, 255, 255, 0.065) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 36%, rgba(255, 255, 255, 0.01) 66%, rgba(255, 255, 255, 0.12) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.56), inset 0 -2px 4px rgba(255, 255, 255, 0.28), inset 2px 0 3px rgba(255, 255, 255, 0.26), inset -2px 0 3px rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 20px 44px -12px rgba(0, 0, 0, 0.50) !important;
     }
 
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn) {
-      background-color: rgba(255, 250, 244, 0.08) !important;
-      border-color: rgba(255, 248, 238, 0.28) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.34) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch, #lanterns-hall .ln-toggle, #dass-tabs) {
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.02) 70%, rgba(255, 255, 255, 0.20) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.82) !important;
+      border-radius: 9999px !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.88), inset 0 -2px 3px rgba(255, 255, 255, 0.56), inset 2px 0 3px rgba(255, 255, 255, 0.44), inset -2px 0 3px rgba(255, 255, 255, 0.40), inset 0 0 0 2.5px rgba(15, 23, 42, 0.06), 0 6px 18px -6px rgba(15, 23, 42, 0.14) !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch, #lanterns-hall .ln-toggle, #dass-tabs) {
+      background-color: rgba(255, 255, 255, 0.06) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0.01) 68%, rgba(255, 255, 255, 0.12) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.54), inset 0 -2px 3px rgba(255, 255, 255, 0.26), inset 2px 0 3px rgba(255, 255, 255, 0.22), inset -2px 0 3px rgba(255, 255, 255, 0.18), inset 0 0 0 2.5px rgba(0, 0, 0, 0.20), 0 8px 22px -6px rgba(0, 0, 0, 0.44) !important;
+    }
+
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #ln-pill, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.12) 62%, rgba(255, 255, 255, 0.36) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+      border-radius: 9999px !important;
+      color: #151510 !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.96), inset 0 -2px 3px rgba(255, 255, 255, 0.62), inset 2px 0 3px rgba(255, 255, 255, 0.52), inset -2px 0 3px rgba(255, 255, 255, 0.48), inset 0 0 0 2.5px rgba(15, 23, 42, 0.08), 0 8px 22px -6px rgba(15, 23, 42, 0.18) !important;
+    }
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #ln-pill, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active) {
+      color: #78350f !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #ln-pill, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04) 62%, rgba(255, 255, 255, 0.16) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.62) !important;
+      border-radius: 9999px !important;
+      color: #fef08a !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.64), inset 0 -2px 4px rgba(255, 255, 255, 0.32), inset 2px 0 3px rgba(255, 255, 255, 0.28), inset -2px 0 3px rgba(255, 255, 255, 0.24), inset 0 0 0 2.5px rgba(0, 0, 0, 0.24), 0 10px 26px -6px rgba(0, 0, 0, 0.50) !important;
+    }
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #ln-pill, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) * {
+      color: inherit !important;
+    }
+
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.18) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.88), inset 0 -1.5px 2px rgba(255, 255, 255, 0.50), inset 0 0 0 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.12) !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+      background-color: rgba(255, 255, 255, 0.065) !important;
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.12) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.46) !important;
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.52), inset 0 -1.5px 2px rgba(255, 255, 255, 0.24), inset 0 0 0 2px rgba(0, 0, 0, 0.18), 0 6px 16px -4px rgba(0, 0, 0, 0.40) !important;
     }
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn):hover {
-      background-color: var(--iuh-cta-bg) !important;
-      border-color: var(--iuh-cta-bg) !important;
-      color: var(--iuh-cta-fg) !important;
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      border-color: rgba(255, 255, 255, 0.72) !important;
+      color: #fef08a !important;
     }
 
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(#ai-input):not(#aid-input), select) {
-      background-color: rgba(10, 8, 16, 0.32) !important;
-      border-color: rgba(255, 248, 238, 0.24) !important;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 250, 244, 0.10) !important;
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#dass-question-text, #dass-options-container > button, #screen-ai #ai-input, #ai-side-panel #aid-input, #mx-modal #mx-chat-in, #screen-ai #ai-log > div, #ai-side-panel #aid-log > div, #mx-modal #mx-chat-log > div) {
+      background-color: rgba(255, 255, 255, 0.86) !important;
+      color: #151510 !important;
+    }
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-ai #ai-input, #ai-side-panel #aid-input, #mx-modal #mx-chat-in)::placeholder {
+      color: #475569 !important;
+      opacity: 1 !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#dass-question-text, #dass-options-container > button, #screen-ai #ai-input, #ai-side-panel #aid-input, #mx-modal #mx-chat-in, #screen-ai #ai-log > div, #ai-side-panel #aid-log > div, #mx-modal #mx-chat-log > div) {
+      background-color: rgba(14, 14, 22, 0.80) !important;
+      color: #f8fafc !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-ai #ai-input, #ai-side-panel #aid-input, #mx-modal #mx-chat-in)::placeholder {
+      color: #cbd5e1 !important;
+      opacity: 1 !important;
+    }
+
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(#ai-input):not(#aid-input):not(#mx-chat-in), select) {
+      background-color: rgba(10, 8, 16, 0.38) !important;
+      border-color: rgba(255, 248, 238, 0.30) !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 250, 244, 0.12) !important;
     }
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #audience-picker > button {
-      background-color: rgba(255, 250, 244, 0.055) !important;
-      border-color: rgba(255, 248, 238, 0.24) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.20) !important;
+      background-color: rgba(255, 255, 255, 0.06) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.24) !important;
     }
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #audience-picker > button:hover {
-      background-color: rgba(255, 250, 244, 0.13) !important;
-      border-color: rgba(255, 248, 238, 0.48) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.56) !important;
     }
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #audience-picker > button[class*="border-[#1a73e8]"] {
-      background-color: rgba(176, 144, 242, 0.26) !important;
-      border-color: rgba(255, 250, 244, 0.88) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 16px -4px rgba(156, 123, 224, 0.36) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.72) !important;
+      color: #fef08a !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.52), 0 6px 18px -4px rgba(0, 0, 0, 0.42) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version, #dass-options-container > button, #screen-dass-result .btn-art-mode, #calm-grid > button, #mx2-methods > button, #mx-ai-open, #dass-left-col > .grid.grid-cols-3 > div) {
-      background-color: rgba(255, 250, 244, 0.055) !important;
-      border: 1px solid rgba(255, 248, 238, 0.17) !important;
-      border-radius: 16px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.16) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version, #screen-dass-result .btn-art-mode, #calm-grid > button, #mx2-methods > button, #mx-ai-open, #dass-left-col > .grid.grid-cols-3 > div) {
+      background-color: rgba(255, 255, 255, 0.06) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.30) !important;
+      border-radius: 18px !important;
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.30), inset 0 -1.5px 2px rgba(255, 255, 255, 0.14) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version:hover, #dass-options-container > button:hover, #screen-dass-result .btn-art-mode:hover, #calm-grid > button:hover, #mx2-methods > button:hover, #mx-ai-open:hover) {
-      background-color: rgba(255, 250, 244, 0.11) !important;
-      border-color: rgba(255, 248, 238, 0.36) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version:hover, #screen-dass-result .btn-art-mode:hover, #calm-grid > button:hover, #mx2-methods > button:hover, #mx-ai-open:hover) {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.54) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version[data-version="21"], #dass-options-container > button.border-teal-500, #screen-dass-result .btn-art-mode.is-rec-mode, #dass-rec-box) {
-      background-color: rgba(164, 132, 234, 0.18) !important;
-      border-color: rgba(226, 208, 255, 0.48) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.28) !important;
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#screen-dass-choice .btn-dass-version[data-version="21"], #screen-dass-result .btn-art-mode.is-rec-mode, #dass-rec-box) {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      border-color: rgba(255, 255, 255, 0.56) !important;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.44), inset 0 -1.5px 2px rgba(255, 255, 255, 0.20) !important;
     }
 
     html[data-overlay-open="1"] main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai) {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
-      background-color: rgba(251, 248, 241, 0.92) !important;
-    }
-    html.dark[data-overlay-open="1"] main > section.lg-card-sec:not(#screen-canvas):not(#screen-melody):not(#screen-ai) {
-      background-color: rgba(20, 17, 26, 0.86) !important;
     }
     html[data-glass="2"][data-overlay-open="1"] :is(footer, footer.lg-surface) {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    html[data-canvas-active="1"] :is(header, header.lg-surface, footer, footer.lg-surface, .lg-surface, #screen-canvas *, #screen-melody *) {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
     }
@@ -2199,15 +2258,21 @@
       border-bottom-color: var(--ln-ink-15);
     }
     html[data-glass="1"]:not([data-hc="1"]) #lanterns-hall .ln-nav.is-solid {
-      background-color: rgba(35, 31, 41, 0.72);
-      box-shadow: inset 0 -1px 0 rgba(242, 236, 226, 0.12);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-      backdrop-filter: blur(20px) saturate(165%);
+      background-color: rgba(35, 31, 41, 0.24);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.40);
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.42), inset 0 -1.5px 2px rgba(255, 255, 255, 0.20);
+      -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%);
+      backdrop-filter: blur(0.8px) saturate(135%) contrast(105%);
+    }
+    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]) #lanterns-hall .ln-nav.is-solid {
+      -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%);
+      backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%);
     }
     html[data-glass="2"]:not([data-hc="1"]) #lanterns-hall .ln-nav.is-solid {
-      background-color: rgba(35, 31, 41, 0.82);
-      -webkit-backdrop-filter: blur(12px) saturate(155%);
-      backdrop-filter: blur(12px) saturate(155%);
+      background-color: rgba(35, 31, 41, 0.28);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.36);
+      -webkit-backdrop-filter: blur(1px) saturate(128%) contrast(104%);
+      backdrop-filter: blur(1px) saturate(128%) contrast(104%);
     }
     #lanterns-hall .ln-nav-fade {
       opacity: 0;
@@ -3652,6 +3717,40 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between transition-colors duration-300">
+  <svg id="lg-svg-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true"><defs><filter id="lg-refract" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feImage id="lg-refract-img" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="disp"/><feDisplacementMap in="SourceGraphic" in2="disp" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <script>
+    (function () {
+      var img = document.getElementById('lg-refract-img');
+      if (!img) return;
+      var sz = 128, cv = document.createElement('canvas');
+      cv.width = sz; cv.height = sz;
+      var cx = cv.getContext('2d');
+      if (!cx) return;
+      var id = cx.createImageData(sz, sz), d = id.data, rim = 0.13;
+      for (var y = 0; y < sz; y++) {
+        var v = (y + 0.5) / sz;
+        for (var x = 0; x < sz; x++) {
+          var u = (x + 0.5) / sz;
+          var r = 128, g = 128;
+          var dx = u < rim ? -(1 - u / rim) : (u > 1 - rim ? (u - (1 - rim)) / rim : 0);
+          var dy = v < rim ? -(1 - v / rim) : (v > 1 - rim ? (v - (1 - rim)) / rim : 0);
+          if (dx !== 0 || dy !== 0) {
+            var mag = Math.min(1, Math.hypot(dx, dy));
+            var curve = Math.sin(mag * Math.PI * 0.5) * mag * 116;
+            var inv = mag > 0 ? 1 / mag : 0;
+            r = Math.max(0, Math.min(255, Math.round(128 + dx * inv * curve)));
+            g = Math.max(0, Math.min(255, Math.round(128 + dy * inv * curve)));
+          }
+          var i = (y * sz + x) * 4;
+          d[i] = r; d[i + 1] = g; d[i + 2] = 128; d[i + 3] = 255;
+        }
+      }
+      cx.putImageData(id, 0, 0);
+      var url = cv.toDataURL('image/png');
+      img.setAttribute('href', url);
+      img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+    })();
+  </script>
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-black focus:text-sm focus:font-semibold">Bỏ qua đến nội dung chính</a>
 
   <div id="aurevon-intro">
