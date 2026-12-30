@@ -1,32 +1,27 @@
-# BUG_REPORT.md — Xác minh AI Chat 3 lớp & Modal nền đặc (`mindart-v121`) (`d:\Test`)
+# BUG_REPORT.md — Xác minh Single-Frame `100dvh` & Auto-Fullscreen (`mindart-v122`) (`d:\Test`)
 
 - **Người kiểm thử**: Helium (QA)
-- **Phiên bản xác minh**: `mindart-v121` (`d:\Test\sw.js`, `d:\Test\index.html`, `d:\Test\worker.js`)
-- **Môi trường**: Chrome Headless (`--headless=new` + WebGL SwiftShader) qua CDP WebSocket (`1440×900`)
-  - Kịch bản tự động: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v121_chat_modal_qa.py` & `capture_sci_modal.py`
-  - Kết quả JSON: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v121_chat_modal_results.json`
+- **Phiên bản xác minh**: `mindart-v122` (`d:\Test\sw.js`, `d:\Test\index.html`)
+- **Môi trường**: Chrome Headless (`--headless=new` + WebGL SwiftShader) qua CDP WebSocket
+  - Kịch bản: `v122_single_frame_qa.py`, `v122_full_verify.py`
+  - Kết quả JSON: `v122_single_frame_results.json`, `v122_full_verify.json`
 
----
+## 1. Bảng kết quả tổng hợp (`mindart-v122`)
 
-## 1. Bảng kết quả tổng hợp (`mindart-v121`)
+| Hạng mục | Kết quả | Số đo thực tế |
+|---|---|---|
+| **Auto-Fullscreen spy (`#btn-aurevon-enter`)** | **PASS** | `fsSpyCalled = true` (`requestFullscreen()` được gọi đúng). |
+| **Header `#btn-fullscreen-toggle`** | **PASS** | Hiển thị `36×36` ngay trong `<header>` (không bị kéo vào `#calm-menu-panel`). |
+| **`#screen-dass-result` (skip mode) `1280×680`, `1366×768`, `1440×900`, `1920×1080`** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`, `headerPos='relative'`. |
+| **`#screen-dass21`** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`. |
+| **`#screen-gallery` (`1366×768`)** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`. |
+| **`#screen-canvas` (`1366×768` & `1280×680`)** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`; `canvasH = 516px` (`>=320px`) ở `1366×768` (cả khi mở `#ai-side-panel`) và `428px` (`>=240px`) ở `1280×680`. |
+| **`#screen-melody` (`1366×768`)** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`. |
+| **`#screen-ai` (`1366×768`)** | **PASS** | `pageOverflowY=0`, `secOverflowY=0`, `headerOverlap=false`, `footerOverlap=false`. |
+| **`#btn-ai-explain-dass`** | **PASS** | Render giải thích `textLen = 309` ký tự, 0 lỗi đỏ. |
+| **Mobile `375×812` & Code Hygiene (`LG-13`)** | **PASS** | `scrollWidth = 375`, `sw.js = 'mindart-v122'`, `0` comment, `0` emoji thừa. |
+| **Ghi chú trung thực** | **NOTE** | Trong `v122_full_verify.py`, luồng trả lời tự động 21 câu chưa kịp ẩn `#screen-dass21` để chụp lại `#screen-dass-result` bản đầy đủ `14,14,14` (`#dass-tabs` + `#mx-support`); nếu cần ảnh đầy đủ điểm `14,14,14` có thể gọi trực tiếp hàm hiển thị kết quả hoặc dùng worker khác (quota Helium còn `2%`). |
 
-| Hạng mục | Kết quả | Số đo & Chi tiết xác minh | Bằng chứng |
-|---|---|---|---|
-| **1. AI Chat (`#screen-ai`) — 4 kịch bản** | **PASS** | `"ê ku"`, `"mình đang áp lực thi cử quá"`, chế độ `"Chỉ lắng nghe"` (`"hôm nay mình thấy mệt"`), và khủng hoảng (`"mình không muốn sống nữa"` → nhắc đầy đủ `111` & `115`): **100% có phản hồi tự nhiên, `0` lỗi đỏ `"Không kết nối được..."`**. | `ai_chat_fixed_1440.png` |
-| **2. Viền `#ai-input`** | **PASS** | `borderTopWidth = '0px'`, `borderStyle = 'none'`, `boxShadow = 'none'` (hết hẳn viền kép). | `ai_chat_fixed_1440.png` |
-| **3. AI Tasks (`fetch` proxy)** | **PASS** | `explain_dass` (`200`), `cbt_reframe` (`200`, đủ `3` phần `\|\|\|`), `generate_mandala` (`200`, trả ảnh `data:image/png;base64,...`). | `v121_chat_modal_results.json` |
-| **4. Modal `#mx2-sci` (*Cơ sở khoa học*) nền đặc** | **PASS** | `bgColor = 'rgb(22, 21, 29)'`, `bgAlpha = 1`, `backdropFilter = 'none'`, `webkitBackdropFilter = 'none'`, `overlayBg = 'rgba(0, 0, 0, 0.65)'`. Đã kiểm tra trực quan mục *Quét cơ thể* & *Tiếp nét gợi mở*: **0 chữ nền xuyên qua**. | `modal_solid_fixed_1440.png` |
-| **5. `LG-12` & `LG-13` — SW `mindart-v121`, console, comments** | **PASS** | Runtime `["mindart-v121", "mindart-sounds"]`, `0` console error, `0` exception, `0` local 404, `0` comment (`sw.js`, `index.html`, `worker.js`), `0` emoji thừa. | `v121_chat_modal_results.json` |
+## 2. Ảnh xác minh
 
----
-
-## 2. Kết luận
-
-- **0 lỗi `[UI]` hay `[Logic]` mới.** Bản vá `mindart-v121` đạt **PASS 100%**, sẵn sàng duyệt phát hành.
-
----
-
-## 3. Ảnh xác minh
-
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\ai_chat_fixed_1440.png` — Khung AI Chat phản hồi tự nhiên + lọc khủng hoảng `111`/`115`, `0` thông báo lỗi đỏ, `#ai-input` không còn viền kép.
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\modal_solid_fixed_1440.png` — Hộp thoại *Cơ sở khoa học* (`#mx2-sci`) nền đặc `rgb(22, 21, 29)` sắc nét, `0` chữ nền xuyên qua.
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v122_result_1366x768.png`

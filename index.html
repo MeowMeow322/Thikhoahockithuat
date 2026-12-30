@@ -757,10 +757,11 @@
       font-size: 0.78125rem !important;
     }
 
-    header > div:last-child > :not(#music-toggle-btn):not(#btn-theme-toggle):not(#calm-menu-btn) {
+    header > div:last-child > :not(#btn-fullscreen-toggle):not(#music-toggle-btn):not(#btn-theme-toggle):not(#calm-menu-btn) {
       display: none !important;
     }
     header > div:last-child > button,
+    #btn-fullscreen-toggle,
     #music-toggle-btn,
     #btn-theme-toggle,
     #calm-menu-btn {
@@ -780,12 +781,14 @@
       box-shadow: none !important;
     }
     html.dark header > div:last-child > button,
+    html.dark #btn-fullscreen-toggle,
     html.dark #music-toggle-btn,
     html.dark #btn-theme-toggle,
     html.dark #calm-menu-btn {
       background-color: rgba(14, 14, 14, 0.48) !important;
     }
     header > div:last-child > button:hover,
+    #btn-fullscreen-toggle:hover,
     #music-toggle-btn:hover,
     #btn-theme-toggle:hover,
     #calm-menu-btn:hover {
@@ -2067,19 +2070,19 @@
       color: inherit !important;
     }
 
-    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
       background-color: rgba(255, 255, 255, 0.16) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.18) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
       box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.88), inset 0 -1.5px 2px rgba(255, 255, 255, 0.50), inset 0 0 0 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.12) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
       background-color: rgba(255, 255, 255, 0.065) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.12) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.46) !important;
       box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.52), inset 0 -1.5px 2px rgba(255, 255, 255, 0.24), inset 0 0 0 2px rgba(0, 0, 0, 0.18), 0 6px 16px -4px rgba(0, 0, 0, 0.40) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn):hover {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn):hover {
       background-color: rgba(255, 255, 255, 0.14) !important;
       border-color: rgba(255, 255, 255, 0.72) !important;
       color: #fef08a !important;
@@ -3791,6 +3794,267 @@
       }
     }
 
+    @media (min-width: 1024px) {
+      html:not([data-hall-open="1"]),
+      html:not([data-hall-open="1"]) body {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        min-height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      body > header {
+        position: relative !important;
+        top: auto !important;
+        flex: 0 0 auto !important;
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
+      }
+      body > footer {
+        flex: 0 0 auto !important;
+        padding-top: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+      }
+      body > main {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      body > #screen-ai:not(.hidden) {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #screen-ai #ai-wrap {
+        flex: 1 1 0% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+      }
+      main > section:not(.hidden) {
+        max-height: 100% !important;
+        min-height: 0 !important;
+        margin-top: auto !important;
+        margin-bottom: auto !important;
+      }
+      main > section.lg-card-sec:not(.hidden):not(#screen-canvas):not(#screen-melody) {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      #screen-dass-result:not(.hidden) {
+        padding: 0.85rem 1.35rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #screen-dass-result > div:first-child {
+        padding-bottom: 0.45rem !important;
+        margin-bottom: 0.45rem !important;
+      }
+      #dass-result-title {
+        font-size: 1.06rem !important;
+        line-height: 1.25 !important;
+      }
+      #dass-tabs {
+        margin-bottom: 0.55rem !important;
+        min-height: 34px !important;
+        flex-shrink: 0 !important;
+      }
+      #dass-tabs .dass-tab-btn {
+        min-height: 32px !important;
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+        font-size: 0.78rem !important;
+      }
+      #dass-tab-practice:not(.hidden) {
+        gap: 0.85rem 1.15rem !important;
+        align-items: start !important;
+      }
+      #dass-left-col {
+        gap: 0.48rem !important;
+      }
+      #dass-left-col > .grid.grid-cols-3 {
+        gap: 0.45rem !important;
+      }
+      #dass-left-col > .grid.grid-cols-3 > div {
+        padding: 0.45rem 0.6rem !important;
+      }
+      #score-d, #score-a, #score-s {
+        font-size: 1.15rem !important;
+        line-height: 1.1 !important;
+      }
+      #dass-left-col > .grid.grid-cols-3 > div > div {
+        margin-top: 0.25rem !important;
+        margin-bottom: 0.25rem !important;
+      }
+      #dass-rec-box {
+        padding: 0.6rem 0.8rem !important;
+        gap: 0.38rem !important;
+      }
+      #recommendation-text {
+        font-size: 0.75rem !important;
+        line-height: 1.36 !important;
+      }
+      #btn-rec-start {
+        min-height: 34px !important;
+        padding-top: 0.3rem !important;
+        padding-bottom: 0.3rem !important;
+      }
+      #btn-ai-explain-dass {
+        min-height: 30px !important;
+        padding-top: 0.22rem !important;
+        padding-bottom: 0.22rem !important;
+      }
+      #ai-dass-explanation:not(.hidden) {
+        padding: 0.45rem 0.65rem !important;
+        max-height: 4.6rem !important;
+        overflow-y: auto !important;
+        font-size: 0.73rem !important;
+        line-height: 1.35 !important;
+      }
+      #mx-support,
+      #mx2-care {
+        padding: 0.5rem 0.75rem !important;
+        gap: 0.5rem !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+      #mx-support > div:first-child {
+        min-width: 0 !important;
+      }
+      #mx-support > div:first-child p.font-bold {
+        font-size: 0.76rem !important;
+        line-height: 1.2 !important;
+      }
+      #mx-support > div:first-child p.text-xs {
+        font-size: 0.7rem !important;
+        line-height: 1.28 !important;
+      }
+      #mx-support button[data-open="sup"] {
+        min-height: 30px !important;
+        padding: 0.25rem 0.7rem !important;
+        font-size: 0.71rem !important;
+        border-radius: 9999px !important;
+      }
+      #dass-right-col > h3 {
+        margin-bottom: 0.35rem !important;
+        font-size: 0.75rem !important;
+      }
+      #dass-right-col .grid,
+      #mx2-methods {
+        gap: 0.45rem !important;
+      }
+      #dass-right-col .btn-art-mode,
+      #mx2-methods > button,
+      #mx-ai-open {
+        padding: 0.52rem 0.75rem !important;
+        gap: 0.55rem !important;
+        border-radius: 13px !important;
+      }
+      #dass-right-col .btn-art-mode .text-\[11px\],
+      #mx2-methods > button .text-\[11px\],
+      #mx-ai-open .text-\[11px\] {
+        font-size: 0.71rem !important;
+        line-height: 1.28 !important;
+      }
+      #dass-right-col > div.mt-2\.5 {
+        margin-top: 0.45rem !important;
+      }
+      #dass-tab-today:not(.hidden) > div,
+      #dass-tab-progress:not(.hidden) > div {
+        padding: 0.6rem 0.85rem !important;
+      }
+      #dass-tab-today:not(.hidden),
+      #dass-tab-progress:not(.hidden) {
+        gap: 0.5rem !important;
+      }
+      #mx2-cbt-card.mt-4 {
+        margin-top: 0.5rem !important;
+      }
+      #dass-tab-today button,
+      #dass-tab-progress button {
+        min-height: 28px !important;
+        padding-top: 0.18rem !important;
+        padding-bottom: 0.18rem !important;
+      }
+      #mx2-daily-text {
+        margin-bottom: 0.4rem !important;
+        font-size: 0.8rem !important;
+      }
+      #mx2-cbt-out:not(.hidden) {
+        max-height: 4.8rem !important;
+        overflow-y: auto !important;
+      }
+
+      #screen-dass21:not(.hidden) {
+        padding: 1.15rem 1.6rem !important;
+      }
+      #screen-dass21 div:has(> #dass-progress-bar) {
+        margin-bottom: 0.9rem !important;
+      }
+      #screen-dass21 .lg-reading-plate {
+        margin-bottom: 0.8rem !important;
+      }
+      #dass-options-container > button {
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+      }
+      #screen-dass21 > div:last-child {
+        margin-top: 0.9rem !important;
+      }
+
+      #screen-gallery:not(.hidden) {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0.9rem 1.25rem !important;
+        overflow: hidden !important;
+      }
+      #screen-gallery > div:first-child {
+        margin-bottom: 0.55rem !important;
+        flex-shrink: 0 !important;
+      }
+      #ai-mandala-box {
+        margin-bottom: 0.6rem !important;
+        padding: 0.65rem 0.85rem !important;
+        flex-shrink: 0 !important;
+      }
+      #gallery-grid {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        align-content: start !important;
+        gap: 0.55rem !important;
+      }
+      #gallery-grid > button {
+        padding: 0.45rem !important;
+      }
+
+      #screen-melody:not(.hidden) {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0.85rem 1.15rem !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+      }
+      #ml-box {
+        flex: 1 1 0% !important;
+        height: auto !important;
+        min-height: 180px !important;
+        max-height: 100% !important;
+      }
+    }
+
     @media print { header, footer, #music-panel, #aurevon-intro, #lilac-valley, #lilac-petals, #lanterns-hall { display: none !important; } }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3918,6 +4182,10 @@
     </div>
 
     <div class="flex items-center space-x-1 shrink-0">
+      <button id="btn-fullscreen-toggle" type="button" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false" class="flex items-center justify-center shrink-0">
+        <svg data-fs-ico="enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 pointer-events-none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <svg data-fs-ico="exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden pointer-events-none" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+      </button>
       <button id="music-toggle-btn" title="Phát nhạc" aria-label="Phát nhạc" class="flex items-center justify-center shrink-0">
         <i data-lucide="music-2" class="w-4 h-4 pointer-events-none"></i>
       </button>
@@ -9107,7 +9375,7 @@
     var cv = document.getElementById('screen-canvas'); if (!cv) return; dockBuilt = true;
     var st = document.createElement('style');
     st.textContent = '#aid-input,#ai-input{min-height:2.5rem}#ai-side-panel{height:28rem}@media (min-width:768px) and (max-width:1023px){#screen-canvas{flex-wrap:wrap}#ai-side-panel{flex-basis:100%}}' +
-      '@media (min-width:1024px){main:has(#screen-canvas:not(.hidden)){max-width:min(94vw,86rem)}#screen-canvas{flex:0 0 auto;min-height:0;margin-block:auto}#ai-side-panel{order:-1;width:20rem;flex:0 0 20rem;height:auto;min-height:28rem}}';
+      '@media (min-width:1024px){main:has(#screen-canvas:not(.hidden)){max-width:min(94vw,86rem)}#screen-canvas{flex:0 0 auto;min-height:0;margin-block:auto}#ai-side-panel{order:-1;width:20rem;flex:0 0 20rem;height:auto;min-height:0!important;max-height:100%!important;align-self:stretch!important}}';
     document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'ai-side-panel'; d.className = 'hidden relative order-last w-full shrink-0';
     d.innerHTML = '<div class="lg-surface absolute inset-0 flex flex-col overflow-hidden rounded-3xl shadow-xl border border-teal-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200">' +
@@ -11003,7 +11271,7 @@
       .forEach(function (r) { panel.appendChild(r); });
   }
   function adopt(b) {
-    if (!b || b.nodeType !== 1 || b === menuBtn || b === panel || b.id === 'btn-theme-toggle' || b.id === 'music-toggle-btn') return;
+    if (!b || b.nodeType !== 1 || b === menuBtn || b === panel || b.id === 'btn-fullscreen-toggle' || b.id === 'btn-theme-toggle' || b.id === 'music-toggle-btn') return;
     if (b.tagName !== 'BUTTON') { if (b.tagName === 'SPAN') b.remove(); return; }
     var row = D.createElement('div'), lab = D.createElement('span');
     row.setAttribute('data-calm-row', '');
@@ -11825,9 +12093,88 @@
     }, dur);
   }
 
+  var autoFsDone = false, userDisabledFs = false;
+  function isFsActive() {
+    return Boolean(D.fullscreenElement || D.webkitFullscreenElement);
+  }
+  function syncFsBtn() {
+    var b = D.getElementById('btn-fullscreen-toggle');
+    if (!b) return;
+    var active = isFsActive();
+    var isEn = (R.getAttribute('lang') || '').toLowerCase() === 'en';
+    var lbl = active ? (isEn ? 'Exit fullscreen' : 'Thoát toàn màn hình') : (isEn ? 'Fullscreen' : 'Toàn màn hình');
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    b.setAttribute('title', lbl);
+    b.setAttribute('aria-label', lbl);
+    var eIco = b.querySelector('[data-fs-ico="enter"]');
+    var xIco = b.querySelector('[data-fs-ico="exit"]');
+    if (eIco) eIco.classList.toggle('hidden', active);
+    if (xIco) xIco.classList.toggle('hidden', !active);
+  }
+  function enterMindArtFullscreen(fromAuto) {
+    if (fromAuto && (autoFsDone || userDisabledFs)) return;
+    if (isFsActive()) { autoFsDone = true; syncFsBtn(); return; }
+    try {
+      var fn = R.requestFullscreen || R.webkitRequestFullscreen;
+      if (typeof fn !== 'function') return;
+      var res = fn === R.requestFullscreen ? R.requestFullscreen({ navigationUI: 'hide' }) : fn.call(R);
+      if (res && typeof res.then === 'function') {
+        res.then(function () { autoFsDone = true; syncFsBtn(); }, function () {});
+      }
+    } catch (_) {}
+  }
+  function exitMindArtFullscreen() {
+    try {
+      var fn = D.exitFullscreen || D.webkitExitFullscreen;
+      if (typeof fn !== 'function') return;
+      var res = fn.call(D);
+      if (res && typeof res.catch === 'function') res.catch(function () {});
+    } catch (_) {}
+  }
+  W.__enterMindArtFullscreen = enterMindArtFullscreen;
+
+  var fsBtn = D.getElementById('btn-fullscreen-toggle');
+  if (fsBtn) {
+    fsBtn.addEventListener('click', function () {
+      if (isFsActive()) {
+        userDisabledFs = true;
+        exitMindArtFullscreen();
+      } else {
+        userDisabledFs = false;
+        enterMindArtFullscreen(false);
+      }
+    });
+  }
+  D.addEventListener('fullscreenchange', function () {
+    if (isFsActive()) autoFsDone = true;
+    syncFsBtn();
+  });
+  D.addEventListener('webkitfullscreenchange', function () {
+    if (isFsActive()) autoFsDone = true;
+    syncFsBtn();
+  });
+  var langBtnFs = D.getElementById('btn-lang');
+  if (langBtnFs) langBtnFs.addEventListener('click', function () { setTimeout(syncFsBtn, 140); });
+  syncFsBtn();
+  if (D.readyState === 'loading') {
+    D.addEventListener('DOMContentLoaded', function () { enterMindArtFullscreen(true); }, { once: true });
+  } else {
+    enterMindArtFullscreen(true);
+  }
+  W.addEventListener('load', function () { enterMindArtFullscreen(true); }, { once: true });
+  function onFirstInteractFs(e) {
+    if (autoFsDone || userDisabledFs) return;
+    if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'F11')) return;
+    if (e.target && e.target.closest && e.target.closest('#btn-fullscreen-toggle')) return;
+    enterMindArtFullscreen(true);
+  }
+  D.addEventListener('pointerdown', onFirstInteractFs, { capture: true, once: true });
+  D.addEventListener('keydown', onFirstInteractFs, { capture: true, once: true });
+
   if (pill) pill.addEventListener('click', function () { setMenu(!menuOpen); });
   if (burger) burger.addEventListener('click', function () { setMenu(!menuOpen); });
   if (enterBtn) enterBtn.addEventListener('click', function () {
+    enterMindArtFullscreen(true);
     openPortalDoor(function () {
       var inp = D.getElementById('user-name-input');
       if (inp && W.innerWidth >= 768) { try { inp.focus(); } catch (_) {} }
@@ -11837,6 +12184,7 @@
   for (var j = 0; j < links.length; j++) {
     links[j].addEventListener('click', function (e) {
       e.preventDefault();
+      enterMindArtFullscreen(true);
       var act = this.getAttribute('data-aurevon-link');
       if (act === 'home') {
         setMenu(false);
