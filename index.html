@@ -1942,21 +1942,43 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.84), 0 0 10px rgba(0, 0, 0, 0.48) !important;
     }
 
-    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#rest-toast, #mx2-toast) {
       background-color: rgba(255, 255, 255, 0.30) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.10) 36%, rgba(255, 255, 255, 0.04) 66%, rgba(255, 255, 255, 0.26) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.84) !important;
       border-radius: 24px !important;
       box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.94), inset 0 -2px 4px rgba(255, 255, 255, 0.64), inset 2px 0 3px rgba(255, 255, 255, 0.54), inset -2px 0 3px rgba(255, 255, 255, 0.50), inset 0 0 0 3px rgba(15, 23, 42, 0.08), 0 22px 50px -10px rgba(15, 23, 42, 0.20) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#rest-toast, #mx2-toast) {
       background-color: rgba(16, 14, 24, 0.24) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.12) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.50) !important;
       box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.58), inset 0 -2px 4px rgba(255, 255, 255, 0.30), inset 2px 0 3px rgba(255, 255, 255, 0.26), inset -2px 0 3px rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(0, 0, 0, 0.22), 0 26px 58px -12px rgba(0, 0, 0, 0.72) !important;
     }
 
-    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+    :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div) {
+      background-color: #fbf8f1 !important;
+      background-image: none !important;
+      border: 1px solid rgba(21, 21, 16, 0.14) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.32) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    html.dark :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div) {
+      background-color: #16151d !important;
+      background-image: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.72) !important;
+    }
+    :is(#calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div) * {
+      text-shadow: none !important;
+    }
+    :is(#ai-result-modal, .fx-modal, #mx-modal, .mx2-modal, #ai-sup, #aid-sup) {
+      background-color: rgba(0, 0, 0, 0.65) !important;
+    }
+
+    html[data-glass="1"][data-glass-svg="1"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #rest-toast, #mx2-toast) {
       -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
       backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
     }
@@ -1964,7 +1986,7 @@
       -webkit-backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
       backdrop-filter: url(#lg-refract) saturate(135%) contrast(106%) brightness(104%) !important;
     }
-    html[data-glass="1"]:not([data-glass-svg="1"]):not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+    html[data-glass="1"]:not([data-glass-svg="1"]):not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #rest-toast, #mx2-toast) {
       -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
       backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
     }
@@ -1972,7 +1994,7 @@
       -webkit-backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
       backdrop-filter: blur(0.8px) saturate(135%) contrast(105%) !important;
     }
-    html[data-glass="2"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #calm-menu-panel, #music-panel, #ai-result-modal > div, .fx-modal:not(#replay-modal) > div, #mx-modal > div, .mx2-modal > div > div:first-child, #st-setup > div, #ai-sup > div, #aid-sup > div, #rest-toast, #mx2-toast) {
+    html[data-glass="2"]:not([data-hc="1"]):not([data-canvas-active="1"]) :is(header, header.lg-surface, footer, footer.lg-surface, #rest-toast, #mx2-toast) {
       -webkit-backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
       backdrop-filter: blur(1px) saturate(128%) contrast(104%) !important;
     }
@@ -2144,6 +2166,13 @@
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#user-name-input, #ai-input, #aid-input, #mx-chat-in, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea)::placeholder {
       color: #cbd5e1 !important;
       opacity: 1 !important;
+    }
+    #screen-ai #ai-input,
+    #ai-side-panel #aid-input {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
     }
     html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #audience-picker > button {
       background-color: rgba(255, 255, 255, 0.06) !important;
@@ -4276,8 +4305,8 @@
 
   </main>
 
-  <div id="ai-result-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-    <div class="lg-surface max-w-md w-full p-5 sm:p-6 max-h-[85dvh] overflow-y-auto">
+  <div id="ai-result-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+    <div class="max-w-md w-full p-5 sm:p-6 max-h-[85dvh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
           <i data-lucide="check-circle-2" class="w-5 h-5 text-[#153898] dark:text-[#7cc4fa]"></i>
@@ -8893,10 +8922,20 @@
             '<div class="flex justify-between gap-2 text-[11px] text-slate-400 mt-1.5 px-2"><span data-t="note"></span><span id="ai-count" class="shrink-0">0/500</span></div>' +
           '</div></div>' +
         '</div>' +
-        '<div id="ai-sup" class="hidden absolute inset-0 z-30 bg-black/50 rounded-3xl flex items-center justify-center p-4"><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-sm w-full shadow-xl">' +
+        '<div id="ai-sup" class="hidden absolute inset-0 z-30 bg-black/65 rounded-3xl flex items-center justify-center p-4"><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-sm w-full shadow-xl max-h-[85dvh] overflow-y-auto">' +
           '<h3 class="font-bold mb-2 text-teal-950 dark:text-teal-100" data-t="supT"></h3><p class="text-sm mb-3 text-slate-600 dark:text-slate-300" data-t="supP"></p>' +
           '<a href="tel:111" class="block p-3 mb-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">111</b><br><span class="text-sm" data-t="s111"></span></a>' +
           '<a href="tel:115" class="block p-3 mb-3 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">115</b><br><span class="text-sm" data-t="s115"></span></a>' +
+          '<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 mb-3 text-left">' +
+            '<div class="text-xs font-bold mb-1.5 text-slate-800 dark:text-slate-100">' + T('Kết nối AI đám mây (Tùy chọn)', 'Cloud AI connection (Optional)') + '</div>' +
+            '<input id="ai-cfg-key" type="password" autocomplete="off" placeholder="Gemini API Key (AIza...)" class="w-full text-xs px-2.5 py-2 mb-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+            '<input id="ai-cfg-url" type="url" autocomplete="off" placeholder="Worker URL (https://...)" class="w-full text-xs px-2.5 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+            '<div class="flex gap-2">' +
+              '<button type="button" data-a="cfgsave" class="flex-1 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold">' + T('Lưu kết nối', 'Save') + '</button>' +
+              '<button type="button" data-a="cfgclr" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold">' + T('Xóa', 'Clear') + '</button>' +
+            '</div>' +
+            '<p id="ai-cfg-msg" class="text-[11px] mt-1.5 text-teal-600 dark:text-teal-300 hidden"></p>' +
+          '</div>' +
           '<button type="button" data-a="supx" class="w-full py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-sm font-semibold" data-t="close"></button></div></div>' +
       '</div>';
     var f = document.querySelector('footer'); f.parentNode.insertBefore(s, f);
@@ -8915,7 +8954,29 @@
       else if (a === 'dsend') send(undefined, dock.input);
       else if (a === 'dexp') open();
       else if (a === 'menu') side(true);
-      else if (a === 'sup') (isDock ? dock.sup : el.sup).classList.remove('hidden');
+      else if (a === 'sup') {
+        var sp = isDock ? dock.sup : el.sup;
+        sp.classList.remove('hidden');
+        var kIn = sp.querySelector('#ai-cfg-key'), uIn = sp.querySelector('#ai-cfg-url'), mEl = sp.querySelector('#ai-cfg-msg');
+        try { if (kIn) kIn.value = localStorage.getItem('mindart_gemini_key') || ''; if (uIn) uIn.value = localStorage.getItem('mindart_worker_url') || ''; } catch (_) {}
+        if (mEl) mEl.classList.add('hidden');
+      }
+      else if (a === 'cfgsave') {
+        var kIn2 = el.sup.querySelector('#ai-cfg-key'), uIn2 = el.sup.querySelector('#ai-cfg-url'), mEl2 = el.sup.querySelector('#ai-cfg-msg');
+        try {
+          var kv = kIn2 ? kIn2.value.trim() : '', uv = uIn2 ? uIn2.value.trim() : '';
+          if (kv) localStorage.setItem('mindart_gemini_key', kv); else localStorage.removeItem('mindart_gemini_key');
+          if (uv) localStorage.setItem('mindart_worker_url', uv); else localStorage.removeItem('mindart_worker_url');
+          window.__maCloudDownUntil = 0;
+        } catch (_) {}
+        if (mEl2) { mEl2.textContent = T('Đã lưu cấu hình kết nối đám mây.', 'Cloud connection saved.'); mEl2.classList.remove('hidden'); }
+      }
+      else if (a === 'cfgclr') {
+        var kIn3 = el.sup.querySelector('#ai-cfg-key'), uIn3 = el.sup.querySelector('#ai-cfg-url'), mEl3 = el.sup.querySelector('#ai-cfg-msg');
+        try { localStorage.removeItem('mindart_gemini_key'); localStorage.removeItem('mindart_worker_url'); window.__maCloudDownUntil = 0; } catch (_) {}
+        if (kIn3) kIn3.value = ''; if (uIn3) uIn3.value = '';
+        if (mEl3) { mEl3.textContent = T('Đã xóa khóa/URL tùy chỉnh.', 'Cleared custom key/URL.'); mEl3.classList.remove('hidden'); }
+      }
       else if (a === 'supx') (isDock ? dock.sup : el.sup).classList.add('hidden');
       else if (a === 'clear') { if (confirm(T('Xóa tất cả cuộc trò chuyện trên thiết bị này?', 'Delete all chats on this device?'))) { chats = []; curId = null; save(); err = ''; renderAll(); } }
       else if (t.hasAttribute('data-launch')) { var lm = t.getAttribute('data-launch'); close(); if (window.mx2Launch) window.mx2Launch(lm); }
@@ -9195,9 +9256,9 @@
   function modal(id, z) {
     var o = D.createElement('div');
     o.id = id;
-    o.className = 'mx2-modal hidden fixed inset-0 flex items-center justify-center bg-black/40 p-4';
+    o.className = 'mx2-modal hidden fixed inset-0 flex items-center justify-center bg-black/65 p-4';
     o.style.zIndex = z || 65;
-    o.innerHTML = '<div class="relative max-w-md w-full"><div class="' + (id === 'mx2-fin' ? '' : 'lg-surface ') + 'bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full p-6 pr-12 max-h-[90vh] overflow-y-auto text-slate-700 dark:text-slate-200"></div><button type="button" class="mx2-x absolute top-3 right-3 w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-teal-50 dark:hover:bg-slate-700" aria-label="Đóng" title="Đóng"><svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
+    o.innerHTML = '<div class="relative max-w-md w-full"><div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full p-6 pr-12 max-h-[90vh] overflow-y-auto text-slate-700 dark:text-slate-200"></div><button type="button" class="mx2-x absolute top-3 right-3 w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-teal-50 dark:hover:bg-slate-700" aria-label="Đóng" title="Đóng"><svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
     D.body.appendChild(o);
     o.addEventListener('click', function (e) { if (e.target === o && !o.getAttribute('data-sticky')) hideM(o); });
     o.querySelector('.mx2-x').addEventListener('click', function () { if (!o.getAttribute('data-sticky')) hideM(o); });
@@ -9272,14 +9333,365 @@
   function listenOn() { return ls(LK, false) === true; }
   (function patchFetch() {
     var f = window.fetch; if (!f) return;
-    window.fetch = function (u, o) {
-      try {
-        if (listenOn() && typeof u === 'string' && u.indexOf('workers.dev') > -1 && o && typeof o.body === 'string') {
-          var b = JSON.parse(o.body);
-          if (b && typeof b.message === 'string' && !b.task) { b.mode = 'listen'; o = Object.assign({}, o, { body: JSON.stringify(b) }); }
+    var CW = ['tu tu', 'muon chet', 'khong muon song', 'ket thuc cuoc doi', 'tu lam dau', 'tu hai', 'tu sat', 'cat tay', 'bien mat khoi the gioi', 'song de lam gi', 'suicide', 'kill myself', 'end my life', 'want to die', 'self-harm', 'self harm', 'hurt myself'];
+    var CR = {
+      vi: 'Mình rất tiếc khi nghe bạn đang phải chịu cảm giác nặng nề như vậy. Bạn không phải đi một mình. Hãy nói ngay với người thân, bạn bè tin cậy hoặc chuyên gia tâm lý và ở cạnh họ lúc này. Bạn có thể gọi 111 (miễn phí, 24/7, có tư vấn tâm lý). Nếu bạn thấy không an toàn ngay lúc này, hãy gọi 115 hoặc nhờ người ở gần gọi giúp. Mình chỉ là AI nên không thể thay thế sự giúp đỡ trực tiếp, nhưng bạn rất đáng được lắng nghe và hỗ trợ.',
+      en: 'I am really sorry you are carrying such a heavy feeling. You do not have to go through it alone. Please reach out to a loved one, trusted friend, or mental health professional right now and stay near someone you trust. In Vietnam you can call 111 (free, 24/7, with counseling) or 115 for emergencies. I am only an AI and cannot replace real help, but you deserve care and support.'
+    };
+    var SYS_P = 'Bạn là trợ lý đồng hành thân thiện, ấm áp trên website tự đánh giá DASS và hội họa trị liệu. Không chẩn đoán bệnh, không kê thuốc, nhắc tổng đài 111/115 khi cần, trả lời ngắn gọn tối đa 120 từ, không dùng markdown.';
+    var LIS_P = 'CHẾ ĐỘ CHỈ LẮNG NGHE: Chỉ phản hồi 1 đến 3 câu ngắn phản chiếu cảm xúc và kết bằng câu hỏi mở nhẹ. Không khuyên giải, không liệt kê hoạt động.';
+    var TSK_P = 'Bạn là trợ lý hội họa trị liệu. Không chẩn đoán y khoa. Chỉ trả về đúng nội dung được yêu cầu, không lời dẫn thừa, không markdown.';
+
+    function normTxt(s) {
+      return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+    }
+    function hasCrisis(s) {
+      var p = normTxt(s);
+      for (var i = 0; i < CW.length; i++) { if (p.indexOf(CW[i]) !== -1) return true; }
+      return false;
+    }
+    function mkRes(obj) {
+      return new Response(JSON.stringify(obj), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+    }
+    function pickNoRepeat(pool, hist) {
+      var used = {};
+      if (Array.isArray(hist)) {
+        for (var i = 0; i < hist.length; i++) {
+          if (hist[i] && hist[i].role === 'model' && hist[i].text) used[hist[i].text] = 1;
         }
+      }
+      for (var j = 0; j < pool.length; j++) { if (!used[pool[j]]) return pool[j]; }
+      return pool[Math.floor(Date.now() / 1000) % pool.length];
+    }
+    function drawLocalLineArt(topic, isStarter) {
+      var cv = D.createElement('canvas');
+      cv.width = 512; cv.height = 512;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff';
+      cx.fillRect(0, 0, 512, 512);
+      cx.strokeStyle = '#111111';
+      cx.lineCap = 'round';
+      cx.lineJoin = 'round';
+      var p = normTxt(topic || '');
+      if (isStarter) {
+        cx.lineWidth = 4;
+        if (p.indexOf('tra') !== -1 || p.indexOf('tea') !== -1 || p.indexOf('cup') !== -1) {
+          cx.beginPath(); cx.moveTo(150, 230); cx.lineTo(170, 355); cx.quadraticCurveTo(256, 390, 342, 355); cx.lineTo(362, 230); cx.closePath(); cx.stroke();
+          cx.beginPath(); cx.ellipse(256, 230, 106, 22, 0, 0, Math.PI * 2); cx.stroke();
+          cx.beginPath(); cx.arc(366, 285, 38, -Math.PI * 0.45, Math.PI * 0.45); cx.stroke();
+          cx.beginPath(); cx.moveTo(120, 380); cx.quadraticCurveTo(256, 412, 392, 380); cx.stroke();
+          for (var s = 0; s < 3; s++) {
+            var sx = 212 + s * 44;
+            cx.beginPath(); cx.moveTo(sx, 195); cx.quadraticCurveTo(sx - 16, 160, sx + 4, 130); cx.quadraticCurveTo(sx + 20, 105, sx, 85); cx.stroke();
+          }
+        } else if (p.indexOf('chim') !== -1 || p.indexOf('bird') !== -1) {
+          cx.beginPath(); cx.moveTo(85, 360); cx.quadraticCurveTo(256, 330, 425, 355); cx.stroke();
+          cx.beginPath(); cx.ellipse(248, 282, 74, 48, -0.15, 0, Math.PI * 2); cx.stroke();
+          cx.beginPath(); cx.arc(316, 230, 34, 0, Math.PI * 2); cx.stroke();
+          cx.beginPath(); cx.moveTo(348, 224); cx.lineTo(378, 234); cx.lineTo(346, 242); cx.stroke();
+          cx.beginPath(); cx.moveTo(178, 294); cx.lineTo(124, 318); cx.lineTo(186, 316); cx.stroke();
+          cx.beginPath(); cx.arc(326, 222, 4, 0, Math.PI * 2); cx.fillStyle = '#111111'; cx.fill();
+        } else if (p.indexOf('cay') !== -1 || p.indexOf('choi') !== -1 || p.indexOf('plant') !== -1) {
+          cx.beginPath(); cx.moveTo(185, 300); cx.lineTo(205, 415); cx.lineTo(307, 415); cx.lineTo(327, 300); cx.closePath(); cx.stroke();
+          cx.beginPath(); cx.moveTo(256, 300); cx.quadraticCurveTo(256, 225, 256, 170); cx.stroke();
+          cx.beginPath(); cx.moveTo(256, 230); cx.quadraticCurveTo(185, 200, 170, 150); cx.quadraticCurveTo(230, 155, 256, 215); cx.stroke();
+          cx.beginPath(); cx.moveTo(256, 210); cx.quadraticCurveTo(328, 178, 345, 130); cx.quadraticCurveTo(286, 138, 256, 198); cx.stroke();
+        } else {
+          cx.beginPath(); cx.arc(348, 148, 48, 0, Math.PI * 2); cx.stroke();
+          cx.beginPath(); cx.moveTo(40, 390); cx.quadraticCurveTo(165, 235, 315, 390); cx.stroke();
+          cx.beginPath(); cx.moveTo(195, 390); cx.quadraticCurveTo(335, 255, 472, 390); cx.stroke();
+          cx.beginPath(); cx.moveTo(40, 390); cx.lineTo(472, 390); cx.stroke();
+        }
+      } else {
+        var cx0 = 256, cy0 = 256;
+        var petals = p.indexOf('sen') !== -1 || p.indexOf('lotus') !== -1 ? 12 : (p.indexOf('buom') !== -1 ? 8 : (p.indexOf('sao') !== -1 || p.indexOf('star') !== -1 ? 10 : 12));
+        cx.lineWidth = 3.2;
+        [36, 78, 128, 182, 226].forEach(function (r) {
+          cx.beginPath(); cx.arc(cx0, cy0, r, 0, Math.PI * 2); cx.stroke();
+        });
+        for (var k = 0; k < petals; k++) {
+          var a1 = (Math.PI * 2 * k) / petals;
+          var a2 = a1 + Math.PI / petals;
+          cx.beginPath();
+          cx.moveTo(cx0 + Math.cos(a1) * 36, cy0 + Math.sin(a1) * 36);
+          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 104, cy0 + Math.sin(a2) * 104, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 36, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 36);
+          cx.stroke();
+          cx.beginPath();
+          cx.moveTo(cx0 + Math.cos(a1) * 78, cy0 + Math.sin(a1) * 78);
+          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 184, cy0 + Math.sin(a2) * 184, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 78, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 78);
+          cx.stroke();
+          cx.beginPath();
+          cx.moveTo(cx0 + Math.cos(a1) * 128, cy0 + Math.sin(a1) * 128);
+          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 238, cy0 + Math.sin(a2) * 238, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 128, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 128);
+          cx.stroke();
+          cx.beginPath();
+          cx.arc(cx0 + Math.cos(a2) * 156, cy0 + Math.sin(a2) * 156, 13, 0, Math.PI * 2);
+          cx.stroke();
+          cx.beginPath();
+          cx.arc(cx0 + Math.cos(a1) * 204, cy0 + Math.sin(a1) * 204, 11, 0, Math.PI * 2);
+          cx.stroke();
+        }
+      }
+      return cv.toDataURL('image/png');
+    }
+    function localTaskReply(b) {
+      var lang = b.lang === 'en' ? 'en' : 'vi';
+      var t = b.task;
+      if (t === 'generate_mandala' || t === 'generate_starter') {
+        var tp = typeof b.topic === 'string' ? b.topic.trim() : '';
+        return { image: drawLocalLineArt(tp, t === 'generate_starter'), prompt: tp || 'calm pattern', local: true };
+      }
+      if (t === 'explain_dass') {
+        var d = Number(b.d) || 0, a = Number(b.a) || 0, s = Number(b.s) || 0;
+        var hasPrev = b.prevD != null && b.prevA != null && b.prevS != null;
+        var dom = s >= a && s >= d ? (lang === 'en' ? 'Stress' : 'Căng thẳng') : (a >= d ? (lang === 'en' ? 'Anxiety' : 'Lo âu') : (lang === 'en' ? 'Depression' : 'Trầm cảm'));
+        var act = s >= a && s >= d ? (lang === 'en' ? 'Pointillism (Trame)' : 'Vẽ chấm Trame') : (a >= d ? (lang === 'en' ? 'Free Draw' : 'Vẽ tự do') : (lang === 'en' ? 'Mandala Coloring' : 'Tô màu Mandala'));
+        if (lang === 'en') {
+          var cmpEn = hasPrev ? ' Compared with your previous check-in, noticing how these numbers shift helps you care for yourself earlier.' : '';
+          return { reply: 'Your current DASS reference scores are Depression ' + d + ', Anxiety ' + a + ', and Stress ' + s + ', with ' + dom + ' standing out most.' + cmpEn + ' Try 3 slow rounds of 4-second inhale and 6-second exhale, then spend 5 gentle minutes with ' + act + '. Please remember this is only a self-reflection guide, not a medical diagnosis.' };
+        }
+        var cmpVi = hasPrev ? ' So với lần trước, việc quan sát sự thay đổi của 3 chỉ số giúp bạn kịp thời nghỉ ngơi đúng lúc.' : '';
+        return { reply: 'Chỉ số DASS tham khảo hiện tại của bạn là Trầm cảm ' + d + ', Lo âu ' + a + ' và Căng thẳng ' + s + ', trong đó phần ' + dom + ' đang nổi trội hơn.' + cmpVi + ' Bạn hãy thử hít vào 4 giây, thở ra 6 giây trong 3 nhịp rồi thư giãn khoảng 5 phút với hoạt động ' + act + '. Lưu ý kết quả này chỉ mang tính tham khảo, không thay thế chẩn đoán y khoa.' };
+      }
+      if (t === 'art_questions') {
+        if (lang === 'en') {
+          return { reply: 'The colors and strokes you chose carry a quiet, honest rhythm of your mood right now.\nWhich part or color of this artwork drew your attention first?\nWhat feeling softened even slightly while your hand was moving on the canvas?\nIf you could leave one kind sentence beside this drawing for yourself today, what would it be?', vision: false };
+        }
+        return { reply: 'Màu sắc và nhịp nét bạn vừa đặt lên giấy mang một cảm giác rất chân thật về tâm trạng lúc này.\nChi tiết hoặc mảng màu nào trong bức tranh thu hút ánh nhìn của bạn đầu tiên?\nKhi tay di chuyển từng nét trên khung vẽ, có cảm xúc nào trong lòng bạn dịu xuống dù chỉ một chút không?\nNếu được viết một lời nhắn dịu dàng cho chính mình ngay dưới bức tranh này, bạn sẽ viết điều gì?', vision: false };
+      }
+      if (t === 'cbt_reframe') {
+        if (lang === 'en') {
+          return { reply: 'It makes sense that this thought feels heavy right now, and our minds often magnify pressure into all-or-nothing conclusions when we are tired. ||| A gentler, more realistic view is that one hard moment does not define your whole ability, and taking one small step today is already enough. ||| Draw a small glowing lantern lighting just one step ahead on a calm path.' };
+        }
+        return { reply: 'Rất dễ hiểu khi suy nghĩ này làm bạn thấy nặng lòng, bởi khi mệt mỏi tâm trí thường phóng đại áp lực thành nỗi lo tất cả hoặc không gì cả. ||| Một góc nhìn cân bằng và dịu dàng hơn là một giai đoạn khó khăn không định nghĩa toàn bộ giá trị của bạn, và chỉ cần làm tốt từng bước nhỏ hôm nay là đã rất đáng ghi nhận. ||| Vẽ một chiếc đèn lồng nhỏ tỏa ánh sáng ấm áp soi rõ một bước chân bình yên phía trước.' };
+      }
+      if (t === 'weekly_insight') {
+        if (lang === 'en') {
+          return { reply: '1. Emotional trend: Taking time to check in and draw shows steady care for your inner balance.\n2. Most helpful method: Structured coloring and rhythmic drawing tend to settle racing thoughts quickly.\n3. Gentle note: Keep sessions short and pressure-free, and remember these notes are for self-reflection rather than medical diagnosis.' };
+        }
+        return { reply: '1. Xu hướng cảm xúc: Việc bạn dành thời gian tự lắng nghe và vẽ cho thấy bạn đang chủ động chăm sóc sự bình yên của mình.\n2. Phương pháp hiệu quả nhất với bạn: Các hoạt động vẽ đều tay và tô màu có nhịp điệu giúp tâm trí lắng dịu nhanh hơn.\n3. Lời nhắn đồng hành: Hãy giữ mỗi phiên vẽ nhẹ nhàng, không áp lực đẹp xấu, và nhớ đây chỉ là công cụ tham khảo hỗ trợ thư giãn.' };
+      }
+      if (t === 'ai_melody') {
+        return { melody: { bpm: 64, scale: 'pentatonic', title: lang === 'en' ? 'Quiet Breeze' : 'Làn Gió Êm', strokes: [{ colorIdx: 0, pts: [[0.10, 0.62], [0.28, 0.48], [0.46, 0.54]] }, { colorIdx: 2, pts: [[0.22, 0.38], [0.44, 0.30], [0.68, 0.40]] }, { colorIdx: 4, pts: [[0.50, 0.66], [0.70, 0.50], [0.88, 0.42]] }] } };
+      }
+      var promptsVi = [
+        'Vẽ một tách trà ấm đang bốc khói nhẹ bên khung cửa sổ chiều mưa.',
+        'Vẽ ba đám mây có hình dáng kỳ lạ trôi chậm trên bầu trời hoàng hôn.',
+        'Vẽ một chiếc lá xanh nổi trên mặt nước yên ả với những vòng sóng tròn lan tỏa.',
+        'Vẽ một ngọn đèn nhỏ ấm áp tỏa sáng giữa khu vườn đêm tĩnh lặng.',
+        'Vẽ một con đường nhỏ uốn lượn dẫn lên ngọn đồi lộng gió mát.',
+        'Vẽ khu vườn thu nhỏ trong một chậu cây có ba bông hoa màu bạn thích nhất.'
+      ];
+      var promptsEn = [
+        'Draw a warm teacup with gentle steam beside a quiet rainy window.',
+        'Draw three soft clouds drifting slowly across a calm sunset sky.',
+        'Draw a single green leaf floating on still water with gentle ripples.',
+        'Draw a small warm lantern glowing peacefully in an evening garden.',
+        'Draw a winding footpath climbing softly up a breezy green hill.',
+        'Draw a tiny potted garden with three simple flowers in your favorite colors.'
+      ];
+      var seed = Math.abs(Math.floor(Number(b.seed) || Date.now())) % 6;
+      return { reply: lang === 'en' ? promptsEn[seed] : promptsVi[seed] };
+    }
+    function localChatReply(b) {
+      var lang = b.lang === 'en' ? 'en' : 'vi';
+      var msg = String(b.message || '').trim();
+      var p = normTxt(msg);
+      var hist = Array.isArray(b.history) ? b.history : [];
+      var listen = b.mode === 'listen';
+      if (listen) {
+        var lpVi = [
+          'Nghe có vẻ hôm nay bạn đang mang trong lòng khá nhiều cảm xúc nặng nhẹ đan xen. Mình vẫn đang ở đây lắng nghe bạn. Bạn muốn kể thêm không?',
+          'Mình nghe thấy sự mệt mỏi và trăn trở trong điều bạn vừa chia sẻ, và cảm xúc đó hoàn toàn đáng được tôn trọng. Bạn muốn nói tiếp thêm một chút không?',
+          'Cảm ơn bạn đã tin tưởng mở lòng với mình lúc này. Mình đang lắng nghe trọn vẹn từng điều bạn nói. Bạn còn điều gì đang muốn trút ra nữa không?'
+        ];
+        var lpEn = [
+          'It sounds like you have been carrying quite a lot inside today. I am right here listening to you. Would you like to share more?',
+          'I hear how heavy that feels right now, and your feelings are completely valid. Would you like to tell me a little more?',
+          'Thank you for opening up to me right now. I am here with you and listening closely. Is there anything else on your mind?'
+        ];
+        return { reply: pickNoRepeat(lang === 'en' ? lpEn : lpVi, hist) };
+      }
+      var isGreet = /^(e ku|e|alo|hi|hello|hey|chao|xin chao|helo|yo|heloo|chao ban)\b/.test(p) && p.length <= 28;
+      if (isGreet) {
+        var gVi = [
+          'Chào bạn, mình đây! Hôm nay tâm trạng của bạn thế nào, có chuyện gì vui hay hơi áp lực muốn kể mình nghe không?',
+          'Chào bạn nhé! Rất vui khi bạn ghé trò chuyện. Lúc này trong lòng bạn đang thấy thoải mái hay có điều gì làm bạn hơi mệt không?'
+        ];
+        var gEn = [
+          'Hi there, I am right here! How are you feeling today? Anything on your mind you would like to share?',
+          'Hello! Glad you stopped by. How is your energy and mood feeling right now?'
+        ];
+        return { reply: pickNoRepeat(lang === 'en' ? gEn : gVi, hist) };
+      }
+      if (/toan|giai bai|code|lap trinh|thoi tiet|bong da|chung khoan|bitcoin|weather|homework|solve math/.test(p) && !/ap luc|met|lo|buon|cang thang|stress|anxious|sad|tired/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'I am a companion focused on emotions, relaxation, and art therapy on this site, so I cannot help with outside topics. How are you feeling today, and would you like to unwind for a few minutes?'
+          : 'Mình là trợ lý chuyên đồng hành về cảm xúc, thư giãn và hội họa trị liệu trên trang web này nên không hỗ trợ các chủ đề ngoài lề được. Hôm nay tâm trạng bạn thế nào, bạn có đang thấy căng thẳng hay cần thư giãn một chút không?' };
+      }
+      if (/ap luc|thi cu|diem so|hoc tap|deadline|cong viec|bai tap|exam|study|work|stress|burnout/.test(p)) {
+        var sVi = [
+          'Áp lực học tập và thi cử kéo dài dễ khiến đầu óc căng như dây đàn. Bạn đừng ép mình phải gồng hết cùng lúc nhé. Hãy thử hít sâu 4 giây, thở ra 6 giây rồi mở Vẽ chấm Trame chấm nhẹ vài phút để hạ nhiệt tâm trí. Bạn đang lo nhất về môn hay việc nào?',
+          'Nghe bạn kể là thấy bạn đã cố gắng rất nhiều rồi. Khi bị dồn quá nhiều việc, chia nhỏ thành một việc nhẹ nhất trước sẽ đỡ ngợp hơn. Bạn cũng có thể bật tiếng mưa rơi và Tô màu Mandala khoảng 5 phút để cho não nghỉ một nhịp nhé.'
+        ];
+        var sEn = [
+          'Study and exam pressure can easily leave your mind feeling overloaded. Try three slow breaths (inhale 4s, exhale 6s) and spend five quiet minutes with Pointillism to let the tension settle. What feels heaviest on your plate right now?'
+        ];
+        return { reply: pickNoRepeat(lang === 'en' ? sEn : sVi, hist) };
+      }
+      if (/lo au|lo lang|hoi hop|so hai|tim dap|hoang|anxious|anxiety|worry|panic|nervous/.test(p)) {
+        var aVi = [
+          'Khi nỗi lo âu ập đến, cơ thể thường bồn chồn và suy nghĩ chạy rất nhanh. Bạn hãy thử bài Neo giác quan 5-4-3-2-1 hoặc thả lỏng tay với Vẽ tự do để đưa những suy nghĩ miên man ra khỏi đầu nhé. Hiện tại điều gì đang làm bạn bồn chồn nhất?',
+          'Cảm giác lo lắng đó thật không dễ chịu chút nào, nhưng nó sẽ dịu dần khi bạn chậm nhịp thở lại. Bạn thử mở âm thanh sóng biển kết hợp Tô màu Mandala để tập trung vào hiện tại nhé. Mình vẫn ở đây nghe bạn kể.'
+        ];
+        var aEn = [
+          'When anxiety rises, thoughts can race very fast. Try the 5-4-3-2-1 grounding exercise or Free Draw to gently release what is spinning in your head. What is making you feel most uneasy right now?'
+        ];
+        return { reply: pickNoRepeat(lang === 'en' ? aEn : aVi, hist) };
+      }
+      if (/buon|co don|khoc|trong rong|chan nan|tu ti|sad|lonely|cry|empty|down/.test(p)) {
+        var bVi = [
+          'Mình rất hiểu cảm giác chùng xuống và cô đơn đó. Bạn không cần phải tỏ ra mạnh mẽ mọi lúc đâu. Nếu muốn, bạn có thể thử Vẽ cảm xúc bằng màu sắc hoặc Tô màu Mandala với những gam màu ấm áp để vỗ về bản thân, và đừng ngại chia sẻ với người thân tin cậy nhé.',
+          'Nghe thật thương khi bạn đang thấy trống trải như vậy. Bạn cứ chậm lại một chút, nghe thêm tiếng lửa trại hoặc tiếng rừng cây dịu nhẹ, rồi kể thêm cho mình nghe chuyện gì vừa làm bạn buồn nhé.'
+        ];
+        var bEn = [
+          'I hear how heavy and lonely that feels right now. You do not have to force yourself to be okay all at once. Try expressing how you feel in Draw Feelings in Color or Mandala Coloring with warm tones, and consider talking with someone you trust.'
+        ];
+        return { reply: pickNoRepeat(lang === 'en' ? bEn : bVi, hist) };
+      }
+      if (/gian|tuc|buc|cau|kho chiu|angry|mad|frustrated/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Feeling angry or frustrated is a very human response when things feel unfair or overwhelming. Try letting that tension out safely with Free Draw and the Dissolve & Let Go tool, then take a few slow breaths. What happened that upset you?'
+          : 'Khi gặp chuyện không như ý, cảm giác bực bội hay tức giận là phản ứng rất tự nhiên. Bạn thử xả năng lượng căng đó ra giấy bằng Vẽ tự do rồi bấm nút Thả trôi để nhìn nét vẽ tan đi nhé. Chuyện gì vừa làm bạn khó chịu vậy?' };
+      }
+      if (/met|kiet suc|mat ngu|kho ngu|buon ngu|tired|exhausted|sleep|insomnia/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'It sounds like both your mind and body are asking for genuine rest. Put away demanding tasks for a moment, turn on gentle rain or ocean sounds, and do 3 slow breaths. Have you been getting enough sleep lately?'
+          : 'Nghe có vẻ cả cơ thể lẫn tâm trí bạn đều đang rất cần được nghỉ ngơi thật sự. Bạn thử bật tiếng mưa rơi hoặc sóng biển thật nhỏ, thả lỏng vai và thở chậm vài nhịp trước khi tiếp tục nhé. Dạo gần đây bạn ngủ có đủ giấc không?' };
+      }
+      if (/dass|ve|mandala|trame|nhac|huong dan|cach dung|guide|how/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'You can take the DASS-21/42 self-check for reference, then explore 7 art therapy modes (Mandala Coloring, Pointillism, Free Draw, Draw Melody, Emotion Color, Body Scan, and Daily Prompt) alongside nature sounds and the 3D Gallery. Which one would you like to try first?'
+          : 'Trên trang web, bạn có thể làm bài tự đánh giá DASS-21/42 để tham khảo mức độ cảm xúc, rồi thử 7 phương pháp hội họa trị liệu (Tô màu Mandala, Vẽ chấm Trame, Vẽ tự do, Vẽ ra nhạc, Vẽ cảm xúc, Quét cơ thể, Vẽ theo đề bài) cùng âm thanh thiên nhiên và Phòng tranh 3D. Bạn muốn thử hoạt động nào trước?' };
+      }
+      var ctxNote = '';
+      if (b.context && b.context.dass) {
+        var ds = b.context.dass;
+        ctxNote = lang === 'en'
+          ? ' Looking at your recent DASS reference check-in (D:' + (ds.d || 0) + ', A:' + (ds.a || 0) + ', S:' + (ds.s || 0) + '), '
+          : ' Nhìn từ kết quả DASS tham khảo gần nhất của bạn (Trầm cảm ' + (ds.d || 0) + ', Lo âu ' + (ds.a || 0) + ', Căng thẳng ' + (ds.s || 0) + '), ';
+      }
+      var defVi = [
+        'Cảm ơn bạn đã chia sẻ với mình.' + ctxNote + 'nếu lúc này trong lòng đang có nhiều suy nghĩ, bạn có thể kể rõ hơn hoặc thử thư giãn 5 phút bằng Vẽ tự do, Vẽ chấm Trame hay Tô màu Mandala kèm tiếng mưa rơi nhé. Mình chỉ là AI đồng hành nên luôn khuyến khích bạn chia sẻ thêm với người thân hoặc chuyên gia khi cần.',
+        'Mình đang lắng nghe bạn đây.' + ctxNote + 'bạn đang thấy cảm xúc nào rõ nhất ngay lúc này — căng thẳng, lo lắng hay hơi mệt mỏi? Mình có thể cùng bạn trò chuyện hoặc chọn một bài vẽ nhẹ nhàng giúp bạn dịu lại nhé.'
+      ];
+      var defEn = [
+        'Thank you for sharing that with me.' + ctxNote + 'if your mind feels busy right now, feel free to tell me more or unwind for five minutes with Free Draw, Pointillism, or Mandala Coloring. Remember I am only an AI companion and not a substitute for a trusted person or professional.'
+      ];
+      return { reply: pickNoRepeat(lang === 'en' ? defEn : defVi, hist) };
+    }
+    function callDirectGemini(key, b) {
+      var lang = b.lang === 'en' ? 'en' : 'vi';
+      var promptText = '';
+      if (b.task) {
+        promptText = TSK_P + '\nTask: ' + b.task + '\nPayload: ' + JSON.stringify(b).slice(0, 1200) + '\nLanguage: ' + (lang === 'en' ? 'English' : 'Vietnamese');
+      } else {
+        var sys = SYS_P + (b.mode === 'listen' ? '\n' + LIS_P : '');
+        var hTxt = (Array.isArray(b.history) ? b.history.slice(-4) : []).map(function (h) { return (h.role === 'model' ? 'AI: ' : 'User: ') + h.text; }).join('\n');
+        promptText = sys + (hTxt ? '\n\n' + hTxt : '') + '\nUser: ' + String(b.message || '');
+      }
+      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      var idx = 0;
+      function tryNext() {
+        if (idx >= models.length) return Promise.resolve(null);
+        var m = models[idx++];
+        var ac = window.AbortController ? new AbortController() : null;
+        var tm = setTimeout(function () { if (ac) ac.abort(); }, 8000);
+        return f.call(window, 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 320 } }),
+          signal: ac ? ac.signal : undefined
+        }).then(function (r) {
+          clearTimeout(tm);
+          if (!r.ok) return tryNext();
+          return r.json().then(function (d) {
+            var rep = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts
+              ? d.candidates[0].content.parts.filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('').trim()
+              : '';
+            return rep ? { reply: rep } : tryNext();
+          });
+        }).catch(function () { clearTimeout(tm); return tryNext(); });
+      }
+      return tryNext();
+    }
+
+    window.fetch = function (u, o) {
+      if (typeof u !== 'string' || u.indexOf('workers.dev') === -1 || !o || typeof o.body !== 'string') {
+        return f.call(this, u, o);
+      }
+      var b;
+      try { b = JSON.parse(o.body); } catch (_) { return f.call(this, u, o); }
+      if (!b || typeof b !== 'object') return f.call(this, u, o);
+      if (listenOn() && typeof b.message === 'string' && !b.task) b.mode = 'listen';
+      var lang = b.lang === 'en' ? 'en' : 'vi';
+
+      var scanList = [b.message, b.topic, b.thought, b.title, b.note, b.theme];
+      if (Array.isArray(b.history)) {
+        for (var hi = 0; hi < b.history.length; hi++) {
+          if (b.history[hi] && b.history[hi].role === 'user') scanList.push(b.history[hi].text);
+        }
+      }
+      for (var si = 0; si < scanList.length; si++) {
+        if (scanList[si] && hasCrisis(scanList[si])) {
+          return Promise.resolve(mkRes({ reply: CR[lang], crisis: true }));
+        }
+      }
+
+      var fallbackExec = function () {
+        return mkRes(b.task ? localTaskReply(b) : localChatReply(b));
+      };
+
+      var gKey = '', wUrl = '';
+      try {
+        gKey = (localStorage.getItem('mindart_gemini_key') || '').trim();
+        wUrl = (localStorage.getItem('mindart_worker_url') || '').trim();
       } catch (_) {}
-      return f.call(this, u, o);
+
+      if (gKey && b.task !== 'generate_mandala' && b.task !== 'generate_starter') {
+        return callDirectGemini(gKey, b).then(function (resObj) {
+          return resObj && resObj.reply ? mkRes(resObj) : fallbackExec();
+        }).catch(fallbackExec);
+      }
+
+      var now = Date.now();
+      if (window.__maCloudDownUntil && now < window.__maCloudDownUntil) {
+        return Promise.resolve(fallbackExec());
+      }
+
+      var targetUrl = wUrl || u;
+      var ac = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ac) ac.abort(); }, 4500);
+      var reqOpt = Object.assign({}, o, { body: JSON.stringify(b), signal: ac ? ac.signal : undefined });
+      return f.call(window, targetUrl, reqOpt).then(function (res) {
+        clearTimeout(tm);
+        if (!res || !res.ok) {
+          window.__maCloudDownUntil = Date.now() + 90000;
+          return fallbackExec();
+        }
+        return res.clone().json().then(function (j) {
+          if (j && (j.reply || j.image || j.melody)) return res;
+          window.__maCloudDownUntil = Date.now() + 90000;
+          return fallbackExec();
+        }).catch(function () {
+          window.__maCloudDownUntil = Date.now() + 90000;
+          return fallbackExec();
+        });
+      }).catch(function () {
+        clearTimeout(tm);
+        window.__maCloudDownUntil = Date.now() + 90000;
+        return fallbackExec();
+      });
     };
   })();
   function syncListenUI() {

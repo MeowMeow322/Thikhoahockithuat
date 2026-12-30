@@ -1,4 +1,7 @@
-const ALLOWED_ORIGINS = ["https://meowmeow322.github.io"];
+const ALLOWED_ORIGINS = ["https://meowmeow322.github.io", "http://localhost", "http://127.0.0.1"];
+function isAllowedOrigin(origin) {
+  return ALLOWED_ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
 const DEFAULT_MODEL = "gemma-4-26b-a4b-it";
 const DEFAULT_FALLBACK = "gemma-4-31b-it";
 const MAX_MESSAGE = 500;
@@ -102,7 +105,7 @@ function audienceHint(aud, lang) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowed = ALLOWED_ORIGINS.includes(origin);
+    const allowed = isAllowedOrigin(origin);
     const cors = {
       "Access-Control-Allow-Origin": allowed ? origin : ALLOWED_ORIGINS[0],
       "Access-Control-Allow-Methods": "POST, OPTIONS",
