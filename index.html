@@ -1455,8 +1455,7 @@
         min-width: 0 !important;
       }
     }
-    #canvas-top-bar,
-    #canvas-extra-drawer {
+    #canvas-top-bar {
       border-color: var(--iuh-border) !important;
     }
     #canvas-mode-switch {
@@ -1482,6 +1481,22 @@
       border: 0 !important;
       border-radius: 0 !important;
       padding: 0.15rem 0 !important;
+    }
+    #canvas-draw-bar :is(#palette-preset, #brush-style) {
+      min-height: 32px !important;
+      height: 32px !important;
+      padding: 0 0.6rem !important;
+      font-size: 0.75rem !important;
+      border-radius: 9999px !important;
+    }
+    #brush-size {
+      width: 4.25rem !important;
+    }
+    #canvas-draw-bar :is(#btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #btn-panel-expand),
+    #canvas-draw-bar #sym-wrap button {
+      min-height: 32px !important;
+      padding-inline: 0.7rem !important;
+      font-size: 0.75rem !important;
     }
 
     :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #btn-undo, #btn-clear, #btn-grid-toggle, #btn-symmetry-toggle, #ml-pen, #ml-eraser, #ml-undo, #ml-clear) {
@@ -4496,7 +4511,7 @@
           </div>
         </div>
 
-        <div id="canvas-draw-bar" class="sticky top-0 z-30 w-full flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-2 mb-2">
+        <div id="canvas-draw-bar" class="sticky top-0 z-30 w-full flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-2">
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-tool-brush" title="Cọ vẽ" class="shrink-0">
               <i data-lucide="paintbrush" class="w-4 h-4"></i>
@@ -4508,8 +4523,6 @@
               <i data-lucide="eraser" class="w-4 h-4"></i>
             </button>
           </div>
-
-          <button id="btn-more-tools-toggle" type="button" aria-expanded="false" class="ml-auto sm:ml-0 sm:order-last text-xs whitespace-nowrap shrink-0">Công cụ &amp; AI ▾</button>
 
           <span class="hidden sm:inline-block h-4 w-px bg-slate-200 dark:bg-slate-700 shrink-0"></span>
 
@@ -4525,6 +4538,57 @@
               <i data-lucide="plus" class="w-3.5 h-3.5 pointer-events-none"></i>
             </button>
           </div>
+
+          <span class="hidden sm:inline-block h-4 w-px bg-slate-200 dark:bg-slate-700 shrink-0"></span>
+
+          <div id="canvas-extra-tools" class="flex flex-wrap items-center gap-1.5">
+            <select id="palette-preset" aria-label="Chọn gam màu khoáng" class="min-h-[32px] text-xs px-2.5 py-1">
+              <option value="pine">Gam Rừng thông</option>
+              <option value="earth">Gam Đất ấm</option>
+              <option value="mist">Gam Sương sớm</option>
+            </select>
+            <div id="brush-size-wrap" class="flex flex-wrap items-center gap-1.5">
+              <i data-lucide="circle" class="w-3 h-3 text-slate-400"></i>
+              <input type="range" id="brush-size" min="2" max="30" value="8" class="w-16">
+              <i data-lucide="circle" class="w-5 h-5 text-slate-400"></i>
+              <select id="brush-style" aria-label="Kiểu đầu cọ" class="min-h-[32px] text-xs px-2.5 py-1">
+                <option value="solid">Cọ nét chuẩn</option>
+                <option value="watercolor">Cọ màu nước</option>
+                <option value="calligraphy">Cọ thanh đậm</option>
+              </select>
+            </div>
+            <div id="canvas-aux-group" class="flex flex-wrap items-center gap-1.5 max-w-full">
+              <button id="btn-grid-toggle" type="button" title="Lưới chấm dẫn hướng" aria-pressed="false">
+                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>
+              </button>
+              <button id="btn-squiggle" type="button" title="Nét gợi mở (Squiggle)" class="hidden text-xs whitespace-nowrap">Nét gợi mở</button>
+              <button id="btn-dissolve-worry" type="button" title="Thả trôi muộn phiền" class="hidden text-xs whitespace-nowrap">Thả trôi</button>
+            </div>
+            <button id="btn-toggle-starter" type="button" class="hidden text-xs whitespace-nowrap">Mẫu AI dễ vẽ</button>
+            <button id="btn-toggle-ai-dock" type="button" class="text-xs whitespace-nowrap">Trợ lý AI</button>
+          </div>
+        </div>
+
+        <div id="ai-starter-bar" class="hidden w-full mb-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <div id="ai-starter-input-row" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="ai-starter-input" type="text" maxlength="100" placeholder="Nhập mẫu dễ vẽ (vd: tách trà, chồi cây)..." class="min-w-0 w-full sm:w-auto sm:flex-1 px-3 py-2 text-xs">
+            <button id="btn-ai-starter-gen" type="button" class="min-h-[36px] px-4 py-1.5 text-white text-xs whitespace-nowrap">Tạo mẫu AI dễ vẽ</button>
+          </div>
+          <div id="ai-starter-chips" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 mt-2 overflow-x-auto pb-1">
+            <button type="button" data-stchip="Tách trà ấm" class="shrink-0 whitespace-nowrap text-xs">Tách trà ấm</button>
+            <button type="button" data-stchip="Chồi cây nhỏ" class="shrink-0 whitespace-nowrap text-xs">Chồi cây nhỏ</button>
+            <button type="button" data-stchip="Ngọn đồi &amp; mặt trời" class="shrink-0 whitespace-nowrap text-xs">Ngọn đồi &amp; mặt trời</button>
+            <button type="button" data-stchip="Chú chim nhỏ" class="shrink-0 whitespace-nowrap text-xs">Chú chim nhỏ</button>
+          </div>
+          <div id="ai-starter-controls" class="hidden flex flex-wrap items-center gap-2 mt-2">
+            <button id="btn-starter-trace" type="button" class="min-h-[34px] px-3 py-1 rounded-md border border-[#1a73e8] bg-[#e8f0fe] text-[#1a73e8] text-xs font-semibold">Giấy can mờ</button>
+            <button id="btn-starter-ref" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Khung mẫu góc</button>
+            <button id="btn-starter-3x3" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Lưới 3x3</button>
+            <label class="inline-flex items-center gap-1.5 text-xs"><span>Độ mờ</span><input id="ai-starter-opacity" type="range" min="0" max="60" value="28" class="w-20"></label>
+            <button id="btn-starter-toggle" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Ẩn mẫu</button>
+            <button id="btn-starter-change" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Đổi mẫu khác</button>
+          </div>
+          <p id="ai-starter-msg" class="hidden mt-1.5 text-xs"></p>
         </div>
 
         <div id="custom-color-panel" class="hidden absolute z-40 top-24 left-3 p-3.5 w-60">
@@ -4547,57 +4611,6 @@
             <img id="ai-starter-ref-img" alt="Mẫu AI" class="w-full h-full object-contain block">
           </div>
           <canvas id="art-canvas" class="touch-none block mx-auto"></canvas>
-        </div>
-
-        <div id="canvas-extra-drawer" class="hidden w-full mt-2.5 pt-2.5 border-t flex-col gap-2">
-          <div id="canvas-extra-tools" class="flex flex-wrap items-center gap-2">
-            <select id="palette-preset" aria-label="Chọn gam màu khoáng" class="min-h-[36px] text-xs px-2.5 py-1">
-              <option value="pine">Gam Rừng thông</option>
-              <option value="earth">Gam Đất ấm</option>
-              <option value="mist">Gam Sương sớm</option>
-            </select>
-            <div id="brush-size-wrap" class="flex flex-wrap items-center gap-1.5">
-              <i data-lucide="circle" class="w-3 h-3 text-slate-400"></i>
-              <input type="range" id="brush-size" min="2" max="30" value="8" class="w-20">
-              <i data-lucide="circle" class="w-5 h-5 text-slate-400"></i>
-              <select id="brush-style" aria-label="Kiểu đầu cọ" class="min-h-[36px] text-xs px-2.5 py-1">
-                <option value="solid">Cọ nét chuẩn</option>
-                <option value="watercolor">Cọ màu nước</option>
-                <option value="calligraphy">Cọ thanh đậm</option>
-              </select>
-            </div>
-            <div id="canvas-aux-group" class="flex flex-wrap items-center gap-1.5 max-w-full">
-              <button id="btn-grid-toggle" type="button" title="Lưới chấm dẫn hướng" aria-pressed="false">
-                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>
-              </button>
-              <button id="btn-squiggle" type="button" title="Nét gợi mở (Squiggle)" class="hidden text-xs whitespace-nowrap">Nét gợi mở</button>
-              <button id="btn-dissolve-worry" type="button" title="Thả trôi muộn phiền" class="hidden text-xs whitespace-nowrap">Thả trôi</button>
-            </div>
-            <button id="btn-toggle-starter" type="button" class="hidden text-xs whitespace-nowrap">Mẫu AI dễ vẽ</button>
-            <button id="btn-toggle-ai-dock" type="button" class="text-xs whitespace-nowrap">Trợ lý AI</button>
-          </div>
-
-          <div id="ai-starter-bar" class="hidden w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
-            <div id="ai-starter-input-row" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <input id="ai-starter-input" type="text" maxlength="100" placeholder="Nhập mẫu dễ vẽ (vd: tách trà, chồi cây)..." class="min-w-0 w-full sm:w-auto sm:flex-1 px-3 py-2 text-xs">
-              <button id="btn-ai-starter-gen" type="button" class="min-h-[36px] px-4 py-1.5 text-white text-xs whitespace-nowrap">Tạo mẫu AI dễ vẽ</button>
-            </div>
-            <div id="ai-starter-chips" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 mt-2 overflow-x-auto pb-1">
-              <button type="button" data-stchip="Tách trà ấm" class="shrink-0 whitespace-nowrap text-xs">Tách trà ấm</button>
-              <button type="button" data-stchip="Chồi cây nhỏ" class="shrink-0 whitespace-nowrap text-xs">Chồi cây nhỏ</button>
-              <button type="button" data-stchip="Ngọn đồi &amp; mặt trời" class="shrink-0 whitespace-nowrap text-xs">Ngọn đồi &amp; mặt trời</button>
-              <button type="button" data-stchip="Chú chim nhỏ" class="shrink-0 whitespace-nowrap text-xs">Chú chim nhỏ</button>
-            </div>
-            <div id="ai-starter-controls" class="hidden flex flex-wrap items-center gap-2 mt-2">
-              <button id="btn-starter-trace" type="button" class="min-h-[34px] px-3 py-1 rounded-md border border-[#1a73e8] bg-[#e8f0fe] text-[#1a73e8] text-xs font-semibold">Giấy can mờ</button>
-              <button id="btn-starter-ref" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Khung mẫu góc</button>
-              <button id="btn-starter-3x3" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Lưới 3x3</button>
-              <label class="inline-flex items-center gap-1.5 text-xs"><span>Độ mờ</span><input id="ai-starter-opacity" type="range" min="0" max="60" value="28" class="w-20"></label>
-              <button id="btn-starter-toggle" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Ẩn mẫu</button>
-              <button id="btn-starter-change" type="button" class="min-h-[34px] px-3 py-1 rounded-md border text-xs">Đổi mẫu khác</button>
-            </div>
-            <p id="ai-starter-msg" class="hidden mt-1.5 text-xs"></p>
-          </div>
         </div>
       </div>
 
@@ -5851,6 +5864,7 @@
           syncCanvasModeSwitch(nextMode);
           if (currentTool === 'bucket') setTool('brush');
           updateAI();
+          requestAnimationFrame(() => refitCanvas());
         });
       });
     }
@@ -5907,7 +5921,7 @@
       const mStyle = mainEl ? getComputedStyle(mainEl) : null;
       const mainPadY = mStyle ? (parseFloat(mStyle.paddingTop) || 0) + (parseFloat(mStyle.paddingBottom) || 0) : 24;
       let chromeH = 0;
-      ['canvas-top-bar', 'canvas-draw-bar', 'canvas-extra-drawer'].forEach(id => {
+      ['canvas-top-bar', 'canvas-draw-bar', 'ai-starter-bar', 'canvas-extra-drawer'].forEach(id => {
         const el = document.getElementById(id);
         if (!el || el.classList.contains('hidden')) return;
         const cs = getComputedStyle(el);
@@ -6033,6 +6047,27 @@
     }
     window.addEventListener('resize', scheduleRefitCanvas);
     document.addEventListener('fullscreenchange', scheduleRefitCanvas);
+    if (typeof ResizeObserver !== 'undefined') {
+      const barHeights = new WeakMap();
+      const barRO = new ResizeObserver(entries => {
+        const sc = document.getElementById('screen-canvas');
+        if (!sc || sc.classList.contains('hidden')) return;
+        let changed = false;
+        entries.forEach(entry => {
+          const h = entry.contentRect ? entry.contentRect.height : entry.target.getBoundingClientRect().height;
+          const prev = barHeights.get(entry.target);
+          if (prev === undefined || Math.abs(h - prev) >= 1) {
+            barHeights.set(entry.target, h);
+            if (prev !== undefined) changed = true;
+          }
+        });
+        if (changed) requestAnimationFrame(refitCanvas);
+      });
+      ['canvas-top-bar', 'canvas-draw-bar', 'ai-starter-bar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) barRO.observe(el);
+      });
+    }
 
     function initCanvas() {
       canvas = document.getElementById('art-canvas');
@@ -9491,8 +9526,6 @@
   var head = panel.querySelector('h3').parentElement;
   var topActs = document.getElementById('canvas-top-actions');
   var extraTools = document.getElementById('canvas-extra-tools');
-  var extraDrawer = document.getElementById('canvas-extra-drawer');
-  var moreBtn = document.getElementById('btn-more-tools-toggle');
   var B = 'min-h-[36px] px-2.5 py-1.5 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#303134] text-xs font-medium text-[#202124] dark:text-[#e8eaed] hover:border-[#1a73e8] whitespace-nowrap';
   var hide = document.createElement('button'); hide.type = 'button'; hide.id = 'btn-panel-collapse'; hide.className = 'ml-auto ' + B;
   head.appendChild(hide);
@@ -9502,12 +9535,6 @@
   function apply() {
     hide.textContent = en() ? 'Collapse' : 'Thu gọn';
     show.textContent = en() ? 'Analysis' : 'Phân tích';
-    if (moreBtn) {
-      var openDr = extraDrawer && !extraDrawer.classList.contains('hidden');
-      moreBtn.textContent = (en() ? 'Tools & AI ' : 'Công cụ & AI ') + (openDr ? '▴' : '▾');
-      moreBtn.setAttribute('aria-expanded', String(!!openDr));
-      moreBtn.classList.toggle('border-[#1a73e8]', !!openDr);
-    }
     panel.classList.toggle('hidden', collapsed);
     show.classList.toggle('border-[#1a73e8]', !collapsed);
     if (extraTools && show.parentNode !== extraTools) extraTools.appendChild(show);
@@ -9515,17 +9542,6 @@
       fin.className = 'min-h-[36px] px-3 py-1.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white font-semibold rounded-md text-xs inline-flex items-center justify-center whitespace-nowrap shrink-0';
       if (fin.parentNode !== topActs) topActs.appendChild(fin);
     }
-  }
-  if (moreBtn && extraDrawer) {
-    moreBtn.addEventListener('click', function () {
-      var open = extraDrawer.classList.contains('hidden');
-      extraDrawer.classList.toggle('hidden', !open);
-      extraDrawer.classList.toggle('flex', open);
-      apply();
-      if (open && window.innerWidth < 768) {
-        try { extraDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-      }
-    });
   }
   function refit() {
     try {
@@ -11889,6 +11905,7 @@
         stHidden = false;
         syncStarterView();
         if (stMsg) stMsg.textContent = 'Đã tạo mẫu "' + tp + '". Bạn có thể đồ trực tiếp lên giấy can mờ hoặc bật khung mẫu góc & lưới 3x3!';
+        requestAnimationFrame(function () { if (typeof refitCanvas === 'function') refitCanvas(); });
       }).catch(function (e) {
         if (stMsg) stMsg.textContent = (e && e.message && e.message !== 'err') ? e.message : 'Không tạo được mẫu lúc này, bạn thử lại nhé.';
       }).then(function () { stBusy = false; if (stGen) stGen.disabled = false; });
@@ -11900,6 +11917,7 @@
         var open = bar.classList.contains('hidden');
         bar.classList.toggle('hidden', !open);
         stTogBar.classList.toggle('border-[#1a73e8]', open);
+        requestAnimationFrame(function () { if (typeof refitCanvas === 'function') refitCanvas(); });
       }
     });
     var stChg = D.getElementById('btn-starter-change');
@@ -11908,6 +11926,7 @@
       if (stInRow) stInRow.classList.remove('hidden');
       if (stChips) stChips.classList.remove('hidden');
       if (stIn) stIn.focus();
+      requestAnimationFrame(function () { if (typeof refitCanvas === 'function') refitCanvas(); });
     });
     if (stGen) stGen.addEventListener('click', function () { runStarter(); });
     if (stIn) stIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runStarter(); } });
