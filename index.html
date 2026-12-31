@@ -1504,7 +1504,7 @@
       font-size: 0.75rem !important;
     }
 
-    :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #btn-undo, #btn-clear, #btn-grid-toggle, #btn-symmetry-toggle, #ml-pen, #ml-eraser, #ml-undo, #ml-clear) {
+    :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #btn-undo, #btn-clear, #btn-grid-toggle, #btn-symmetry-toggle, #ml-pen, #ml-eraser, #ml-undo, #ml-clear):not(.hidden) {
       width: 36px !important;
       height: 36px !important;
       min-width: 36px !important;
@@ -3901,7 +3901,7 @@
         padding-top: 0.35rem !important;
         padding-bottom: 0.35rem !important;
       }
-      body > main {
+      body > main:not(.hidden) {
         flex: 1 1 0% !important;
         min-height: 0 !important;
         max-height: 100% !important;
@@ -3912,6 +3912,9 @@
         flex-direction: column !important;
         justify-content: center !important;
         align-items: center !important;
+      }
+      body > main.hidden {
+        display: none !important;
       }
       body > #screen-ai:not(.hidden) {
         flex: 1 1 0% !important;
@@ -4010,12 +4013,33 @@
         font-size: 0.73rem !important;
         line-height: 1.35 !important;
       }
-      #mx-support,
-      #mx2-care {
+      #mx-support {
         padding: 0.5rem 0.75rem !important;
         gap: 0.5rem !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
+      }
+      #mx2-care {
+        padding: 0 !important;
+      }
+      #mx2-care > div {
+        padding: 0.5rem 0.72rem !important;
+        border-radius: 13px !important;
+      }
+      #mx2-care p.text-\[11px\] {
+        font-size: 0.7rem !important;
+        line-height: 1.28 !important;
+      }
+      #mx2-care > div > div:last-child {
+        margin-top: 0.35rem !important;
+        gap: 0.35rem !important;
+      }
+      #mx2-care a,
+      #mx2-care button {
+        min-height: 26px !important;
+        padding: 0.18rem 0.55rem !important;
+        font-size: 0.69rem !important;
+        border-radius: 9999px !important;
       }
       #mx-support > div:first-child {
         min-width: 0 !important;
