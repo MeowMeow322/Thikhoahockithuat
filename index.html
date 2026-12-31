@@ -1121,19 +1121,50 @@
     }
 
     #dass-tabs {
-      background: transparent !important;
-      border-radius: 0 !important;
-      border-bottom: 1px solid var(--iuh-border) !important;
+      --dtab-i: 0;
+      position: relative !important;
+      isolation: isolate;
+      background-color: var(--iuh-surface-alt) !important;
+      border: 1px solid var(--iuh-border) !important;
+      border-radius: 9999px !important;
       padding: 0 !important;
       gap: 0.5rem !important;
     }
+    #dass-tabs:has([data-dtab="today"].is-active),
+    #dass-tabs:has([data-dtab="today"][aria-selected="true"]) {
+      --dtab-i: 1;
+    }
+    #dass-tabs:has([data-dtab="progress"].is-active),
+    #dass-tabs:has([data-dtab="progress"][aria-selected="true"]) {
+      --dtab-i: 2;
+    }
+    #dass-tabs::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: calc((100% - 1rem) / 3);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      box-sizing: border-box;
+      will-change: transform;
+      background-color: var(--iuh-surface);
+      border: 1.5px solid var(--iuh-blue);
+      transform: translate3d(calc(var(--dtab-i, 0) * 100% + var(--dtab-i, 0) * 0.5rem), 0, 0);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
     #dass-tabs .dass-tab-btn {
+      position: relative;
+      z-index: 1;
       min-height: 42px !important;
       padding: 0.55rem 0.5rem !important;
-      border-radius: 0 !important;
+      border-radius: 9999px !important;
       border: 0 !important;
-      border-bottom: 2px solid transparent !important;
       background: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
       color: var(--iuh-text-muted) !important;
       font-size: 0.84375rem !important;
       font-weight: 500 !important;
@@ -1141,15 +1172,35 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      transition: color 0.26s ease, text-shadow 0.26s ease;
     }
     #dass-tabs .dass-tab-btn:hover {
       color: var(--iuh-text) !important;
     }
     #dass-tabs .dass-tab-btn.is-active {
       background: transparent !important;
+      background-image: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
       color: var(--iuh-blue) !important;
-      border-bottom-color: var(--iuh-blue) !important;
       font-weight: 600 !important;
+    }
+    @keyframes dassTabIn {
+      from { opacity: 0; transform: translate3d(0, 4px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    #dass-tab-practice:not(.hidden),
+    #dass-tab-today:not(.hidden),
+    #dass-tab-progress:not(.hidden) {
+      animation: dassTabIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-rm="1"] #dass-tab-practice:not(.hidden),
+    html[data-rm="1"] #dass-tab-today:not(.hidden),
+    html[data-rm="1"] #dass-tab-progress:not(.hidden) {
+      animation: none !important;
+    }
+    html[data-rm="1"] #dass-tabs::before {
+      transition: none !important;
     }
 
     #dass-left-col > .grid.grid-cols-3 > div {
@@ -2046,7 +2097,8 @@
       box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.54), inset 0 -2px 3px rgba(255, 255, 255, 0.26), inset 2px 0 3px rgba(255, 255, 255, 0.22), inset -2px 0 3px rgba(255, 255, 255, 0.18), inset 0 0 0 2.5px rgba(0, 0, 0, 0.20), 0 8px 22px -6px rgba(0, 0, 0, 0.44) !important;
     }
 
-    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) {
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]),
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #dass-tabs::before {
       background-color: rgba(255, 255, 255, 0.24) !important;
       background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.12) 62%, rgba(255, 255, 255, 0.36) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
@@ -2057,7 +2109,8 @@
     html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active) {
       color: #78350f !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]),
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) #dass-tabs::before {
       background-color: rgba(255, 255, 255, 0.10) !important;
       background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04) 62%, rgba(255, 255, 255, 0.16) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.62) !important;
@@ -2065,6 +2118,10 @@
       color: #fef08a !important;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
       box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.64), inset 0 -2px 4px rgba(255, 255, 255, 0.32), inset 2px 0 3px rgba(255, 255, 255, 0.28), inset -2px 0 3px rgba(255, 255, 255, 0.24), inset 0 0 0 2.5px rgba(0, 0, 0, 0.24), 0 10px 26px -6px rgba(0, 0, 0, 0.50) !important;
+    }
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#dass-tabs button[aria-selected="true"], #dass-tabs button.is-active) {
+      color: #fef08a !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
     }
     html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(#canvas-mode-switch button[aria-pressed="true"], #lanterns-hall .ln-toggle-btn.is-active, #dass-tabs button[aria-selected="true"], #dass-tabs button.is-active, #btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #ai-send, #aid-send, #btn-aurevon-enter, :is(#btn-tool-brush, #btn-tool-bucket, #btn-eraser, #ml-pen, #ml-eraser).ring-teal-500, #btn-grid-toggle[aria-pressed="true"], #btn-symmetry-toggle[aria-pressed="true"]) * {
       color: inherit !important;
@@ -3971,13 +4028,16 @@
       #dass-right-col > div.mt-2\.5 {
         margin-top: 0.45rem !important;
       }
-      #dass-tab-today:not(.hidden) > div,
-      #dass-tab-progress:not(.hidden) > div {
-        padding: 0.6rem 0.85rem !important;
+      #dass-tab-today .p-4,
+      #dass-tab-progress .p-4,
+      #mx2-cbt-card {
+        padding: 0.55rem 0.8rem !important;
       }
+      #dass-tab-today .gap-4,
+      #dass-tab-progress .gap-4,
       #dass-tab-today:not(.hidden),
       #dass-tab-progress:not(.hidden) {
-        gap: 0.5rem !important;
+        gap: 0.48rem !important;
       }
       #mx2-cbt-card.mt-4 {
         margin-top: 0.5rem !important;
@@ -11119,6 +11179,7 @@
     if (p2) p2.classList.toggle('hidden', tab !== 'today');
     if (p3) p3.classList.toggle('hidden', tab !== 'progress');
     if (tabs) {
+      tabs.style.setProperty('--dtab-i', tab === 'today' ? '1' : (tab === 'progress' ? '2' : '0'));
       tabs.querySelectorAll('[data-dtab]').forEach(function (b) {
         var on = b.getAttribute('data-dtab') === tab;
         b.classList.toggle('is-active', on);
@@ -12101,7 +12162,7 @@
     var b = D.getElementById('btn-fullscreen-toggle');
     if (!b) return;
     var active = isFsActive();
-    var isEn = (R.getAttribute('lang') || '').toLowerCase() === 'en';
+    var isEn = Boolean((W.__lang && W.__lang() === 'en') || (R.getAttribute('lang') || '').toLowerCase() === 'en');
     var lbl = active ? (isEn ? 'Exit fullscreen' : 'Thoát toàn màn hình') : (isEn ? 'Fullscreen' : 'Toàn màn hình');
     b.setAttribute('aria-pressed', active ? 'true' : 'false');
     b.setAttribute('title', lbl);
@@ -12155,6 +12216,7 @@
   });
   var langBtnFs = D.getElementById('btn-lang');
   if (langBtnFs) langBtnFs.addEventListener('click', function () { setTimeout(syncFsBtn, 140); });
+  if (W.MutationObserver) new MutationObserver(syncFsBtn).observe(R, { attributes: true, attributeFilter: ['lang'] });
   syncFsBtn();
   if (D.readyState === 'loading') {
     D.addEventListener('DOMContentLoaded', function () { enterMindArtFullscreen(true); }, { once: true });
