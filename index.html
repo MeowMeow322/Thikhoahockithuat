@@ -629,9 +629,14 @@
     html.dark::-webkit-scrollbar-thumb:hover, html.dark ::-webkit-scrollbar-thumb:hover { background: #4c4157; }
 
     :focus { outline: none; }
-    :focus-visible { outline: 2px solid #151510; outline-offset: 2px; border-radius: 9999px; }
+    :focus-visible { outline: 2px solid #151510; outline-offset: 2px; }
     html.dark :focus-visible { outline-color: rgba(245, 239, 226, 0.85); }
     input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 0; border-radius: 10px; }
+    main, main:focus, main:focus-visible, [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible {
+      outline: none !important;
+      border-radius: 0 !important;
+    }
+    #brand-home { border-radius: 10px; }
     ::placeholder { color: var(--iuh-text-muted) !important; opacity: 1 !important; }
     button:disabled { cursor: not-allowed; }
     button, [role="button"], label, summary, a, input, select { cursor: pointer; touch-action: manipulation; }
@@ -7063,6 +7068,8 @@
     if (typeof orig === 'function') {
       window.initCanvas = function (...a) { z = 1; tx = ty = 0; hand = false; apply(); return orig.apply(this, a); };
     }
+    window.addEventListener('resize', apply);
+    document.addEventListener('fullscreenchange', apply);
     apply();
   })();
   </script>
