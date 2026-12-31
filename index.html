@@ -12740,7 +12740,6 @@
       'varying vec2 vUv;',
       'uniform float uTime;',
       'uniform float uVel;',
-      'uniform vec2 uMouse;',
       'uniform float uDissolve;',
       'float hash(vec2 p) {',
       '  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);',
@@ -12755,8 +12754,6 @@
       '  float ray2 = exp(-d2 * d2) * (1.0 - uv.y * 0.55);',
       '  base += vec3(0.18, 0.12, 0.28) * ray1 * 0.34 * keep;',
       '  base += vec3(0.24, 0.15, 0.14) * ray2 * 0.24 * keep;',
-      '  float mDist = length((uv - vec2(uMouse.x, 1.0 - uMouse.y)) * vec2(1.4, 1.0));',
-      '  base += vec3(0.14, 0.09, 0.20) * exp(-mDist * 4.0) * 0.32 * keep;',
       '  vec2 vc = uv - 0.5;',
       '  float shrink = 1.0 + clamp(uVel, 0.0, 1.0) * 0.45;',
       '  float vig = 1.0 - smoothstep(0.26, 0.88 / shrink, length(vc * vec2(1.08, 1.0)));',
@@ -12774,7 +12771,6 @@
       'uniform float uTime;',
       'uniform float uScroll;',
       'uniform float uAspect;',
-      'uniform vec2 uMouse;',
       'uniform float uDisperse;',
       'uniform float uDissolve;',
       'uniform float uIntro;',
@@ -12784,7 +12780,6 @@
       'varying float vSeed;',
       'varying float vSheet;',
       'varying float vLeaf;',
-      'varying float vHover;',
       'varying float vFog;',
       'varying float vDisperse;',
       'varying float vDissolve;',
@@ -12810,13 +12805,6 @@
       '  vec2 centerNdc = vec2((cp.x / cp.z) * (fovScale / uAspect), (cp.y / cp.z) * fovScale);',
       '  float centerVoid = smoothstep(0.18, 0.56, length((centerNdc - vec2(0.0, 0.22)) * vec2(1.15, 0.95)));',
       '  centerVoid = mix(centerVoid, 1.0, p);',
-      '  vec2 mNdc = uMouse * 2.0 - 1.0;',
-      '  vec2 diff = (centerNdc - mNdc) * vec2(uAspect, 1.0);',
-      '  float dist = length(diff);',
-      '  float h = clamp(1.0 - dist / 0.38, 0.0, 1.0);',
-      '  h = h * h * (3.0 - 2.0 * h) * (1.0 - p * 0.7);',
-      '  vec2 pushDir = dist > 0.0001 ? (diff / dist) : vec2(0.0, 1.0);',
-      '  centerNdc += vec2(pushDir.x / uAspect, pushDir.y) * (h * 0.12 * clamp(12.0 / cp.z, 0.35, 1.4));',
       '  float bloomDist = mix(38.0, 56.0, isLeaf);',
       '  float grow = smoothstep(bloomDist, 5.0, cp.z) * (1.0 - uIntro * 0.35);',
       '  float fog = smoothstep(58.0, 10.0, cp.z) * centerVoid;',
@@ -12833,7 +12821,6 @@
       '  vSeed = seed;',
       '  vSheet = step(0.5, fract(seed * 13.37));',
       '  vLeaf = isLeaf;',
-      '  vHover = h;',
       '  vFog = fog;',
       '  vDisperse = p;',
       '  vDissolve = uDissolve;',
@@ -12851,7 +12838,6 @@
       'varying float vSeed;',
       'varying float vSheet;',
       'varying float vLeaf;',
-      'varying float vHover;',
       'varying float vFog;',
       'varying float vDisperse;',
       'varying float vDissolve;',
@@ -12870,7 +12856,6 @@
       '  if (col.a < 0.01) discard;',
       '  vec3 lilacSheen = mix(vec3(1.0), vec3(0.92, 0.78, 0.98) * 1.38, clamp((-vWorldY + 1.0) * 0.25, 0.0, 0.5) * vLeaf);',
       '  col.rgb *= lilacSheen;',
-      '  col.rgb *= 1.0 + (1.0 - vLeaf) * vHover * 2.3;',
       '  col.rgb = mix(vec3(0.055, 0.052, 0.058), col.rgb, vFog);',
       '  col.a *= vFog;',
       '  gl_FragColor = col;',
@@ -12928,7 +12913,6 @@
     bgLoc.aQuad = gl.getAttribLocation(bgProg, 'aQuad');
     bgLoc.uTime = gl.getUniformLocation(bgProg, 'uTime');
     bgLoc.uVel = gl.getUniformLocation(bgProg, 'uVel');
-    bgLoc.uMouse = gl.getUniformLocation(bgProg, 'uMouse');
     bgLoc.uDissolve = gl.getUniformLocation(bgProg, 'uDissolve');
 
     ptLoc.aPos = gl.getAttribLocation(ptProg, 'aPos');
@@ -12938,7 +12922,6 @@
     ptLoc.uTime = gl.getUniformLocation(ptProg, 'uTime');
     ptLoc.uScroll = gl.getUniformLocation(ptProg, 'uScroll');
     ptLoc.uAspect = gl.getUniformLocation(ptProg, 'uAspect');
-    ptLoc.uMouse = gl.getUniformLocation(ptProg, 'uMouse');
     ptLoc.uDisperse = gl.getUniformLocation(ptProg, 'uDisperse');
     ptLoc.uDissolve = gl.getUniformLocation(ptProg, 'uDissolve');
     ptLoc.uIntro = gl.getUniformLocation(ptProg, 'uIntro');
@@ -13069,9 +13052,6 @@
     if (petals.length > targetCount) petals.length = targetCount;
   }
 
-  var mouseTargetX = 0.78, mouseTargetY = 0.30;
-  var mouseAnimX = 0.78, mouseAnimY = 0.30;
-  var petalMouseX = 0.5, petalMouseY = 0.5;
   var scrollTarget = 0, scrollAnim = 0, scrollVel = 0;
   var hoverDisperse = false, disperseProg = 0, gustProg = 0;
   var dissolveProg = 0, dissolveBreeze = 0, wasPostDass = false;
@@ -13088,12 +13068,6 @@
       (secDass && !secDass.classList.contains('hidden'))
     );
   }
-
-  W.addEventListener('pointermove', function (e) {
-    if (!vw || !vh) return;
-    mouseTargetX = e.clientX / vw;
-    mouseTargetY = 1.0 - (e.clientY / vh);
-  }, { passive: true });
 
   W.addEventListener('wheel', function (e) {
     if (R.getAttribute('data-intro-open') === '1' || R.getAttribute('data-canvas-active') === '1' || wasPostDass) return;
@@ -13172,11 +13146,6 @@
     scrollAnim += (scrollTarget - scrollAnim) * Math.min(1, dt * 6.5);
     scrollVel = Math.abs(scrollAnim - prevScroll) / Math.max(dt, 0.001) * 0.12;
 
-    mouseAnimX += (mouseTargetX - mouseAnimX) * Math.min(1, dt * 5.5);
-    mouseAnimY += (mouseTargetY - mouseAnimY) * Math.min(1, dt * 5.5);
-    petalMouseX += (mouseTargetX - petalMouseX) * Math.min(1, dt * 3.0);
-    petalMouseY += ((1.0 - mouseTargetY) - petalMouseY) * Math.min(1, dt * 3.0);
-
     if (hoverDisperse && !postDass) {
       disperseProg += (1 - disperseProg) * Math.min(1, dt * 2.5);
       gustProg += (1 - gustProg) * Math.min(1, dt * 2.5);
@@ -13219,7 +13188,6 @@
         gl.vertexAttribPointer(bgLoc.aQuad, 2, gl.FLOAT, false, 0, 0);
         gl.uniform1f(bgLoc.uTime, tSec);
         gl.uniform1f(bgLoc.uVel, scrollVel);
-        gl.uniform2f(bgLoc.uMouse, mouseAnimX, mouseAnimY);
         gl.uniform1f(bgLoc.uDissolve, dissolveProg);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.disableVertexAttribArray(bgLoc.aQuad);
@@ -13248,7 +13216,6 @@
         gl.uniform1f(ptLoc.uTime, rm ? 0 : tSec);
         gl.uniform1f(ptLoc.uScroll, scrollAnim);
         gl.uniform1f(ptLoc.uAspect, vw / vh);
-        gl.uniform2f(ptLoc.uMouse, mouseAnimX, mouseAnimY);
         gl.uniform1f(ptLoc.uDisperse, effDisperse);
         gl.uniform1f(ptLoc.uDissolve, dissolveProg);
         gl.uniform1f(ptLoc.uIntro, introProg);
@@ -13282,10 +13249,8 @@
           pt.y += pt.gy * dt;
 
           var swayX = Math.sin(tSec * pt.swaySpd + pt.swayPh) * pt.swayAmp;
-          var repX = -(petalMouseX - 0.5) * 60 * (0.2 + pt.z);
-          var repY = -(petalMouseY - 0.5) * 34 * (0.2 + pt.z);
-          var drawX = pt.x + swayX + repX;
-          var drawY = pt.y + repY;
+          var drawX = pt.x + swayX;
+          var drawY = pt.y;
 
           if (pt.y > vh + 80 || drawX < -140 || drawX > vw + 140) {
             petals[pi] = makePetal(false);
