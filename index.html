@@ -10172,8 +10172,8 @@
           : ' Nhìn từ kết quả DASS tham khảo gần nhất của bạn (Trầm cảm ' + (ds.d || 0) + ', Lo âu ' + (ds.a || 0) + ', Căng thẳng ' + (ds.s || 0) + '), ';
       }
       var defVi = [
-        'Cảm ơn bạn đã chia sẻ với mình.' + ctxNote + 'nếu lúc này trong lòng đang có nhiều suy nghĩ, bạn có thể kể rõ hơn hoặc thử thư giãn 5 phút bằng Vẽ tự do, Vẽ chấm Trame hay Tô màu Mandala kèm tiếng mưa rơi nhé.',
-        'Mình đang lắng nghe bạn đây.' + ctxNote + 'bạn đang thấy cảm xúc nào rõ nhất ngay lúc này — căng thẳng, lo lắng hay hơi mệt mỏi? Kể thêm một chút để mình hiểu bạn hơn nhé.',
+        'Cảm ơn bạn đã chia sẻ với mình.' + (ctxNote ? ctxNote + 'nếu' : ' Nếu') + ' lúc này trong lòng đang có nhiều suy nghĩ, bạn có thể kể rõ hơn hoặc thử thư giãn 5 phút bằng Vẽ tự do, Vẽ chấm Trame hay Tô màu Mandala kèm tiếng mưa rơi nhé.',
+        'Mình đang lắng nghe bạn đây.' + (ctxNote ? ctxNote + 'bạn' : ' Bạn') + ' đang thấy cảm xúc nào rõ nhất ngay lúc này — căng thẳng, lo lắng hay hơi mệt mỏi? Kể thêm một chút để mình hiểu bạn hơn nhé.',
         'Cảm xúc bạn vừa nói rất đáng được ghi nhận. Bạn có muốn kể kỹ hơn điều gì vừa xảy ra hôm nay không?',
         'Nghe có vẻ bạn đang giữ khá nhiều điều trong lòng. Bạn cứ viết ra từng ý nhỏ một, không cần phải sắp xếp câu chữ thật chỉn chu đâu.',
         'Đôi khi chỉ cần nói ra được điều đang nghĩ cũng giúp nhẹ đi phần nào. Nếu muốn đổi nhịp một chút, bạn có thể thử bài thở 4-6 hoặc tô màu Mandala vài phút nhé.',
@@ -10182,7 +10182,7 @@
         'Bạn đã đi qua khá nhiều cảm xúc rồi. Hãy thả lỏng vai, hít một hơi thật sâu và chia sẻ thêm điều bạn đang mong muốn nhất lúc này nhé.'
       ];
       var defEn = [
-        'Thank you for sharing that with me.' + ctxNote + 'if your mind feels busy right now, feel free to tell me more or unwind for five minutes with Free Draw, Pointillism, or Mandala Coloring.',
+        'Thank you for sharing that with me.' + (ctxNote ? ctxNote + 'if' : ' If') + ' your mind feels busy right now, feel free to tell me more or unwind for five minutes with Free Draw, Pointillism, or Mandala Coloring.',
         'I am right here listening. Which feeling stands out most for you right now, and what happened today that brought it up?',
         'It makes sense to need a quiet space to sort through your thoughts. Take your time and share whatever feels most important first.'
       ];
@@ -11416,7 +11416,7 @@
     h += '<div class="' + CARD + ' flex items-center justify-between gap-3"><div class="text-xs"><div class="font-semibold">' + T('SOS 60 giây — Neo giác quan 5-4-3-2-1', '60-second SOS — 5-4-3-2-1 Grounding') + '</div><div class="text-slate-500 dark:text-slate-400">' +
       T('Bài tập chạm nhanh 5 giác quan giúp hạ nhịp tim và quay về hiện tại ngay lập tức.', 'Quick 5-sense tap exercise to settle a racing heart and return to the present.') + '</div></div>' +
       '<button type="button" data-a="grounding" class="' + PRI + ' shrink-0">' + T('Bắt đầu', 'Start') + '</button></div></div></div>';
-    h += '<div id="mx2-cbt-card" class="' + CARD + ' mt-4"><div class="font-semibold text-xs mb-1">' + T('AI Gỡ Rối Suy Nghĩ & Thiết Kế Bài Vẽ (CBT Reframing)', 'AI Thought Reframing & 3-Min Drawing Prompt (CBT)') + '</div>' +
+    h += '<div id="mx2-cbt-card" class="' + CARD + ' mt-4"><div class="font-semibold text-xs mb-1">' + T('AI Gỡ Rối Suy Nghĩ & Thiết Kế Bài Vẽ', 'AI Thought Unwinding & 3-Min Drawing Prompt') + '</div>' +
       '<p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">' + T('Viết một suy nghĩ đang làm bạn nặng lòng để AI gợi ý góc nhìn cân bằng hơn và tạo ngay bài vẽ giải tỏa.', 'Write a heavy thought and let AI suggest a calmer perspective plus a custom 3-minute drawing prompt.') + '</p>' +
       '<div class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 mb-2">' +
       [
