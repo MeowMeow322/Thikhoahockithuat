@@ -106,7 +106,7 @@
 </script>
   <style id="iuh-design-system">
     :root {
-      --mxb: 16px !important;
+      --mxb: clamp(16px, min(1.85dvh, 1.15vw + 1.5px), 19.2px);
       --aurevon-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --iuh-blue: #6e4fc8;
       --iuh-blue-hover: #5538a8;
@@ -167,7 +167,7 @@
       -webkit-text-size-adjust: 100%;
       -webkit-tap-highlight-color: transparent;
     }
-    html:not([data-fs]) { font-size: 16px !important; }
+    html:not([data-fs]) { font-size: var(--mxb, 16px) !important; }
     html.dark { color-scheme: dark; background-color: #0e0e0e; }
     html:not(.dark) { color-scheme: light; background-color: #f5efe2; }
 
@@ -3953,19 +3953,19 @@
         margin-bottom: 0.45rem !important;
       }
       #dass-result-title {
-        font-size: 1.06rem !important;
+        font-size: 1.2rem !important;
         line-height: 1.25 !important;
       }
       #dass-tabs {
         margin-bottom: 0.55rem !important;
-        min-height: 34px !important;
+        min-height: 36px !important;
         flex-shrink: 0 !important;
       }
       #dass-tabs .dass-tab-btn {
-        min-height: 32px !important;
+        min-height: 35px !important;
         padding-top: 0.25rem !important;
         padding-bottom: 0.25rem !important;
-        font-size: 0.78rem !important;
+        font-size: 0.82rem !important;
       }
       #dass-tab-practice:not(.hidden) {
         gap: 0.85rem 1.15rem !important;
@@ -3981,7 +3981,7 @@
         padding: 0.45rem 0.6rem !important;
       }
       #score-d, #score-a, #score-s {
-        font-size: 1.15rem !important;
+        font-size: 1.3rem !important;
         line-height: 1.1 !important;
       }
       #dass-left-col > .grid.grid-cols-3 > div > div {
@@ -3993,7 +3993,7 @@
         gap: 0.38rem !important;
       }
       #recommendation-text {
-        font-size: 0.75rem !important;
+        font-size: 0.8rem !important;
         line-height: 1.36 !important;
       }
       #btn-rec-start {
@@ -4045,22 +4045,22 @@
         min-width: 0 !important;
       }
       #mx-support > div:first-child p.font-bold {
-        font-size: 0.76rem !important;
-        line-height: 1.2 !important;
+        font-size: 0.8125rem !important;
+        line-height: 1.24 !important;
       }
       #mx-support > div:first-child p.text-xs {
-        font-size: 0.7rem !important;
-        line-height: 1.28 !important;
+        font-size: 0.76rem !important;
+        line-height: 1.3 !important;
       }
       #mx-support button[data-open="sup"] {
         min-height: 30px !important;
         padding: 0.25rem 0.7rem !important;
-        font-size: 0.71rem !important;
+        font-size: 0.76rem !important;
         border-radius: 9999px !important;
       }
       #dass-right-col > h3 {
         margin-bottom: 0.35rem !important;
-        font-size: 0.75rem !important;
+        font-size: 0.8rem !important;
       }
       #dass-right-col .grid,
       #mx2-methods {
@@ -4075,9 +4075,12 @@
       }
       #dass-right-col .btn-art-mode .text-\[11px\],
       #mx2-methods > button .text-\[11px\],
-      #mx-ai-open .text-\[11px\] {
-        font-size: 0.71rem !important;
-        line-height: 1.28 !important;
+      #mx-ai-open .text-\[11px\],
+      #dass-right-col .btn-art-mode .text-xs,
+      #mx2-methods > button .text-xs,
+      #mx-ai-open .text-xs {
+        font-size: 0.78rem !important;
+        line-height: 1.34 !important;
       }
       #dass-right-col > div.mt-2\.5 {
         margin-top: 0.45rem !important;
@@ -4162,11 +4165,26 @@
         overflow: hidden !important;
       }
       #ml-box {
-        flex: 1 1 0% !important;
-        height: auto !important;
-        min-height: 180px !important;
+        flex: 0 1 auto !important;
+        height: clamp(220px, calc(100dvh - 16.5rem), 580px) !important;
         max-height: 100% !important;
       }
+    }
+    @media (min-width: 1024px) and (max-height: 700px) {
+      #dass-result-title { font-size: 1.06rem !important; }
+      #dass-tabs .dass-tab-btn { min-height: 32px !important; font-size: 0.76rem !important; }
+      #score-d, #score-a, #score-s { font-size: 1.15rem !important; }
+      #recommendation-text { font-size: 0.73rem !important; line-height: 1.32 !important; }
+      #dass-right-col > h3 { font-size: 0.74rem !important; }
+      #dass-right-col .btn-art-mode .text-\[11px\],
+      #mx2-methods > button .text-\[11px\],
+      #mx-ai-open .text-\[11px\],
+      #dass-right-col .btn-art-mode .text-xs,
+      #mx2-methods > button .text-xs,
+      #mx-ai-open .text-xs { font-size: 0.72rem !important; line-height: 1.26 !important; }
+      #mx-support > div:first-child p.font-bold { font-size: 0.75rem !important; }
+      #mx-support > div:first-child p.text-xs,
+      #mx-support button[data-open="sup"] { font-size: 0.72rem !important; }
     }
 
     @media print { header, footer, #music-panel, #aurevon-intro, #lilac-valley, #lilac-petals, #lanterns-hall { display: none !important; } }
@@ -6034,7 +6052,7 @@
       canvas.style.height = '100%';
       if (Math.abs(canvas.width - targetW) > 1 || Math.abs(canvas.height - targetH) > 1) {
         let src = null;
-        if (strokeCount > 0 && masterCanvas && masterCanvas.width > 0 && masterCanvas.height > 0) {
+        if (masterCanvas && masterCanvas.width > 0 && masterCanvas.height > 0) {
           src = masterCanvas;
         } else if (canvas.width > 0 && canvas.height > 0) {
           src = document.createElement('canvas');
@@ -6051,7 +6069,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, targetW, targetH);
         if (src && src.width > 0 && src.height > 0) {
-          const scale = Math.min(1, targetW / src.width, targetH / src.height);
+          const scale = Math.min(targetW / src.width, targetH / src.height);
           const dw = Math.round(src.width * scale);
           const dh = Math.round(src.height * scale);
           const dx = Math.round((targetW - dw) / 2);
@@ -6061,7 +6079,7 @@
       }
     }
 
-    let refitTimer1 = null, refitTimer2 = null;
+    let refitTimer1 = null, refitTimer2 = null, refitTimer3 = null;
     function scheduleRefitCanvas() {
       if (window.innerWidth < 1024 && canvas && canvas.parentElement) {
         canvas.parentElement.style.width = '100%';
@@ -6071,11 +6089,14 @@
       requestAnimationFrame(refitCanvas);
       clearTimeout(refitTimer1);
       clearTimeout(refitTimer2);
+      clearTimeout(refitTimer3);
       refitTimer1 = setTimeout(refitCanvas, 120);
       refitTimer2 = setTimeout(refitCanvas, 260);
+      refitTimer3 = setTimeout(refitCanvas, 450);
     }
     window.addEventListener('resize', scheduleRefitCanvas);
     document.addEventListener('fullscreenchange', scheduleRefitCanvas);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleRefitCanvas);
     if (typeof ResizeObserver !== 'undefined') {
       const barHeights = new WeakMap();
       const barRO = new ResizeObserver(entries => {
@@ -6096,6 +6117,22 @@
         const el = document.getElementById(id);
         if (el) barRO.observe(el);
       });
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        let lastMainW = 0, lastMainH = 0;
+        const mainRO = new ResizeObserver(entries => {
+          const sc = document.getElementById('screen-canvas');
+          if (!sc || sc.classList.contains('hidden')) return;
+          const r = entries[0]?.contentRect || mainEl.getBoundingClientRect();
+          if (Math.abs(r.width - lastMainW) >= 2 || Math.abs(r.height - lastMainH) >= 2) {
+            const hadPrev = lastMainW > 0 || lastMainH > 0;
+            lastMainW = r.width;
+            lastMainH = r.height;
+            if (hadPrev) requestAnimationFrame(refitCanvas);
+          }
+        });
+        mainRO.observe(mainEl);
+      }
     }
 
     function initCanvas() {
@@ -8145,6 +8182,11 @@
       cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
       draw();
     }
+    if (typeof ResizeObserver !== 'undefined' && box) {
+      new ResizeObserver(() => {
+        if (!sec.classList.contains('hidden')) resize();
+      }).observe(box);
+    }
     function strokePath(pts, W, H) {
       cx.beginPath();
       cx.moveTo(pts[0][0] * W, pts[0][1] * H);
@@ -8570,7 +8612,7 @@
   function hist() { var h = ls('mindart_history', []); return Array.isArray(h) ? h : []; }
 
   var st = document.createElement('style');
-  st.textContent = ':root{--mxb:clamp(16px,min(1.61vh - 2.8px,1.6vw + 3px),22px)}@media(max-width:767px){:root{--mxb:16px}}' +
+  st.textContent = ':root{--mxb:clamp(16px,min(1.85dvh,1.15vw + 1.5px),19.2px)}@media(max-width:1023px),(max-height:820px){:root{--mxb:16px!important}}' +
     'html[data-fs="-2"]{font-size:calc(var(--mxb)*0.85)!important}html[data-fs="-1"]{font-size:calc(var(--mxb)*0.925)!important}html[data-fs="1"]{font-size:calc(var(--mxb)*1.12)!important}html[data-fs="2"]{font-size:calc(var(--mxb)*1.25)!important}' +
     'html[data-hc="1"]{filter:contrast(1.2)}' +
     '#screen-dass-result[data-skip="1"] .mx-dass-only{display:none}' +
