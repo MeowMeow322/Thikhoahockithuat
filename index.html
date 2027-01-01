@@ -4530,10 +4530,21 @@
         <div class="hidden sm:block w-24"></div>
       </div>
       <div id="ai-mandala-box" class="mb-5 p-4">
-        <div class="text-xs font-semibold mb-2" id="ai-mandala-title">Tạo tranh Mandala riêng bằng AI</div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-semibold" id="ai-mandala-title">Tạo tranh tô màu riêng bằng AI</div>
+          <button id="ai-mandala-conn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-[11px] font-semibold whitespace-nowrap"></button>
+        </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="ai-mandala-input" type="text" maxlength="100" placeholder="Nhập ý tưởng (ví dụ: hoa sen, sóng biển, mèo ngủ)..." class="flex-1 min-w-0 px-3.5 py-2 text-sm">
+          <input id="ai-mandala-input" type="text" maxlength="100" placeholder="Nhập bất kỳ ý tưởng nào (ví dụ: con mèo cười, cá heo, hoa sen, ngôi nhà)..." class="flex-1 min-w-0 px-3.5 py-2 text-sm">
           <button id="ai-mandala-btn" type="button" class="shrink-0 px-4 py-2 disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap">Tạo tranh AI</button>
+        </div>
+        <div id="ai-mandala-key-box" class="hidden mt-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-xs">
+          <div class="flex flex-col sm:flex-row gap-1.5">
+            <input id="ai-mandala-key-in" type="password" autocomplete="off" placeholder="Gemini API Key (AIza...)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent text-xs">
+            <button id="ai-mandala-key-save" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold whitespace-nowrap">Lưu &amp; Kiểm tra</button>
+            <button id="ai-mandala-key-clr" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold whitespace-nowrap">Xóa</button>
+          </div>
+          <p id="ai-mandala-key-msg" class="hidden text-[11px] mt-1.5"></p>
         </div>
         <div class="flex flex-wrap gap-1.5 mt-2.5" id="ai-mandala-chips">
           <button type="button" data-mtopic="Hoa sen bình yên" class="text-xs">Hoa sen</button>
@@ -9929,20 +9940,53 @@
       return pool[Math.floor(Date.now() / 1000) % pool.length];
     }
     function drawLocalLineArt(topic, isStarter) {
+      var S = 768;
       var cv = D.createElement('canvas');
-      cv.width = 512; cv.height = 512;
+      cv.width = S; cv.height = S;
       var cx = cv.getContext('2d');
       cx.fillStyle = '#ffffff';
-      cx.fillRect(0, 0, 512, 512);
+      cx.fillRect(0, 0, S, S);
       cx.strokeStyle = '#111111';
+      cx.fillStyle = '#ffffff';
       cx.lineCap = 'round';
       cx.lineJoin = 'round';
+      cx.lineWidth = isStarter ? 5 : 4.5;
       var p = normTxt(topic || '');
+      function fillStroke() { cx.fillStyle = '#ffffff'; cx.fill(); cx.stroke(); }
+      function drawStar(x, y, ro, ri, pts) {
+        cx.beginPath();
+        for (var i = 0; i < pts * 2; i++) {
+          var rad = i % 2 === 0 ? ro : ri;
+          var ang = -Math.PI / 2 + (Math.PI * i) / pts;
+          if (i === 0) cx.moveTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+          else cx.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+        }
+        cx.closePath();
+        fillStroke();
+      }
+      function drawHeart(x, y, sz) {
+        cx.beginPath();
+        cx.moveTo(x, y + sz * 0.35);
+        cx.bezierCurveTo(x - sz, y - sz * 0.45, x - sz * 0.55, y - sz * 1.05, x, y - sz * 0.35);
+        cx.bezierCurveTo(x + sz * 0.55, y - sz * 1.05, x + sz, y - sz * 0.45, x, y + sz * 0.35);
+        cx.closePath();
+        fillStroke();
+      }
+      function drawSmallFlower(x, y, r) {
+        for (var k = 0; k < 5; k++) {
+          var a = (Math.PI * 2 * k) / 5;
+          cx.beginPath();
+          cx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.62, 0, Math.PI * 2);
+          fillStroke();
+        }
+        cx.beginPath(); cx.arc(x, y, r * 0.52, 0, Math.PI * 2); fillStroke();
+      }
       if (isStarter) {
-        cx.lineWidth = 4;
+        cx.save();
+        cx.scale(1.5, 1.5);
         if (p.indexOf('tra') !== -1 || p.indexOf('tea') !== -1 || p.indexOf('cup') !== -1) {
-          cx.beginPath(); cx.moveTo(150, 230); cx.lineTo(170, 355); cx.quadraticCurveTo(256, 390, 342, 355); cx.lineTo(362, 230); cx.closePath(); cx.stroke();
-          cx.beginPath(); cx.ellipse(256, 230, 106, 22, 0, 0, Math.PI * 2); cx.stroke();
+          cx.beginPath(); cx.moveTo(150, 230); cx.lineTo(170, 355); cx.quadraticCurveTo(256, 390, 342, 355); cx.lineTo(362, 230); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.ellipse(256, 230, 106, 22, 0, 0, Math.PI * 2); fillStroke();
           cx.beginPath(); cx.arc(366, 285, 38, -Math.PI * 0.45, Math.PI * 0.45); cx.stroke();
           cx.beginPath(); cx.moveTo(120, 380); cx.quadraticCurveTo(256, 412, 392, 380); cx.stroke();
           for (var s = 0; s < 3; s++) {
@@ -9951,50 +9995,250 @@
           }
         } else if (p.indexOf('chim') !== -1 || p.indexOf('bird') !== -1) {
           cx.beginPath(); cx.moveTo(85, 360); cx.quadraticCurveTo(256, 330, 425, 355); cx.stroke();
-          cx.beginPath(); cx.ellipse(248, 282, 74, 48, -0.15, 0, Math.PI * 2); cx.stroke();
-          cx.beginPath(); cx.arc(316, 230, 34, 0, Math.PI * 2); cx.stroke();
-          cx.beginPath(); cx.moveTo(348, 224); cx.lineTo(378, 234); cx.lineTo(346, 242); cx.stroke();
-          cx.beginPath(); cx.moveTo(178, 294); cx.lineTo(124, 318); cx.lineTo(186, 316); cx.stroke();
+          cx.beginPath(); cx.ellipse(248, 282, 74, 48, -0.15, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(316, 230, 34, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.moveTo(348, 224); cx.lineTo(378, 234); cx.lineTo(346, 242); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.moveTo(178, 294); cx.lineTo(124, 318); cx.lineTo(186, 316); cx.closePath(); fillStroke();
           cx.beginPath(); cx.arc(326, 222, 4, 0, Math.PI * 2); cx.fillStyle = '#111111'; cx.fill();
         } else if (p.indexOf('cay') !== -1 || p.indexOf('choi') !== -1 || p.indexOf('plant') !== -1) {
-          cx.beginPath(); cx.moveTo(185, 300); cx.lineTo(205, 415); cx.lineTo(307, 415); cx.lineTo(327, 300); cx.closePath(); cx.stroke();
+          cx.beginPath(); cx.moveTo(185, 300); cx.lineTo(205, 415); cx.lineTo(307, 415); cx.lineTo(327, 300); cx.closePath(); fillStroke();
           cx.beginPath(); cx.moveTo(256, 300); cx.quadraticCurveTo(256, 225, 256, 170); cx.stroke();
-          cx.beginPath(); cx.moveTo(256, 230); cx.quadraticCurveTo(185, 200, 170, 150); cx.quadraticCurveTo(230, 155, 256, 215); cx.stroke();
-          cx.beginPath(); cx.moveTo(256, 210); cx.quadraticCurveTo(328, 178, 345, 130); cx.quadraticCurveTo(286, 138, 256, 198); cx.stroke();
+          cx.beginPath(); cx.moveTo(256, 230); cx.quadraticCurveTo(185, 200, 170, 150); cx.quadraticCurveTo(230, 155, 256, 215); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.moveTo(256, 210); cx.quadraticCurveTo(328, 178, 345, 130); cx.quadraticCurveTo(286, 138, 256, 198); cx.closePath(); fillStroke();
         } else {
-          cx.beginPath(); cx.arc(348, 148, 48, 0, Math.PI * 2); cx.stroke();
-          cx.beginPath(); cx.moveTo(40, 390); cx.quadraticCurveTo(165, 235, 315, 390); cx.stroke();
-          cx.beginPath(); cx.moveTo(195, 390); cx.quadraticCurveTo(335, 255, 472, 390); cx.stroke();
-          cx.beginPath(); cx.moveTo(40, 390); cx.lineTo(472, 390); cx.stroke();
+          cx.beginPath(); cx.arc(348, 148, 48, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.moveTo(40, 390); cx.quadraticCurveTo(165, 235, 315, 390); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.moveTo(195, 390); cx.quadraticCurveTo(335, 255, 472, 390); cx.closePath(); fillStroke();
         }
+        cx.restore();
+      } else if (/meo|cat|miu|kitty/.test(p)) {
+        var isSleep = /ngu|sleep/.test(p);
+        cx.beginPath(); cx.ellipse(384, 668, 255, 58, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 668, 210, 38, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath();
+        cx.moveTo(510, 595);
+        cx.bezierCurveTo(645, 585, 675, 435, 608, 385);
+        cx.bezierCurveTo(575, 360, 545, 395, 565, 428);
+        cx.bezierCurveTo(605, 470, 585, 545, 498, 558);
+        cx.closePath();
+        fillStroke();
+        cx.beginPath(); cx.moveTo(572, 422); cx.lineTo(618, 412); cx.stroke();
+        cx.beginPath(); cx.moveTo(592, 472); cx.lineTo(642, 468); cx.stroke();
+        cx.beginPath(); cx.moveTo(576, 522); cx.lineTo(626, 534); cx.stroke();
+        cx.beginPath(); cx.ellipse(384, 530, 148, 138, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 550, 86, 94, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(314, 646, 54, 34, -0.1, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.moveTo(298, 634); cx.lineTo(298, 672); cx.moveTo(324, 632); cx.lineTo(324, 674); cx.stroke();
+        cx.beginPath(); cx.ellipse(454, 646, 54, 34, 0.1, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.moveTo(444, 632); cx.lineTo(444, 674); cx.moveTo(470, 634); cx.lineTo(470, 672); cx.stroke();
+        cx.beginPath(); cx.moveTo(255, 250); cx.lineTo(212, 118); cx.lineTo(335, 192); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(264, 232); cx.lineTo(238, 152); cx.lineTo(312, 196); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(513, 250); cx.lineTo(556, 118); cx.lineTo(433, 192); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(504, 232); cx.lineTo(530, 152); cx.lineTo(456, 196); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 294, 156, 134, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.moveTo(354, 166); cx.lineTo(364, 206); cx.lineTo(376, 162); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(392, 162); cx.lineTo(404, 206); cx.lineTo(414, 166); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.ellipse(294, 326, 28, 17, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(474, 326, 28, 17, 0, 0, Math.PI * 2); fillStroke();
+        if (isSleep) {
+          cx.beginPath(); cx.arc(322, 288, 28, 0.15 * Math.PI, 0.85 * Math.PI); cx.stroke();
+          cx.beginPath(); cx.arc(446, 288, 28, 0.15 * Math.PI, 0.85 * Math.PI); cx.stroke();
+        } else {
+          cx.beginPath(); cx.arc(322, 296, 28, 1.15 * Math.PI, 1.85 * Math.PI); cx.stroke();
+          cx.beginPath(); cx.arc(446, 296, 28, 1.15 * Math.PI, 1.85 * Math.PI); cx.stroke();
+        }
+        cx.beginPath(); cx.moveTo(368, 314); cx.lineTo(400, 314); cx.lineTo(384, 334); cx.closePath(); fillStroke();
+        cx.beginPath();
+        cx.moveTo(384, 334); cx.quadraticCurveTo(364, 362, 342, 344);
+        cx.moveTo(384, 334); cx.quadraticCurveTo(404, 362, 426, 344);
+        cx.stroke();
+        if (!isSleep) {
+          cx.beginPath(); cx.arc(384, 352, 20, 0.1 * Math.PI, 0.9 * Math.PI); cx.closePath(); fillStroke();
+        }
+        cx.beginPath();
+        cx.moveTo(252, 306); cx.lineTo(174, 292); cx.moveTo(248, 328); cx.lineTo(166, 332); cx.moveTo(258, 348); cx.lineTo(182, 368);
+        cx.moveTo(516, 306); cx.lineTo(594, 292); cx.moveTo(520, 328); cx.lineTo(602, 332); cx.moveTo(510, 348); cx.lineTo(586, 368);
+        cx.stroke();
+        cx.beginPath(); cx.ellipse(384, 422, 108, 22, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 456, 24, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 460, 7, 0, Math.PI * 2); fillStroke();
+        drawStar(124, 152, 36, 16, 5);
+        drawStar(646, 166, 32, 14, 5);
+        drawHeart(132, 470, 34);
+        drawSmallFlower(152, 608, 22);
+        drawSmallFlower(638, 608, 20);
+      } else if (/cho|cun|dog|puppy/.test(p)) {
+        cx.beginPath(); cx.ellipse(384, 668, 240, 52, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 525, 142, 134, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 545, 84, 92, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(222, 315, 56, 118, 0.28, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(546, 315, 56, 118, -0.28, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 290, 152, 132, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(316, 272, 42, 36, -0.15, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(318, 272, 16, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(450, 272, 16, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 328, 48, 30, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 312, 24, 16, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 354, 24, 0, Math.PI); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 418, 108, 22, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 452, 22, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(316, 646, 50, 32, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(452, 646, 50, 32, 0, 0, Math.PI * 2); fillStroke();
+        drawStar(132, 148, 34, 15, 5);
+        drawStar(640, 156, 30, 13, 5);
+        drawHeart(636, 508, 32);
+        drawSmallFlower(138, 560, 22);
+      } else if (/ca|heo|bien|song|dai duong|fish|dolphin|sea|ocean/.test(p)) {
+        cx.beginPath(); cx.arc(604, 144, 66, 0, Math.PI * 2); fillStroke();
+        for (var sr = 0; sr < 10; sr++) {
+          var sa = (Math.PI * 2 * sr) / 10;
+          cx.beginPath(); cx.moveTo(604 + Math.cos(sa) * 78, 144 + Math.sin(sa) * 78); cx.lineTo(604 + Math.cos(sa) * 102, 144 + Math.sin(sa) * 102); cx.stroke();
+        }
+        cx.beginPath(); cx.moveTo(28, 520); cx.quadraticCurveTo(180, 455, 340, 520); cx.quadraticCurveTo(510, 585, 740, 510); cx.lineTo(740, 740); cx.lineTo(28, 740); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(28, 610); cx.quadraticCurveTo(210, 545, 390, 610); cx.quadraticCurveTo(570, 675, 740, 600); cx.lineTo(740, 740); cx.lineTo(28, 740); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(28, 684); cx.quadraticCurveTo(240, 642, 460, 686); cx.quadraticCurveTo(610, 718, 740, 682); cx.lineTo(740, 740); cx.lineTo(28, 740); cx.closePath(); fillStroke();
+        cx.beginPath();
+        cx.moveTo(186, 420);
+        cx.bezierCurveTo(220, 220, 470, 195, 576, 330);
+        cx.bezierCurveTo(628, 350, 642, 384, 594, 398);
+        cx.bezierCurveTo(500, 412, 360, 392, 266, 468);
+        cx.bezierCurveTo(224, 504, 152, 518, 122, 472);
+        cx.bezierCurveTo(156, 456, 174, 442, 186, 420);
+        cx.closePath();
+        fillStroke();
+        cx.beginPath(); cx.moveTo(352, 250); cx.quadraticCurveTo(372, 172, 434, 232); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(410, 382); cx.quadraticCurveTo(436, 466, 482, 404); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.arc(544, 334, 14, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(544, 334, 5, 0, Math.PI * 2); cx.fillStyle = '#111111'; cx.fill();
+        cx.beginPath(); cx.arc(568, 366, 22, 0.1 * Math.PI, 0.85 * Math.PI); cx.stroke();
+        [152, 214, 264].forEach(function (bx, bi) { cx.beginPath(); cx.arc(bx, 220 - bi * 38, 22 - bi * 4, 0, Math.PI * 2); fillStroke(); });
+      } else if (/buom|chim|ong|butterfly|bird/.test(p)) {
+        if (/chim|bird/.test(p)) {
+          cx.beginPath(); cx.moveTo(48, 560); cx.quadraticCurveTo(384, 485, 720, 545); cx.lineTo(720, 578); cx.quadraticCurveTo(384, 520, 48, 594); cx.closePath(); fillStroke();
+          drawSmallFlower(150, 520, 26); drawSmallFlower(620, 505, 24);
+          cx.beginPath(); cx.ellipse(360, 404, 148, 102, -0.15, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.ellipse(336, 412, 92, 54, -0.2, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(492, 286, 78, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.moveTo(562, 266); cx.lineTo(632, 290); cx.lineTo(560, 310); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.moveTo(222, 424); cx.lineTo(116, 476); cx.lineTo(240, 466); cx.closePath(); fillStroke();
+          cx.beginPath(); cx.arc(512, 272, 16, 0, Math.PI * 2); fillStroke();
+          drawStar(160, 170, 34, 15, 5); drawStar(620, 160, 30, 13, 5);
+        } else {
+          [-1, 1].forEach(function (sd) {
+            cx.beginPath();
+            cx.moveTo(384, 340);
+            cx.bezierCurveTo(384 + sd * 140, 100, 384 + sd * 340, 160, 384 + sd * 300, 355);
+            cx.bezierCurveTo(384 + sd * 270, 430, 384 + sd * 120, 430, 384, 386);
+            cx.closePath(); fillStroke();
+            cx.beginPath();
+            cx.moveTo(384, 390);
+            cx.bezierCurveTo(384 + sd * 230, 410, 384 + sd * 265, 625, 384 + sd * 135, 635);
+            cx.bezierCurveTo(384 + sd * 65, 635, 384 + sd * 30, 520, 384, 466);
+            cx.closePath(); fillStroke();
+            cx.beginPath(); cx.ellipse(384 + sd * 186, 286, 62, 46, sd * 0.3, 0, Math.PI * 2); fillStroke();
+            cx.beginPath(); cx.arc(384 + sd * 186, 286, 26, 0, Math.PI * 2); fillStroke();
+            cx.beginPath(); cx.arc(384 + sd * 132, 528, 42, 0, Math.PI * 2); fillStroke();
+            cx.beginPath(); cx.arc(384 + sd * 132, 528, 18, 0, Math.PI * 2); fillStroke();
+          });
+          cx.beginPath(); cx.ellipse(384, 425, 28, 145, 0, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(384, 256, 36, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.moveTo(370, 224); cx.quadraticCurveTo(334, 142, 296, 152); cx.moveTo(398, 224); cx.quadraticCurveTo(434, 142, 472, 152); cx.stroke();
+          drawSmallFlower(122, 620, 24); drawSmallFlower(646, 620, 24);
+        }
+      } else if (/hoa|sen|huong duong|hong|flower|lotus|sunflower/.test(p)) {
+        cx.beginPath(); cx.ellipse(384, 622, 296, 76, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 622, 224, 48, 0, 0, Math.PI * 2); fillStroke();
+        for (var lp = 0; lp < 12; lp++) {
+          var la = (Math.PI * 2 * lp) / 12;
+          cx.save(); cx.translate(384, 372); cx.rotate(la);
+          cx.beginPath(); cx.moveTo(0, -40); cx.quadraticCurveTo(58, -150, 0, -250); cx.quadraticCurveTo(-58, -150, 0, -40); cx.closePath(); fillStroke();
+          cx.restore();
+        }
+        for (var lp2 = 0; lp2 < 8; lp2++) {
+          var la2 = (Math.PI * 2 * lp2) / 8 + Math.PI / 8;
+          cx.save(); cx.translate(384, 372); cx.rotate(la2);
+          cx.beginPath(); cx.moveTo(0, -26); cx.quadraticCurveTo(44, -106, 0, -172); cx.quadraticCurveTo(-44, -106, 0, -26); cx.closePath(); fillStroke();
+          cx.restore();
+        }
+        cx.beginPath(); cx.arc(384, 372, 58, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 372, 28, 0, Math.PI * 2); fillStroke();
+        drawStar(124, 134, 32, 14, 5); drawStar(644, 134, 32, 14, 5);
+      } else if (/nha|cay|rung|nui|mat troi|trang|sao|may|house|tree|forest|mountain|moon|star/.test(p)) {
+        cx.beginPath(); cx.arc(618, 138, 62, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(170, 144, 42, 0, Math.PI * 2); cx.arc(218, 130, 50, 0, Math.PI * 2); cx.arc(268, 146, 40, 0, Math.PI * 2); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(28, 620); cx.quadraticCurveTo(220, 460, 420, 620); cx.lineTo(420, 740); cx.lineTo(28, 740); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.moveTo(320, 620); cx.quadraticCurveTo(540, 450, 740, 620); cx.lineTo(740, 740); cx.lineTo(320, 740); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.rect(230, 386, 308, 250); fillStroke();
+        cx.beginPath(); cx.moveTo(192, 386); cx.lineTo(384, 212); cx.lineTo(576, 386); cx.closePath(); fillStroke();
+        cx.beginPath(); cx.rect(468, 240, 46, 84); fillStroke();
+        cx.beginPath(); cx.rect(340, 496, 88, 140); fillStroke();
+        cx.beginPath(); cx.arc(410, 568, 8, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.rect(258, 434, 64, 64); fillStroke();
+        cx.beginPath(); cx.rect(446, 434, 64, 64); fillStroke();
+        cx.beginPath(); cx.arc(384, 326, 34, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.rect(112, 488, 34, 148); fillStroke();
+        cx.beginPath(); cx.arc(129, 438, 66, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.rect(622, 488, 34, 148); fillStroke();
+        cx.beginPath(); cx.arc(639, 438, 66, 0, Math.PI * 2); fillStroke();
+      } else if (/tho|gau|khung long|rong|rabbit|bunny|bear|dino/.test(p)) {
+        var isBunny = /tho|rabbit|bunny/.test(p);
+        cx.beginPath(); cx.ellipse(384, 668, 236, 52, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 530, 144, 134, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 550, 86, 94, 0, 0, Math.PI * 2); fillStroke();
+        if (isBunny) {
+          cx.beginPath(); cx.ellipse(314, 132, 44, 114, -0.14, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.ellipse(314, 136, 22, 76, -0.14, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.ellipse(454, 132, 44, 114, 0.14, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.ellipse(454, 136, 22, 76, 0.14, 0, Math.PI * 2); fillStroke();
+        } else {
+          cx.beginPath(); cx.arc(266, 198, 56, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(266, 198, 28, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(502, 198, 56, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(502, 198, 28, 0, Math.PI * 2); fillStroke();
+        }
+        cx.beginPath(); cx.ellipse(384, 304, 152, 132, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(384, 344, 56, 38, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(324, 294, 24, 1.15 * Math.PI, 1.85 * Math.PI); cx.stroke();
+        cx.beginPath(); cx.arc(444, 294, 24, 1.15 * Math.PI, 1.85 * Math.PI); cx.stroke();
+        cx.beginPath(); cx.ellipse(384, 330, 18, 12, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.arc(384, 354, 22, 0.1 * Math.PI, 0.9 * Math.PI); cx.stroke();
+        cx.beginPath(); cx.ellipse(314, 646, 52, 32, 0, 0, Math.PI * 2); fillStroke();
+        cx.beginPath(); cx.ellipse(454, 646, 52, 32, 0, 0, Math.PI * 2); fillStroke();
+        drawStar(132, 166, 34, 15, 5); drawStar(636, 166, 34, 15, 5);
+        drawHeart(138, 496, 32); drawSmallFlower(634, 540, 22);
       } else {
-        var cx0 = 256, cy0 = 256;
-        var petals = p.indexOf('sen') !== -1 || p.indexOf('lotus') !== -1 ? 12 : (p.indexOf('buom') !== -1 ? 8 : (p.indexOf('sao') !== -1 || p.indexOf('star') !== -1 ? 10 : 12));
-        cx.lineWidth = 3.2;
-        [36, 78, 128, 182, 226].forEach(function (r) {
+        var hsh = 0;
+        for (var hi = 0; hi < p.length; hi++) hsh = ((hsh << 5) - hsh + p.charCodeAt(hi)) | 0;
+        var seed = Math.abs(hsh);
+        var petals = [8, 10, 12, 16][seed % 4];
+        var shapeMode = seed % 3;
+        var cx0 = S / 2, cy0 = S / 2;
+        [52, 118, 192, 272, 338].forEach(function (r) {
           cx.beginPath(); cx.arc(cx0, cy0, r, 0, Math.PI * 2); cx.stroke();
         });
         for (var k = 0; k < petals; k++) {
           var a1 = (Math.PI * 2 * k) / petals;
           var a2 = a1 + Math.PI / petals;
+          var a3 = a1 + (Math.PI * 2) / petals;
           cx.beginPath();
-          cx.moveTo(cx0 + Math.cos(a1) * 36, cy0 + Math.sin(a1) * 36);
-          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 104, cy0 + Math.sin(a2) * 104, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 36, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 36);
+          cx.moveTo(cx0 + Math.cos(a1) * 52, cy0 + Math.sin(a1) * 52);
+          if (shapeMode === 1) {
+            cx.lineTo(cx0 + Math.cos(a2) * 158, cy0 + Math.sin(a2) * 158);
+            cx.lineTo(cx0 + Math.cos(a3) * 52, cy0 + Math.sin(a3) * 52);
+          } else {
+            cx.quadraticCurveTo(cx0 + Math.cos(a2) * 160, cy0 + Math.sin(a2) * 160, cx0 + Math.cos(a3) * 52, cy0 + Math.sin(a3) * 52);
+          }
           cx.stroke();
           cx.beginPath();
-          cx.moveTo(cx0 + Math.cos(a1) * 78, cy0 + Math.sin(a1) * 78);
-          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 184, cy0 + Math.sin(a2) * 184, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 78, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 78);
+          cx.moveTo(cx0 + Math.cos(a1) * 118, cy0 + Math.sin(a1) * 118);
+          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 278, cy0 + Math.sin(a2) * 278, cx0 + Math.cos(a3) * 118, cy0 + Math.sin(a3) * 118);
           cx.stroke();
           cx.beginPath();
-          cx.moveTo(cx0 + Math.cos(a1) * 128, cy0 + Math.sin(a1) * 128);
-          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 238, cy0 + Math.sin(a2) * 238, cx0 + Math.cos(a1 + Math.PI * 2 / petals) * 128, cy0 + Math.sin(a1 + Math.PI * 2 / petals) * 128);
+          cx.moveTo(cx0 + Math.cos(a1) * 192, cy0 + Math.sin(a1) * 192);
+          cx.quadraticCurveTo(cx0 + Math.cos(a2) * 356, cy0 + Math.sin(a2) * 356, cx0 + Math.cos(a3) * 192, cy0 + Math.sin(a3) * 192);
           cx.stroke();
-          cx.beginPath();
-          cx.arc(cx0 + Math.cos(a2) * 156, cy0 + Math.sin(a2) * 156, 13, 0, Math.PI * 2);
-          cx.stroke();
-          cx.beginPath();
-          cx.arc(cx0 + Math.cos(a1) * 204, cy0 + Math.sin(a1) * 204, 11, 0, Math.PI * 2);
-          cx.stroke();
+          cx.beginPath(); cx.arc(cx0 + Math.cos(a2) * 234, cy0 + Math.sin(a2) * 234, 18, 0, Math.PI * 2); fillStroke();
+          cx.beginPath(); cx.arc(cx0 + Math.cos(a1) * 304, cy0 + Math.sin(a1) * 304, 16, 0, Math.PI * 2); fillStroke();
         }
       }
       return cv.toDataURL('image/png');
@@ -10004,7 +10248,7 @@
       var t = b.task;
       if (t === 'generate_mandala' || t === 'generate_starter') {
         var tp = typeof b.topic === 'string' ? b.topic.trim() : '';
-        return { image: drawLocalLineArt(tp, t === 'generate_starter'), prompt: tp || 'calm pattern', local: true };
+        return { image: drawLocalLineArt(tp, t === 'generate_starter'), prompt: tp || 'calm pattern', local: true, cleanLineArt: true };
       }
       if (t === 'explain_dass') {
         var d = Number(b.d) || 0, a = Number(b.a) || 0, s = Number(b.s) || 0;
@@ -10297,6 +10541,116 @@
       return tryNext();
     }
 
+    function rasterizeSvgLineArt(rawText) {
+      return new Promise(function (resolve) {
+        var m = String(rawText || '').match(/<svg[\s\S]*?<\/svg>/i);
+        if (!m) { resolve(null); return; }
+        var clean = m[0]
+          .replace(/<script[\s\S]*?<\/script>/gi, '')
+          .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+          .replace(/<image[\s\S]*?>/gi, '')
+          .replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, '');
+        if (!/xmlns=/i.test(clean)) clean = clean.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+        clean = clean.replace(/\swidth="[^"]*"/i, '').replace(/\sheight="[^"]*"/i, '').replace(/<svg/i, '<svg width="768" height="768"');
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var cv = D.createElement('canvas');
+            cv.width = 768; cv.height = 768;
+            var cx = cv.getContext('2d');
+            cx.fillStyle = '#ffffff';
+            cx.fillRect(0, 0, 768, 768);
+            cx.drawImage(img, 0, 0, 768, 768);
+            var id = cx.getImageData(0, 0, 768, 768).data;
+            var darkCount = 0;
+            for (var i = 0; i < id.length; i += 4) {
+              if (id[i] < 160 && id[i + 1] < 160 && id[i + 2] < 160) darkCount++;
+            }
+            if (darkCount > 1500 && darkCount < 768 * 768 * 0.45) {
+              resolve({ image: cv.toDataURL('image/png'), cleanLineArt: true });
+            } else {
+              resolve(null);
+            }
+          } catch (_) { resolve(null); }
+        };
+        img.onerror = function () { resolve(null); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clean);
+      });
+    }
+    function callDirectGeminiArt(key, b) {
+      var topic = String(b.topic || '').trim().slice(0, 100);
+      var isStarter = b.task === 'generate_starter';
+      var wantsMandala = /mandala|hoa van/.test(normTxt(topic));
+      var imgPrompt = isStarter
+        ? 'Ultra-simple minimalist beginner drawing template of "' + topic + '". Single clean bold black outline on pure #FFFFFF white background, basic geometric shapes, very few lines, large empty white spaces, no shading, no gray, no color, no text, no watermark.'
+        : (wantsMandala
+          ? 'Symmetrical circular mandala coloring book page inspired by "' + topic + '". Clean bold closed black outlines on pure #FFFFFF white background, simple fillable white regions, no shading, no gray, no color, no text, no watermark.'
+          : 'Clean cute black and white coloring book page of "' + topic + '". Centered clear subject with bold closed black ink outlines on pure #FFFFFF white background, fillable white regions for bucket coloring, no solid black fill, no shading, no gray, no color, no text, no watermark.');
+      var imgModels = ['gemini-3.1-flash-lite-image', 'gemini-2.5-flash-image'];
+      var iIdx = 0;
+      function tryImg() {
+        if (iIdx >= imgModels.length) return trySvg();
+        var m = imgModels[iIdx++];
+        var ac = window.AbortController ? new AbortController() : null;
+        var tm = setTimeout(function () { if (ac) ac.abort(); }, 12000);
+        return f.call(window, 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: imgPrompt }] }],
+            generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+          }),
+          signal: ac ? ac.signal : undefined
+        }).then(function (r) {
+          clearTimeout(tm);
+          if (!r.ok) return tryImg();
+          return r.json().then(function (d) {
+            var parts = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts;
+            if (Array.isArray(parts)) {
+              for (var k = 0; k < parts.length; k++) {
+                var id = parts[k] && parts[k].inlineData;
+                if (id && id.data) {
+                  return { image: 'data:' + (id.mimeType || 'image/png') + ';base64,' + id.data, prompt: topic };
+                }
+              }
+            }
+            return tryImg();
+          });
+        }).catch(function () { clearTimeout(tm); return tryImg(); });
+      }
+      var svgModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      var sIdx = 0;
+      var svgPrompt = 'Draw a charming black-and-white coloring book illustration for "' + topic + '". Return ONLY valid <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">...</svg> with no markdown fences and no explanation. First element must be <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>. Draw all main closed fillable regions with fill="#ffffff" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round", and small facial/detail lines (like smiling eyes, mouth, whiskers) with fill="none" stroke="#111111" stroke-width="4.5". Keep all coordinates strictly inside 28..484. Never use <text>, <script>, or <image> tags.';
+      function trySvg() {
+        if (sIdx >= svgModels.length) return Promise.resolve(null);
+        var m = svgModels[sIdx++];
+        var ac = window.AbortController ? new AbortController() : null;
+        var tm = setTimeout(function () { if (ac) ac.abort(); }, 16000);
+        return f.call(window, 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: svgPrompt }] }],
+            generationConfig: { temperature: 0.65, maxOutputTokens: 4096, thinkingConfig: { thinkingBudget: 256 } }
+          }),
+          signal: ac ? ac.signal : undefined
+        }).then(function (r) {
+          clearTimeout(tm);
+          if (!r.ok) return trySvg();
+          return r.json().then(function (d) {
+            var rep = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts
+              ? d.candidates[0].content.parts.filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('').trim()
+              : '';
+            if (!rep) return trySvg();
+            return rasterizeSvgLineArt(rep).then(function (resObj) {
+              return resObj ? Object.assign(resObj, { prompt: topic }) : trySvg();
+            });
+          });
+        }).catch(function () { clearTimeout(tm); return trySvg(); });
+      }
+      return tryImg();
+    }
+
     window.fetch = function (u, o) {
       if (typeof u !== 'string' || u.indexOf('workers.dev') === -1 || !o || typeof o.body !== 'string') {
         return f.call(this, u, o);
@@ -10324,9 +10678,12 @@
         wUrl = (localStorage.getItem('mindart_worker_url') || '').trim();
       } catch (_) {}
 
-      if (gKey && b.task !== 'generate_mandala' && b.task !== 'generate_starter') {
-        return callDirectGemini(gKey, b).then(function (resObj) {
-          if (resObj && (resObj.reply || resObj.melody)) {
+      if (gKey) {
+        var directCall = (b.task === 'generate_mandala' || b.task === 'generate_starter')
+          ? callDirectGeminiArt(gKey, b)
+          : callDirectGemini(gKey, b);
+        return directCall.then(function (resObj) {
+          if (resObj && (resObj.reply || resObj.melody || resObj.image)) {
             setAiStatus('key', '');
             return mkRes(resObj);
           }
@@ -11797,11 +12154,11 @@
   function generate(topicText) {
     var inp = D.getElementById('ai-mandala-input'), btn = D.getElementById('ai-mandala-btn');
     var topic = String(topicText != null ? topicText : (inp ? inp.value : '')).trim().slice(0, 100);
-    if (!topic) { setMsg(T('Bạn hãy nhập ý tưởng tranh Mandala nhé.', 'Please enter a mandala idea.'), true); if (inp) inp.focus(); return; }
+    if (!topic) { setMsg(T('Bạn hãy nhập ý tưởng tranh tô màu nhé.', 'Please enter a coloring page idea.'), true); if (inp) inp.focus(); return; }
     if (busy) return;
     busy = true;
     if (btn) { btn.disabled = true; btn.textContent = T('Đang tạo tranh...', 'Generating...'); }
-    setMsg(T('Đang tạo tranh Mandala cho bạn...', 'Generating your Mandala line art...'), false);
+    setMsg(T('Đang vẽ tranh tô màu cho bạn...', 'Generating your coloring line art...'), false);
     var ac = typeof AbortController === 'function' ? new AbortController() : null;
     var tm = ac ? setTimeout(function () { ac.abort(); }, 65000) : null;
     fetch(API, {
@@ -11816,11 +12173,14 @@
       if (!j.image) throw new Error(T('Không nhận được ảnh từ AI.', 'No image returned from AI.'));
       var img = new Image();
       img.onload = function () {
-        var cleanUrl = typeof window.__toLineArt === 'function' ? window.__toLineArt(img) : j.image;
+        var cleanUrl = (j.cleanLineArt || typeof window.__toLineArt !== 'function') ? j.image : window.__toLineArt(img);
         var item = { name: 'AI: ' + topic.slice(0, 60), url: cleanUrl, aiGen: true };
         var idx = patternImages.findIndex(function (p) { return p.aiGen; });
         if (idx >= 0) patternImages[idx] = item; else idx = patternImages.push(item) - 1;
         setMsg('', false);
+        if (j.local === true && typeof window.__mx2Toast === 'function') {
+          window.__mx2Toast(T('Đang dùng mẫu ngoại tuyến cho "' + topic + '". Bạn có thể gắn Gemini API Key ở khung Tạo tranh AI để vẽ mọi chủ thể.', 'Using offline template for "' + topic + '". Add a Gemini API Key in the AI Coloring box to draw any subject.'));
+        }
         renderGallery();
         selectPattern(idx);
       };
@@ -11829,13 +12189,34 @@
     }).catch(function (e) {
       var msg = e && e.name === 'AbortError'
         ? T('Tạo ảnh hơi lâu, bạn thử lại sau giây lát nhé.', 'Generation timed out, please try again.')
-        : (e && e.message && e.message !== 'Failed to fetch' ? e.message : T('Không kết nối được máy chủ AI. Hãy kiểm tra mạng hoặc deploy worker.js mới.', 'Could not connect to AI server.'));
+        : (e && e.message && e.message !== 'Failed to fetch' ? e.message : T('Không kết nối được máy chủ AI. Hãy kiểm tra mạng hoặc gắn Gemini API Key.', 'Could not connect to AI server.'));
       setMsg(msg, true);
     }).then(function () {
       if (tm) clearTimeout(tm);
       busy = false;
       if (btn) { btn.disabled = false; btn.textContent = T('Tạo tranh AI', 'Generate AI'); }
     });
+  }
+  function syncArtConn() {
+    var titleEl = D.getElementById('ai-mandala-title');
+    if (titleEl) titleEl.textContent = T('Tạo tranh tô màu riêng bằng AI', 'Create Custom Coloring Page with AI');
+    var inp = D.getElementById('ai-mandala-input');
+    if (inp) inp.placeholder = T('Nhập bất kỳ ý tưởng nào (ví dụ: con mèo cười, cá heo, hoa sen, ngôi nhà)...', 'Enter any idea (e.g., smiling cat, dolphin, lotus, cozy house)...');
+    var connBtn = D.getElementById('ai-mandala-conn');
+    if (!connBtn) return;
+    var hasKey = false;
+    try { hasKey = Boolean((localStorage.getItem('mindart_gemini_key') || '').trim()); } catch (_) {}
+    var st = window.__maAiStatus || { mode: 'checking' };
+    var ready = hasKey || st.mode === 'key' || st.mode === 'worker';
+    var dotCls = ready ? 'bg-emerald-500' : 'bg-amber-500';
+    var lbl = ready
+      ? T('AI Đám mây sẵn sàng', 'Cloud AI Ready')
+      : T('Chưa gắn khóa API · Bấm để bật AI vẽ mọi hình', 'No API Key · Click to enable Cloud AI Art');
+    connBtn.innerHTML = '<span class="w-2 h-2 rounded-full shrink-0 ' + dotCls + '"></span><span>' + lbl + '</span>';
+    var svBtn = D.getElementById('ai-mandala-key-save');
+    if (svBtn) svBtn.textContent = T('Lưu & Kiểm tra', 'Save & Test');
+    var clBtn = D.getElementById('ai-mandala-key-clr');
+    if (clBtn) clBtn.textContent = T('Xóa', 'Clear');
   }
   function bind() {
     var btn = D.getElementById('ai-mandala-btn'), inp = D.getElementById('ai-mandala-input'), chips = D.getElementById('ai-mandala-chips');
@@ -11847,6 +12228,78 @@
       if (inp) inp.value = tp;
       generate(tp);
     });
+    var connBtn = D.getElementById('ai-mandala-conn'), keyBox = D.getElementById('ai-mandala-key-box');
+    var keyIn = D.getElementById('ai-mandala-key-in'), keySave = D.getElementById('ai-mandala-key-save'), keyClr = D.getElementById('ai-mandala-key-clr'), keyMsg = D.getElementById('ai-mandala-key-msg');
+    function setKeyMsg(txt, ok) {
+      if (!keyMsg) return;
+      keyMsg.textContent = txt || '';
+      keyMsg.className = (txt ? '' : 'hidden ') + 'text-[11px] mt-1.5 ' + (ok === true ? 'text-emerald-600 dark:text-emerald-400' : (ok === false ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-300'));
+    }
+    if (connBtn && keyBox) {
+      connBtn.addEventListener('click', function () {
+        var opening = keyBox.classList.contains('hidden');
+        keyBox.classList.toggle('hidden', !opening);
+        if (opening) {
+          try { if (keyIn) keyIn.value = localStorage.getItem('mindart_gemini_key') || ''; } catch (_) {}
+          setKeyMsg('', null);
+          if (keyIn) setTimeout(function () { try { keyIn.focus(); } catch (_) {} }, 30);
+        }
+      });
+    }
+    if (keySave && keyIn) {
+      keySave.addEventListener('click', function () {
+        var kv = keyIn.value.trim();
+        try {
+          if (kv) localStorage.setItem('mindart_gemini_key', kv); else localStorage.removeItem('mindart_gemini_key');
+          window.__maCloudDownUntil = 0;
+        } catch (_) {}
+        if (!kv) {
+          setKeyMsg(T('Vui lòng dán Gemini API Key (AIza...) trước khi kiểm tra.', 'Please paste a Gemini API Key (AIza...) first.'), false);
+          if (window.__maCheckCloud) window.__maCheckCloud();
+          syncArtConn();
+          return;
+        }
+        setKeyMsg(T('Đang kiểm tra khóa Gemini...', 'Testing Gemini key...'), null);
+        var acT = typeof AbortController === 'function' ? new AbortController() : null;
+        var tmT = acT ? setTimeout(function () { acT.abort(); }, 8000) : null;
+        fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': kv },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }], generationConfig: { thinkingConfig: { thinkingBudget: 0 }, maxOutputTokens: 12 } }),
+          signal: acT ? acT.signal : undefined
+        }).then(function (r) {
+          if (tmT) clearTimeout(tmT);
+          if (r.ok) {
+            window.__maAiStatus = { mode: 'key', err: '' };
+            setKeyMsg(T('Kết nối Gemini thành công! AI Đám mây đã sẵn sàng vẽ mọi chủ thể.', 'Gemini connected! Cloud AI is ready to draw any subject.'), true);
+          } else {
+            window.__maAiStatus = { mode: 'offline', err: 'HTTP ' + r.status };
+            setKeyMsg(T('Khóa Gemini chưa hợp lệ hoặc bị giới hạn (HTTP ' + r.status + ').', 'Gemini key invalid or limited (HTTP ' + r.status + ').'), false);
+          }
+          window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          syncArtConn();
+        }).catch(function () {
+          if (tmT) clearTimeout(tmT);
+          window.__maAiStatus = { mode: 'offline', err: 'network' };
+          setKeyMsg(T('Không thể kết nối tới Google Gemini lúc này.', 'Could not reach Google Gemini right now.'), false);
+          window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          syncArtConn();
+        });
+      });
+    }
+    if (keyClr && keyIn) {
+      keyClr.addEventListener('click', function () {
+        try { localStorage.removeItem('mindart_gemini_key'); window.__maCloudDownUntil = 0; } catch (_) {}
+        keyIn.value = '';
+        setKeyMsg(T('Đã xóa khóa Gemini.', 'Cleared Gemini key.'), true);
+        if (window.__maCheckCloud) window.__maCheckCloud();
+        syncArtConn();
+      });
+    }
+    window.addEventListener('mindart:ai-status', syncArtConn);
+    var lb = D.getElementById('btn-lang');
+    if (lb) lb.addEventListener('click', function () { setTimeout(syncArtConn, 120); });
+    syncArtConn();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', bind); else bind();
 })();

@@ -132,34 +132,55 @@ export default {
     const task = allowedTasks.includes(body.task) ? body.task : "";
 
     if (task === "generate_mandala" || task === "generate_starter") {
-      if (!env.AI) return json({ error: lang === "en" ? "Image generation model is not enabled on the server yet." : "Mô hình tạo ảnh chưa được bật trên máy chủ Cloudflare." }, 503, cors);
+      if (!env.AI && !env.GEMINI_API_KEY) return json({ error: lang === "en" ? "Image generation model is not enabled on the server yet." : "Mô hình tạo ảnh chưa được bật trên máy chủ Cloudflare." }, 503, cors);
       const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 100) : "";
       if (!topic) return json({ error: lang === "en" ? "Please enter a theme." : "Bạn hãy nhập ý tưởng tranh nhé." }, 400, cors);
       if (isCrisis(topic)) return json({ reply: CRISIS_REPLY[lang], crisis: true }, 200, cors);
       const pTopic = plain(topic);
       const isStarter = task === "generate_starter";
+      const wantsMandala = /mandala|hoa van/.test(pTopic);
       const presetMap = isStarter ? {
         "tach tra am": "a simple warm teacup with gentle steam",
         "choi cay nho": "a small sprouting seedling plant in a round pot",
         "ngon doi & mat troi": "two gentle rolling hills with a simple rising sun",
         "chu chim nho": "a cute minimal little songbird perched on a twig",
       } : {
-        "hoa sen": "geometric lotus flower petals pattern",
-        "song bien": "gentle circular ocean waves pattern",
-        "khu rung": "peaceful botanical forest leaves pattern",
-        "canh buom": "symmetric butterfly wings decorative pattern",
+        "hoa sen": "a peaceful blooming lotus flower with layered petals and leaves",
+        "song bien": "gentle ocean waves with a smiling dolphin and bubbles",
+        "khu rung": "peaceful botanical forest trees, leaves, and a cozy path",
+        "canh buom": "a symmetric butterfly with decorative patterned wings",
       };
       const baseTheme = presetMap[pTopic] || topic;
       const safePrompt = isStarter
         ? "ultra-simple minimalist beginner drawing template of a small potted plant and sun, single clean continuous black outline on pure white background, basic geometric shapes, very few lines, large empty white spaces, easy to copy and trace by hand, no shading, no gradients, no color, high contrast black line art"
-        : "symmetrical circular geometric floral mandala coloring book page, clean bold black ink outlines on pure white background, simple closed petal shapes for coloring, centered, no shading, no gray, no color, minimalist line art";
+        : "clean black and white coloring book page of a cute blooming lotus flower and stars, bold closed black ink outlines on pure white background, centered, no shading, no gray, no color, no text";
       let imgPrompt = isStarter
         ? `ultra-simple minimalist beginner drawing template of ${baseTheme}, single clean continuous black outline on pure white background, basic geometric shapes, very few lines, large empty white spaces, easy to copy and trace by hand, children drawing book style, no shading, no gradients, no complex details, no texture, high contrast black line art`
-        : `symmetrical circular mandala coloring book page inspired by ${baseTheme}, clean bold black ink outlines on pure white background, no shading, no gray, no color, simple closed regions for coloring, centered, minimalist line art`;
+        : (wantsMandala
+          ? `symmetrical circular mandala coloring book page inspired by ${baseTheme}, clean bold black ink outlines on pure white background, no shading, no gray, no color, simple closed regions for coloring, centered, minimalist line art`
+          : `cute clean black and white coloring book page of ${baseTheme}, centered subject with clear bold closed black ink outlines on pure #FFFFFF white background, simple fillable white regions for bucket coloring, no solid black fill, no shading, no gray, no color, no text, no watermark`);
+      if (!env.AI && env.GEMINI_API_KEY) {
+        const svgAsk = `Draw a clean black-and-white coloring book SVG for "${topic}". Output ONLY valid <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">...</svg> with no markdown fences and no extra text. First element must be <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>. Use closed shapes with fill="#ffffff" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" and facial/detail strokes with fill="none" stroke="#111111" stroke-width="4.5". Keep all coordinates inside 28..484. No text, script, or image tags.`;
+        const svgOut = await callModel(env, [
+          { role: "user", parts: [{ text: TASK_SYSTEM }] },
+          { role: "model", parts: [{ text: "Understood." }] },
+          { role: "user", parts: [{ text: svgAsk }] },
+        ], { temperature: 0.65, maxOutputTokens: 4096, _models: ["gemini-2.5-flash", "gemini-2.5-flash-lite"] });
+        if (svgOut && svgOut.reply) {
+          const sm = String(svgOut.reply).match(/<svg[\s\S]*?<\/svg>/i);
+          if (sm) {
+            const cleanSvg = sm[0].replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "").replace(/<image[\s\S]*?>/gi, "").replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, "");
+            return json({ image: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cleanSvg), prompt: imgPrompt, cleanLineArt: true }, 200, cors);
+          }
+        }
+        return json({ error: lang === "en" ? "Could not generate image right now. Please try again." : "Không tạo được ảnh lúc này, bạn thử lại sau nhé." }, 502, cors);
+      }
       if (env.GEMINI_API_KEY && !presetMap[pTopic]) {
         const gAsk = isStarter
           ? `Rewrite this idea into ONE very short English noun phrase (max 12 words) describing a super simple everyday object or nature scene easy for a beginner to trace by hand: "${topic}". Strictly wholesome, minimal shapes only. Return only the English phrase.`
-          : `Rewrite this theme into ONE short neutral English geometric pattern phrase (max 25 words) for a circular mandala coloring book page: "${topic}". Strictly wholesome, abstract botanical or geometric motifs only, pure white background, crisp bold black ink outlines, no shading, no colors, no text. Return only the English prompt.`;
+          : (wantsMandala
+            ? `Rewrite this theme into ONE short neutral English geometric pattern phrase (max 25 words) for a circular mandala coloring book page: "${topic}". Strictly wholesome, pure white background, crisp bold black ink outlines, no shading, no colors, no text. Return only the English prompt.`
+            : `Translate and rewrite this coloring book subject into ONE short clear English phrase (max 18 words) depicting the exact subject faithfully: "${topic}". Strictly wholesome, cute clear subject, centered, pure white background, bold closed black outlines, no shading, no colors, no text. Return only the English phrase.`);
         const gOut = await Promise.race([
           callModel(env, [
             { role: "user", parts: [{ text: TASK_SYSTEM }] },
@@ -173,7 +194,9 @@ export default {
           if (clean.length >= 4) {
             imgPrompt = isStarter
               ? `ultra-simple minimalist beginner drawing template of ${clean}, single clean continuous black outline on pure white background, basic geometric shapes, very few lines, large empty white spaces, easy to copy and trace by hand, children drawing book style, no shading, no gradients, no complex details, no texture, high contrast black line art`
-              : `${clean}, symmetrical circular mandala coloring book line art, pure white background, clean bold black outlines, no shading, no color, no text`;
+              : (wantsMandala
+                ? `${clean}, symmetrical circular mandala coloring book line art, pure white background, clean bold black outlines, no shading, no color, no text`
+                : `cute clean black and white coloring book page of ${clean}, centered subject, crisp bold closed black ink outlines on pure #FFFFFF white background, simple fillable white regions, no solid black fill, no shading, no gray, no color, no text`);
           }
         }
       }
