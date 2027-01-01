@@ -8371,7 +8371,7 @@
       const acM = typeof AbortController === 'function' ? new AbortController() : null;
       const tmM = acM ? setTimeout(() => acM.abort(), 14000) : null;
       const audM = (() => { try { return localStorage.getItem('mindart_audience') || 'general'; } catch (_) { return 'general'; } })();
-      fetch('https://thikhoahockithuat.lexuandang0302.workers.dev', {
+      fetch('https://thikhoahockithuat.meowvn.workers.dev', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ task: 'ai_melody', theme, audience: audM, lang: (window.__lang && window.__lang() === 'en') ? 'en' : 'vi' }),
         signal: acM ? acM.signal : undefined
@@ -9025,7 +9025,7 @@
     renderSnd();
   }
 
-  var CHAT_URL = 'https://thikhoahockithuat.lexuandang0302.workers.dev', chatMsgs = [], chatBusy = false, chatErr = '', chatDraft = '', chatFocus = false;
+  var CHAT_URL = 'https://thikhoahockithuat.meowvn.workers.dev', chatMsgs = [], chatBusy = false, chatErr = '', chatDraft = '', chatFocus = false;
   function chatSend() {
     var inp = document.getElementById('mx-chat-in'); if (!inp || chatBusy) return;
     var m = (inp.value || '').trim().slice(0, 500); if (!m) return;
@@ -9368,7 +9368,7 @@
 <script>
 (function () {
   'use strict';
-  var CHAT_URL = 'https://thikhoahockithuat.lexuandang0302.workers.dev', KEY = 'mindart_ai_chats', OLD = 'mindart_ai_chat';
+  var CHAT_URL = 'https://thikhoahockithuat.meowvn.workers.dev', KEY = 'mindart_ai_chats', OLD = 'mindart_ai_chat';
   var chats = [], curId = null, busy = false, err = '', el = {}, built = false, dock = {}, dockBuilt = false;
   function en() { return !!(window.__lang && window.__lang() === 'en'); }
   function T(v, e) { return en() ? e : v; }
@@ -9869,7 +9869,7 @@
 (function () {
   'use strict';
   var D = document;
-  var CHAT_URL = 'https://thikhoahockithuat.lexuandang0302.workers.dev';
+  var CHAT_URL = 'https://thikhoahockithuat.meowvn.workers.dev';
   function $(id) { return D.getElementById(id); }
   function en() { return !!(window.__lang && window.__lang() === 'en'); }
   function T(v, e) { return en() ? e : v; }
@@ -9993,7 +9993,7 @@
     var SYS_P = 'Bạn là trợ lý đồng hành thân thiện, ấm áp trên website tự đánh giá DASS và hội họa trị liệu. Không chẩn đoán bệnh, không kê thuốc, nhắc tổng đài 111/115 khi cần, trả lời ngắn gọn tối đa 120 từ, không dùng markdown.';
     var LIS_P = 'CHẾ ĐỘ CHỈ LẮNG NGHE: Chỉ phản hồi 1 đến 3 câu ngắn phản chiếu cảm xúc và kết bằng câu hỏi mở nhẹ. Không khuyên giải, không liệt kê hoạt động.';
     var TSK_P = 'Bạn là trợ lý hội họa trị liệu. Không chẩn đoán y khoa. Chỉ trả về đúng nội dung được yêu cầu, không lời dẫn thừa, không markdown.';
-    var DEFAULT_WORKER_URL = 'https://thikhoahockithuat.lexuandang0302.workers.dev';
+    var DEFAULT_WORKER_URL = 'https://thikhoahockithuat.meowvn.workers.dev';
     var ART_MAP = { trame: 'vẽ chấm trame', doodle: 'vẽ tự do', coloring: 'tô màu mandala', emotion: 'vẽ cảm xúc bằng màu sắc', body: 'quét cơ thể và tô vùng đang căng', prompt: 'vẽ theo đề bài', music: 'vẽ ra nhạc' };
 
     function setAiStatus(mode, err) {
@@ -12208,7 +12208,7 @@
 </script>
 <script>
 (function () {
-  var D = document, API = 'https://thikhoahockithuat.lexuandang0302.workers.dev', busy = false;
+  var D = document, API = 'https://thikhoahockithuat.meowvn.workers.dev', busy = false;
   function en() { return !!(window.__lang && window.__lang() === 'en'); }
   function T(vi, e) { return en() ? e : vi; }
   function setMsg(text, isErr) {
@@ -12715,7 +12715,7 @@
         expOut.classList.remove('hidden');
         expOut.textContent = isEn ? 'AI is preparing your personalized explanation...' : 'AI đang phân tích kết quả riêng cho bạn...';
         expBtn.disabled = true;
-        fetch('https://thikhoahockithuat.lexuandang0302.workers.dev', {
+        fetch('https://thikhoahockithuat.meowvn.workers.dev', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ task: 'explain_dass', d: d, a: a, s: s, prevD: prev ? prev.d : null, prevA: prev ? prev.a : null, prevS: prev ? prev.s : null, audience: aud, lang: isEn ? 'en' : 'vi' })
         }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
@@ -12747,7 +12747,7 @@
       if (stGen) stGen.disabled = true;
       if (stMsg) { stMsg.textContent = 'AI đang phác thảo hình mẫu tối giản dễ vẽ theo...'; stMsg.classList.remove('hidden'); }
       var aud = (function () { try { return localStorage.getItem('mindart_audience') || 'general'; } catch (_) { return 'general'; } })();
-      fetch('https://thikhoahockithuat.lexuandang0302.workers.dev', {
+      fetch('https://thikhoahockithuat.meowvn.workers.dev', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ task: 'generate_starter', topic: tp, audience: aud, lang: (window.__lang && window.__lang() === 'en') ? 'en' : 'vi' })
       }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
@@ -14177,7 +14177,7 @@
     PROTO + 'images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png&w=1744&q=85',
     PROTO + 'd8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png'
   ];
-  var CHAT_API = PROTO + 'thikhoahockithuat.lexuandang0302.workers.dev';
+  var CHAT_API = PROTO + 'thikhoahockithuat.meowvn.workers.dev';
   var SHEET_W = 1744, SHEET_H = 2336;
   var COLS = [[0, 576], [588, 1159], [1169, 1743]];
   var ROWS = [[0, 767], [778, 1536], [1546, 2335]];
