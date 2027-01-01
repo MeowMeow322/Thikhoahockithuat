@@ -21,7 +21,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' }
-    try { if (localStorage.getItem('mindart_theme_v4') !== 'light') document.documentElement.classList.add('dark'); } catch (_) { document.documentElement.classList.add('dark'); }
+    document.documentElement.classList.add('dark');
+    try { localStorage.setItem('mindart_theme_v4', 'dark'); } catch (_) {}
   </script>
   <script id="lg-tier-boot">
     (function () {
@@ -777,13 +778,12 @@
       font-size: 0.78125rem !important;
     }
 
-    header > div:last-child > :not(#btn-fullscreen-toggle):not(#music-toggle-btn):not(#btn-theme-toggle):not(#calm-menu-btn) {
+    header > div:last-child > :not(#btn-fullscreen-toggle):not(#music-toggle-btn):not(#calm-menu-btn) {
       display: none !important;
     }
     header > div:last-child > button,
     #btn-fullscreen-toggle,
     #music-toggle-btn,
-    #btn-theme-toggle,
     #calm-menu-btn {
       width: 36px !important;
       height: 36px !important;
@@ -803,14 +803,12 @@
     html.dark header > div:last-child > button,
     html.dark #btn-fullscreen-toggle,
     html.dark #music-toggle-btn,
-    html.dark #btn-theme-toggle,
     html.dark #calm-menu-btn {
       background-color: rgba(14, 14, 14, 0.48) !important;
     }
     header > div:last-child > button:hover,
     #btn-fullscreen-toggle:hover,
     #music-toggle-btn:hover,
-    #btn-theme-toggle:hover,
     #calm-menu-btn:hover {
       background-color: var(--iuh-cta-bg) !important;
       border-color: var(--iuh-cta-bg) !important;
@@ -1958,7 +1956,6 @@
     @media (pointer: coarse) {
       header > div:last-child > button,
       #music-toggle-btn,
-      #btn-theme-toggle,
       #calm-menu-btn {
         width: 40px !important;
         height: 40px !important;
@@ -2160,19 +2157,19 @@
       color: inherit !important;
     }
 
-    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+    html:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
       background-color: rgba(255, 255, 255, 0.16) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.18) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
       box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.88), inset 0 -1.5px 2px rgba(255, 255, 255, 0.50), inset 0 0 0 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.12) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #calm-menu-btn, #btn-dass-result-gal, #btn-dass-result-back, #btn-dass-choice-back, #btn-dass-skip, #btn-dass-prev, #btn-gallery-back, #btn-back-to-mode, #btn-more-tools-toggle, #btn-panel-collapse, #btn-panel-expand, #btn-squiggle, #btn-dissolve-worry, #btn-toggle-starter, #btn-toggle-ai-dock, #ml-back, #ml-toggle-ai, #btn-tool-brush:not(.ring-teal-500), #btn-tool-bucket:not(.ring-teal-500), #btn-eraser:not(.ring-teal-500), #btn-undo, #btn-grid-toggle:not([aria-pressed="true"]), #btn-symmetry-toggle:not([aria-pressed="true"]), #lanterns-hall .ln-back-app, #lanterns-hall .ln-arrow-btn) {
       background-color: rgba(255, 255, 255, 0.065) !important;
       background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.12) 100%) !important;
       border: 1.5px solid rgba(255, 255, 255, 0.46) !important;
       box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.52), inset 0 -1.5px 2px rgba(255, 255, 255, 0.24), inset 0 0 0 2px rgba(0, 0, 0, 0.18), 0 6px 16px -4px rgba(0, 0, 0, 0.40) !important;
     }
-    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #btn-theme-toggle, #calm-menu-btn):hover {
+    html.dark:is([data-glass="1"], [data-glass="2"]):not([data-hc="1"]) :is(header > div:last-child > button, #btn-fullscreen-toggle, #music-toggle-btn, #calm-menu-btn):hover {
       background-color: rgba(255, 255, 255, 0.14) !important;
       border-color: rgba(255, 255, 255, 0.72) !important;
       color: #fef08a !important;
@@ -4348,10 +4345,6 @@
       <button id="music-toggle-btn" title="Phát nhạc" aria-label="Phát nhạc" class="flex items-center justify-center shrink-0">
         <i data-lucide="music-2" class="w-4 h-4 pointer-events-none"></i>
       </button>
-      <button id="btn-theme-toggle" title="Đổi chế độ Sáng/Tối">
-        <i data-lucide="sun" class="w-4 h-4 block dark:hidden pointer-events-none"></i>
-        <i data-lucide="moon" class="w-4 h-4 hidden dark:block pointer-events-none"></i>
-      </button>
     </div>
   </header>
 
@@ -5159,11 +5152,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
 
-      document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem('mindart_theme_v4', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (_) {}
-      });
-      
       const nameInput = document.getElementById('user-name-input');
       nameInput?.addEventListener('input', () => {
         if (nameInput.value.trim() !== '') {
@@ -7045,12 +7033,6 @@
       bar.style.transition = ''; bar.style.width = to + '%';
       countUp(pct, to, '%');
     });
-
-    document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
-      const h = document.documentElement;
-      h.classList.add('theme-anim');
-      setTimeout(() => h.classList.remove('theme-anim'), 500);
-    });
   })();
   </script>
 
@@ -7560,9 +7542,8 @@
       else if (e.target.closest('[data-tour]')) { hide(about); if (window.__openTour) window.__openTour(); }
     });
 
-    const themeBtn = $('btn-theme-toggle');
-    if (themeBtn) {
-      const bar = themeBtn.parentElement;
+    const bar = document.querySelector('header > div:last-child');
+    if (bar) {
       const mk = (icon, title, fn) => {
         const b = document.createElement('button');
         b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
@@ -7572,7 +7553,6 @@
         bar.appendChild(b);
       };
       mk('history', 'Lịch sử', openHistory);
-      bar.appendChild(themeBtn);
       const sep = document.createElement('span');
       sep.className = 'w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1';
       bar.appendChild(sep);
@@ -8867,8 +8847,6 @@
   }
 
   function bootCustomBg() {
-    var thBtn = document.getElementById('btn-theme-toggle');
-    if (thBtn) thBtn.addEventListener('click', function () { setTimeout(syncCustomBgScrim, 0); });
     if (typeof MutationObserver === 'function') {
       new MutationObserver(function () { syncCustomBgScrim(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
@@ -9140,7 +9118,7 @@
         '<div class="font-semibold text-base mb-0.5">' + t('Không gian hình nền', 'Ambient wallpaper') + '</div>' +
         '<p class="text-xs opacity-75 mb-3">' + t('Chọn ảnh mang lại cảm giác bình yên cho riêng bạn. Ảnh chỉ lưu trên máy bạn và tự ẩn khi vào phòng vẽ.', 'Choose a photo that brings you peace. Stored only on your device and auto-hidden while drawing.') + '</p>' +
         '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-          '<button id="mx-bg-opt-default" type="button" data-act="bg:default" class="rounded-xl p-2.5 flex items-center gap-2.5 text-left text-sm font-medium min-h-[48px] ' + (!isCustom ? 'is-selected' : '') + '">' + defThumb + '<span class="min-w-0 leading-snug">' + t('Lụa 3D dịu mắt (Mặc định)', 'Calm 3D silk (Default)') + '</span></button>' +
+          '<button id="mx-bg-opt-default" type="button" data-act="bg:default" class="rounded-xl p-2.5 flex items-center gap-2.5 text-left text-sm font-medium min-h-[48px] ' + (!isCustom ? 'is-selected' : '') + '">' + defThumb + '<span class="min-w-0 leading-snug">' + t('Hình nền mặc định', 'Default wallpaper') + '</span></button>' +
           '<button id="mx-bg-opt-upload" type="button" data-act="bg:upload" class="rounded-xl p-2.5 flex items-center gap-2.5 text-left text-sm font-medium min-h-[48px] ' + (isCustom ? 'is-selected' : '') + '">' + upThumb + '<span class="min-w-0 leading-snug">' + (hasImg ? t('Đổi ảnh khác...', 'Change photo...') : t('Tải ảnh từ máy lên...', 'Upload your photo...')) + '</span></button>' +
         '</div>' +
         '<input id="mx-bg-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="hidden">' +
@@ -12015,13 +11993,13 @@
     });
   }
   function headerButton() {
-    var tb = $('btn-theme-toggle'); if (!tb || $('mx2-gal-btn')) return;
+    var bar = D.querySelector('header > div:last-child'); if (!bar || $('mx2-gal-btn')) return;
     var b = D.createElement('button'); b.id = 'mx2-gal-btn'; b.type = 'button';
     b.className = 'p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-slate-700';
     b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
     b.title = T('Phòng tranh', 'Gallery'); b.setAttribute('aria-label', b.title);
     b.addEventListener('click', openGallery);
-    tb.parentNode.insertBefore(b, tb);
+    bar.appendChild(b);
   }
   function aboutButton() {
     var ab = $('about-modal'); if (!ab || ab.querySelector('[data-sci]')) return;
@@ -12118,7 +12096,7 @@
       .forEach(function (r) { panel.appendChild(r); });
   }
   function adopt(b) {
-    if (!b || b.nodeType !== 1 || b === menuBtn || b === panel || b.id === 'btn-fullscreen-toggle' || b.id === 'btn-theme-toggle' || b.id === 'music-toggle-btn') return;
+    if (!b || b.nodeType !== 1 || b === menuBtn || b === panel || b.id === 'btn-fullscreen-toggle' || b.id === 'music-toggle-btn') return;
     if (b.tagName !== 'BUTTON') { if (b.tagName === 'SPAN') b.remove(); return; }
     var row = D.createElement('div'), lab = D.createElement('span');
     row.setAttribute('data-calm-row', '');
