@@ -9,6 +9,11 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="description" content="Đánh giá sức khỏe tinh thần theo thang chuẩn DASS-21/42 và thực hành hội họa trị liệu kết hợp AI dành cho mọi lứa tuổi.">
+  <link rel="canonical" href="https://arttherapy.id.vn/">
+  <meta property="og:url" content="https://arttherapy.id.vn/">
+  <meta property="og:title" content="Art Therapy — Dự Án Thi Khoa Học Kỹ Thuật">
+  <meta property="og:description" content="Đánh giá sức khỏe tinh thần theo thang chuẩn DASS-21/42 và thực hành hội họa trị liệu kết hợp AI dành cho mọi lứa tuổi.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title>Thi khoa học kỹ thuật</title>
@@ -7150,7 +7155,7 @@
     const $ = (id) => document.getElementById(id);
     const MOODS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất tốt'];
     const MODES = { trame: 'Chấm trame', doodle: 'Vẽ tự do', coloring: 'Tô màu', emotion: 'Vẽ cảm xúc', body: 'Quét cơ thể', prompt: 'Vẽ theo đề bài' };
-    const SITE = 'https://meowmeow322.github.io/Thikhoahockithuat/';
+    const SITE = 'https://arttherapy.id.vn/';
     const KEY = 'mindart_history';
     let moodBefore = null, preDone = false, dass = null, lastIdx = -1, timers = [], histUser = null, histCur = [];
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -7701,7 +7706,7 @@
         cv.toBlob(async (blob) => {
           if (!blob) return;
           const file = new File([blob], (window.__lang && window.__lang() === 'en') ? 'My artwork.png' : 'Tranh của tôi.png', { type: 'image/png' });
-          const text = (window.__lang && window.__lang() === 'en' ? 'I just drew a picture on the Science & Engineering Contest site: ' : 'Mình vừa vẽ tranh trên trang Thi Khoa học kỹ thuật: ') + 'https://meowmeow322.github.io/Thikhoahockithuat/';
+          const text = (window.__lang && window.__lang() === 'en' ? 'I just drew a picture on the Science & Engineering Contest site: ' : 'Mình vừa vẽ tranh trên trang Thi Khoa học kỹ thuật: ') + 'https://arttherapy.id.vn/';
           try {
             if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
           } catch (e) { if (e && e.name === 'AbortError') return; }

@@ -1,4 +1,4 @@
-const ALLOWED_ORIGINS = ["https://meowmeow322.github.io", "http://localhost", "http://127.0.0.1"];
+const ALLOWED_ORIGINS = ["https://arttherapy.id.vn", "https://www.arttherapy.id.vn", "https://meowmeow322.github.io", "http://localhost", "http://127.0.0.1"];
 function isAllowedOrigin(origin) {
   return ALLOWED_ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
