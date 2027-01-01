@@ -1,26 +1,22 @@
-# BUG_REPORT.md — Xác minh `mindart-v130` (Cân bằng chiều cao 3 Tab `#screen-dass-result`) (`d:\Test`)
+# BUG_REPORT.md — Xác minh `mindart-v131` (AI Khủng hoảng, Gemini 2.5 & Nút Gắn Khóa API) (`d:\Test`)
 
 - **Người kiểm thử**: Helium (QA)
-- **Phiên bản xác minh**: `mindart-v130` (`d:\Test\sw.js`, `d:\Test\index.html`)
-- **Môi trường**: Chrome Headless (`--headless=new`) qua CDP WebSocket (`1366×768`)
-  - Kịch bản: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v130_balance_qa.py`
-  - Kết quả JSON: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v130_balance_results.json`
+- **Phiên bản xác minh**: `mindart-v131` (`d:\Test\sw.js`, `d:\Test\index.html`, `d:\Test\worker.js`)
+- **Môi trường**: Chrome Headless (`--headless=new`) qua CDP WebSocket (`1366×768` & `375×812`)
+  - Kịch bản: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v131_ai_qa.py`
+  - Kết quả JSON: `C:\Users\lexua\.gemini\antigravity\brain\453ad382-5091-49bb-ba69-5bb1453b0e9d\scratch\qa\v131_ai_results.json`
 
-## 1. Bảng kết quả tổng hợp (`mindart-v130`)
+## 1. Bảng kết quả tổng hợp (`mindart-v131`)
 
-| Tab / Hạng mục | Kết quả | Số đo thực tế |
+| Hạng mục | Kết quả | Số đo thực tế |
 |---|---|---|
-| **Tab 1 (`#dass-tab-practice`)** | **PASS** | `leftH = 330px`, `rightH = 330px`, **`bottomDiffPx = 0`**, `pageOverflowY = 0`, `secOverflowY = 0`. |
-| **Tab 2 (`#dass-tab-today`)** | **PASS** | `leftH = 279px`, `rightH = 279px`, **`bottomDiffPx = 0`**, `hasDashedGuide = true` (lấp gọn khoảng trống khi chưa chọn cảm xúc), `pageOverflowY = 0`, `secOverflowY = 0`. |
-| **Tab 3 (`#dass-tab-progress`)** | **PASS** | `leftH = 264px`, `rightH = 264px`, **`bottomDiffPx = 0`**, `hasRefPills = true` (3 pill tham khảo khoa học + 3 pill chỉ số + 2 nút đáy căn ngang), `pageOverflowY = 0`, `secOverflowY = 0`. |
-| **Hygiene (`LG-12`/`LG-13`)** | **PASS** | SW runtime `mindart-v130`, `0` console error / `0` exception / `0` local 404 / `0` comment / `0` emoji thừa. |
+| **1. Chống kẹt lặp câu khủng hoảng & false positive** | **PASS** | Trong cùng 1 phiên chat: `"tôi muốn tự tử"` → khủng hoảng `111`/`115` (`isCrisis = true`); `"tôi tuổi thân"` → thấu cảm tủi thân (`notCrisis = true`); `"bạn có phải là AI ko ?"` → giải thích trung thực chế độ ngoại tuyến & nút gắn API (`notCrisis = true`); `"mình muốn làm từ từ thôi từ hai ngày nay"` → không dính nhầm `"từ từ"`/`"từ hai"` (`notCrisis = true`). |
+| **2. Nút trạng thái Cloud AI & Hộp cấu hình (`#ai-conn-btn`, `#ai-sup`)** | **PASS** | Pill vàng cam `"AI Ngoại tuyến · Gắn khóa API"` hiển thị rõ trên header `#screen-ai` (`pageOverflowY = 0`), bấm vào mở `#ai-sup` nền đặc sắc nét, focus đúng ô `[data-cfg="key"]`, đủ `key`, `url`, `Lưu & Kiểm tra`, `Xóa`. |
+| **3. Direct Gemini 2.5 (`callDirectGemini`, L10252–10293)** | **PASS (code review)** | Đã rà code thực tế: `models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it']`, `timeout = 10000ms`, `thinkingConfig: { thinkingBudget: 0 }` cho `gemini-2.5-*`, gửi header `x-goog-api-key` qua `f.call(window, ...)` (giải thích lý do monkey-patch `window.fetch` sau boot không chặn được). |
+| **4. Mobile `375×812` & Hygiene (`LG-12`/`LG-13`)** | **PASS** | `scrollWidth = 375`, SW runtime `mindart-v131`, `0` console error / `0` exception / `0` local 404 / `0` comment (`sw.js`, `index.html`, `worker.js`) / `0` emoji thừa. |
+| **5. Ghi chú nhỏ không chặn (`Low`)** | **NOTE** | Trong câu trả lời dự phòng `m4_tuTuTuHai`: thiếu dấu cách & viết hoa sau dấu chấm (`"mình.nếu lúc này"` → nên là `"mình. Nếu lúc này"`). |
 
-## 2. Kết luận
+## 2. Ảnh xác minh
 
-- **0 lỗi `[UI]` hay `[Logic]` mới.** `mindart-v130` đạt **PASS 100%**, sẵn sàng duyệt phát hành.
-
-## 3. Ảnh xác minh
-
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v130_tab1_1366x768.png` — Tab 1 cân bằng đáy `0px` (`330 === 330`).
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v130_tab2_1366x768.png` — Tab 2 cân bằng đáy `0px` (`279 === 279`) với hộp hướng dẫn dashed lấp khoảng trống.
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v130_tab3_1366x768.png` — Tab 3 cân bằng đáy `0px` (`264 === 264`) với 3 pill chỉ số, 3 pill tham khảo và 2 nút đáy thẳng hàng.
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v131_chat_repro_fixed_1366.png` — Khung chat sau chuỗi `"tôi muốn tự tử"` → `"tôi tuổi thân"` → `"bạn có phải là AI ko ?"` → `"mình muốn làm từ từ thôi từ hai ngày nay"`: hết hẳn kẹt câu khủng hoảng, pill `"AI Ngoại tuyến · Gắn khóa API"` rõ đẹp.
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v131_chat_cfg_modal_1366.png` — Hộp thoại `#ai-sup` nền đặc sắc nét, hiển thị đầy đủ `111`/`115`, ô `Gemini API Key`, `Worker URL`, `Lưu & Kiểm tra`, `Xóa`.

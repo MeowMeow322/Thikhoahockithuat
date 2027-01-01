@@ -55,11 +55,8 @@ const ART_MODES = {
   music: "vẽ ra nhạc",
 };
 
-const CRISIS_WORDS = [
-  "tu tu", "muon chet", "khong muon song", "ket thuc cuoc doi", "tu lam dau", "tu hai",
-  "tu sat", "cat tay", "bien mat khoi the gioi", "song de lam gi",
-  "suicide", "kill myself", "end my life", "want to die", "self-harm", "self harm", "hurt myself",
-];
+const CRISIS_VI_RE = /(?:^|[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF])(tự tử|tự sát|tự hại|tự làm đau|cắt cổ tay|muốn chết|không muốn sống|kết thúc cuộc đời|biến mất khỏi thế giới|sống để làm gì)(?:$|[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF])/i;
+const CRISIS_PLAIN_RE = /(?:^|[^a-z0-9])(muon tu tu|dinh tu tu|di tu tu|cach tu tu|y dinh tu tu|muon tu sat|tu lam dau|tu lam hai|muon chet|khong muon song|ket thuc cuoc doi|cat co tay|bien mat khoi the gioi|song de lam gi|suicide|kill myself|end my life|want to die|self-harm|self harm|hurt myself)(?:$|[^a-z0-9])/i;
 
 const CRISIS_REPLY = {
   vi: "Mình rất tiếc khi nghe bạn đang phải chịu cảm giác nặng nề như vậy. Bạn không phải đi một mình. Hãy nói ngay với người thân, bạn bè tin cậy hoặc chuyên gia tâm lý và ở cạnh họ lúc này. Bạn có thể gọi 111 (miễn phí, 24/7, có tư vấn tâm lý). Nếu bạn thấy không an toàn ngay lúc này, hãy gọi 115 hoặc nhờ người ở gần gọi giúp. Mình chỉ là AI nên không thể thay thế sự giúp đỡ trực tiếp, nhưng bạn rất đáng được lắng nghe và hỗ trợ.",
@@ -73,8 +70,9 @@ function plain(s) {
 }
 
 function isCrisis(text) {
-  const p = plain(text);
-  return CRISIS_WORDS.some((w) => p.includes(w));
+  const raw = String(text || "").toLowerCase();
+  if (CRISIS_VI_RE.test(raw)) return true;
+  return CRISIS_PLAIN_RE.test(plain(raw));
 }
 
 function limited(ip) {
@@ -203,7 +201,7 @@ export default {
     }
 
     if (task) {
-      if (!env.GEMINI_API_KEY) return json({ error: "Máy chủ chưa được cấu hình." }, 500, cors);
+      if (!env.GEMINI_API_KEY && !env.AI) return json({ error: "Máy chủ chưa được cấu hình." }, 500, cors);
       const clip = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
       const mood = (v) => (Number.isInteger(v) && v >= 1 && v <= 5 ? v : null);
       const audText = audienceHint(audience, lang);
@@ -341,10 +339,9 @@ export default {
       .filter((h) => h && (h.role === "user" || h.role === "model") && typeof h.text === "string" && h.text.length <= MAX_MESSAGE * 2)
       .slice(-MAX_HISTORY);
 
-    const userTexts = history.filter((h) => h.role === "user").map((h) => h.text).concat(message);
-    if (userTexts.some(isCrisis)) return json({ reply: CRISIS_REPLY[lang], crisis: true }, 200, cors);
+    if (isCrisis(message)) return json({ reply: CRISIS_REPLY[lang], crisis: true }, 200, cors);
 
-    if (!env.GEMINI_API_KEY) return json({ error: "Máy chủ chưa được cấu hình." }, 500, cors);
+    if (!env.GEMINI_API_KEY && !env.AI) return json({ error: "Máy chủ chưa được cấu hình." }, 500, cors);
 
     const ctxParts = [`Nhóm đối tượng: ${audienceHint(audience, lang)}`];
     if (body.context && typeof body.context === "object") {
@@ -417,36 +414,38 @@ async function callModel(env, contents, override) {
   const perModelMs = hasMedia ? 11000 : 7500;
   const maxGoogleMs = hasMedia ? 20000 : 16000;
 
-  for (const m of models) {
-    if (Date.now() - started > maxGoogleMs) break;
-    const reqCfg = m.startsWith("gemini-2.5-")
-      ? { thinkingConfig: { thinkingBudget: 0 }, ...cfg }
-      : (m.startsWith("gemini-") ? cfg : { thinkingConfig: { thinkingLevel: "minimal" }, ...cfg });
-    const ac = new AbortController();
-    const tm = setTimeout(() => ac.abort(), perModelMs);
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({ contents, generationConfig: reqCfg }),
-        signal: ac.signal,
-      });
-      clearTimeout(tm);
-      if (res.ok) {
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text || "").join("").trim();
-        if (reply) return { reply };
-        lastCode = "empty";
-        continue;
+  if (env.GEMINI_API_KEY) {
+    for (const m of models) {
+      if (Date.now() - started > maxGoogleMs) break;
+      const reqCfg = m.startsWith("gemini-2.5-")
+        ? { thinkingConfig: { thinkingBudget: 0 }, ...cfg }
+        : (m.startsWith("gemini-") ? cfg : { thinkingConfig: { thinkingLevel: "minimal" }, ...cfg });
+      const ac = new AbortController();
+      const tm = setTimeout(() => ac.abort(), perModelMs);
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents, generationConfig: reqCfg }),
+          signal: ac.signal,
+        });
+        clearTimeout(tm);
+        if (res.ok) {
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text || "").join("").trim();
+          if (reply) return { reply };
+          lastCode = "empty";
+          continue;
+        }
+        const raw = (await res.text()).slice(0, 800);
+        console.log("Upstream error", m, res.status, raw);
+        lastCode = String(res.status);
+        try { const e = JSON.parse(raw).error; if (e && e.status) lastCode += " " + e.status; } catch (_) {}
+      } catch (err) {
+        clearTimeout(tm);
+        console.log("Worker error", m, String(err));
+        lastCode = err && err.name === "AbortError" ? "timeout" : "network";
       }
-      const raw = (await res.text()).slice(0, 800);
-      console.log("Upstream error", m, res.status, raw);
-      lastCode = String(res.status);
-      try { const e = JSON.parse(raw).error; if (e && e.status) lastCode += " " + e.status; } catch (_) {}
-    } catch (err) {
-      clearTimeout(tm);
-      console.log("Worker error", m, String(err));
-      lastCode = err && err.name === "AbortError" ? "timeout" : "network";
     }
   }
   const cfReply = await callCfAiFallback(env, contents, cfg);

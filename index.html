@@ -9365,6 +9365,7 @@
             '<button type="button" data-a="close" class="flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-teal-700 dark:text-teal-300 text-xs sm:text-sm font-semibold hover:bg-teal-50 dark:hover:bg-slate-800 shrink-0"><span data-t="back"></span></button>' +
             '<div id="ai-title" class="order-last w-full text-left text-xs sm:order-none sm:w-auto sm:flex-1 sm:text-center sm:text-sm min-w-0 truncate font-bold text-teal-950 dark:text-teal-100"></div>' +
             '<button type="button" data-a="menu" class="md:hidden px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold shrink-0" data-t="histBtn"></button>' +
+            '<button type="button" id="ai-conn-btn" data-a="aicfg" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"></button>' +
             '<button type="button" data-a="sup" class="px-2.5 sm:px-3 py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-slate-800 shrink-0"><span data-t="help"></span></button>' +
             '<span id="ai-listen-badge" class="hidden shrink-0 px-2 py-0.5 rounded-md bg-[#e8f0fe] dark:bg-[#303134] text-[#1a73e8] dark:text-[#8ab4f8] border border-[#d2e3fc] dark:border-[#3c4043] text-[11px] font-semibold"></span>' +
           '</div>' +
@@ -9383,14 +9384,14 @@
           '<a href="tel:111" class="block p-3 mb-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">111</b><br><span class="text-sm" data-t="s111"></span></a>' +
           '<a href="tel:115" class="block p-3 mb-3 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">115</b><br><span class="text-sm" data-t="s115"></span></a>' +
           '<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 mb-3 text-left">' +
-            '<div class="text-xs font-bold mb-1.5 text-slate-800 dark:text-slate-100">' + T('Kết nối AI đám mây (Tùy chọn)', 'Cloud AI connection (Optional)') + '</div>' +
-            '<input id="ai-cfg-key" type="password" autocomplete="off" placeholder="Gemini API Key (AIza...)" class="w-full text-xs px-2.5 py-2 mb-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
-            '<input id="ai-cfg-url" type="url" autocomplete="off" placeholder="Worker URL (https://...)" class="w-full text-xs px-2.5 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+            '<div class="text-xs font-bold mb-1.5 text-slate-800 dark:text-slate-100" data-t="cfgT"></div>' +
+            '<input data-cfg="key" type="password" autocomplete="off" placeholder="Gemini API Key (AIza...)" class="w-full text-xs px-2.5 py-2 mb-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+            '<input data-cfg="url" type="url" autocomplete="off" placeholder="Worker URL (https://...)" class="w-full text-xs px-2.5 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
             '<div class="flex gap-2">' +
-              '<button type="button" data-a="cfgsave" class="flex-1 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold">' + T('Lưu kết nối', 'Save') + '</button>' +
-              '<button type="button" data-a="cfgclr" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold">' + T('Xóa', 'Clear') + '</button>' +
+              '<button type="button" data-a="cfgsave" class="flex-1 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold" data-t="cfgSave"></button>' +
+              '<button type="button" data-a="cfgclr" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold" data-t="cfgClr"></button>' +
             '</div>' +
-            '<p id="ai-cfg-msg" class="text-[11px] mt-1.5 text-teal-600 dark:text-teal-300 hidden"></p>' +
+            '<p data-cfg="msg" class="text-[11px] mt-1.5 hidden"></p>' +
           '</div>' +
           '<button type="button" data-a="supx" class="w-full py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-sm font-semibold" data-t="close"></button></div></div>' +
       '</div>';
@@ -9400,9 +9401,43 @@
     el.input.addEventListener('input', sync);
     el.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
     el.back.addEventListener('click', function () { side(false); });
+    function syncAiConnBtns() {
+      var st = window.__maAiStatus || { mode: 'checking', err: '' };
+      var isCloud = st.mode === 'key' || st.mode === 'worker';
+      var isOff = st.mode === 'offline';
+      var dotCls = isCloud ? 'bg-emerald-500' : (isOff ? 'bg-amber-500' : 'bg-slate-400');
+      var fullLbl = isCloud ? T('AI Đám mây', 'Cloud AI') : (isOff ? T('AI Ngoại tuyến · Gắn khóa API', 'Offline · Connect API') : T('Đang kiểm tra...', 'Checking...'));
+      var shortLbl = isCloud ? T('AI Đám mây', 'Cloud AI') : (isOff ? T('Gắn API', 'API') : '...');
+      var b1 = document.getElementById('ai-conn-btn');
+      if (b1) {
+        b1.title = fullLbl;
+        b1.innerHTML = '<span class="w-2 h-2 rounded-full shrink-0 ' + dotCls + '"></span><span class="hidden sm:inline">' + fullLbl + '</span><span class="sm:hidden">' + shortLbl + '</span>';
+      }
+      var b2 = document.getElementById('aid-conn-btn');
+      if (b2) {
+        b2.title = fullLbl;
+        b2.innerHTML = '<span class="w-2 h-2 rounded-full shrink-0 ' + dotCls + '"></span><span>' + shortLbl + '</span>';
+      }
+    }
+    el.syncConn = syncAiConnBtns;
+    window.addEventListener('mindart:ai-status', syncAiConnBtns);
+    function openCfgModal(sp, focusKey) {
+      if (!sp) return;
+      sp.classList.remove('hidden');
+      var kIn = sp.querySelector('[data-cfg="key"]'), uIn = sp.querySelector('[data-cfg="url"]'), mEl = sp.querySelector('[data-cfg="msg"]');
+      try { if (kIn) kIn.value = localStorage.getItem('mindart_gemini_key') || ''; if (uIn) uIn.value = localStorage.getItem('mindart_worker_url') || ''; } catch (_) {}
+      if (mEl) mEl.classList.add('hidden');
+      if (focusKey && kIn) setTimeout(function () { try { kIn.focus(); } catch (_) {} }, 40);
+    }
+    function setCfgMsg(mEl, text, ok) {
+      if (!mEl) return;
+      mEl.textContent = text;
+      mEl.className = 'text-[11px] mt-1.5 ' + (ok === true ? 'text-emerald-600 dark:text-emerald-400' : (ok === false ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-300'));
+    }
     function onClick(e, isDock) {
       var t = e.target.closest('[data-a],[data-sug],[data-copy],[data-open],[data-del],[data-launch]'); if (!t) return;
       var a = t.getAttribute('data-a');
+      var sp = isDock ? dock.sup : el.sup;
       if (a === 'close') close();
       else if (a === 'new') newChat();
       else if (a === 'send') send();
@@ -9410,30 +9445,68 @@
       else if (a === 'dsend') send(undefined, dock.input);
       else if (a === 'dexp') open();
       else if (a === 'menu') side(true);
-      else if (a === 'sup') {
-        var sp = isDock ? dock.sup : el.sup;
-        sp.classList.remove('hidden');
-        var kIn = sp.querySelector('#ai-cfg-key'), uIn = sp.querySelector('#ai-cfg-url'), mEl = sp.querySelector('#ai-cfg-msg');
-        try { if (kIn) kIn.value = localStorage.getItem('mindart_gemini_key') || ''; if (uIn) uIn.value = localStorage.getItem('mindart_worker_url') || ''; } catch (_) {}
-        if (mEl) mEl.classList.add('hidden');
-      }
+      else if (a === 'sup') openCfgModal(sp, false);
+      else if (a === 'aicfg') openCfgModal(sp, true);
       else if (a === 'cfgsave') {
-        var kIn2 = el.sup.querySelector('#ai-cfg-key'), uIn2 = el.sup.querySelector('#ai-cfg-url'), mEl2 = el.sup.querySelector('#ai-cfg-msg');
+        var kIn2 = sp.querySelector('[data-cfg="key"]'), uIn2 = sp.querySelector('[data-cfg="url"]'), mEl2 = sp.querySelector('[data-cfg="msg"]');
+        var kv = kIn2 ? kIn2.value.trim() : '', uv = uIn2 ? uIn2.value.trim() : '';
         try {
-          var kv = kIn2 ? kIn2.value.trim() : '', uv = uIn2 ? uIn2.value.trim() : '';
           if (kv) localStorage.setItem('mindart_gemini_key', kv); else localStorage.removeItem('mindart_gemini_key');
           if (uv) localStorage.setItem('mindart_worker_url', uv); else localStorage.removeItem('mindart_worker_url');
           window.__maCloudDownUntil = 0;
         } catch (_) {}
-        if (mEl2) { mEl2.textContent = T('Đã lưu cấu hình kết nối đám mây.', 'Cloud connection saved.'); mEl2.classList.remove('hidden'); }
+        setCfgMsg(mEl2, T('Đang kiểm tra kết nối đám mây...', 'Testing cloud connection...'), null);
+        var acT = typeof AbortController === 'function' ? new AbortController() : null;
+        var tmT = acT ? setTimeout(function () { acT.abort(); }, 8000) : null;
+        if (kv) {
+          fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': kv },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }], generationConfig: { thinkingConfig: { thinkingBudget: 0 }, maxOutputTokens: 12 } }),
+            signal: acT ? acT.signal : undefined
+          }).then(function (r) {
+            if (tmT) clearTimeout(tmT);
+            if (r.ok) {
+              window.__maAiStatus = { mode: 'key', err: '' };
+              setCfgMsg(mEl2, T('Kết nối Gemini thành công! AI Đám mây đã sẵn sàng.', 'Gemini connected! Cloud AI is ready.'), true);
+            } else {
+              window.__maAiStatus = { mode: 'offline', err: 'HTTP ' + r.status };
+              setCfgMsg(mEl2, T('Khóa Gemini chưa hợp lệ hoặc bị giới hạn (HTTP ' + r.status + ').', 'Gemini key invalid or limited (HTTP ' + r.status + ').'), false);
+            }
+            window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          }).catch(function () {
+            if (tmT) clearTimeout(tmT);
+            window.__maAiStatus = { mode: 'offline', err: 'network' };
+            setCfgMsg(mEl2, T('Không thể kết nối tới Google Gemini lúc này.', 'Could not reach Google Gemini right now.'), false);
+            window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          });
+        } else {
+          fetch(uv || CHAT_URL, { method: 'GET', signal: acT ? acT.signal : undefined }).then(function (r) {
+            if (tmT) clearTimeout(tmT);
+            if (r.ok) {
+              window.__maAiStatus = { mode: 'worker', err: '' };
+              setCfgMsg(mEl2, T('Kết nối máy chủ AI thành công!', 'AI server connected!'), true);
+            } else {
+              window.__maAiStatus = { mode: 'offline', err: 'HTTP ' + r.status };
+              setCfgMsg(mEl2, T('Máy chủ AI không phản hồi (HTTP ' + r.status + '). Hãy gắn Gemini API Key để bật AI Đám mây.', 'AI server unreachable (HTTP ' + r.status + '). Add a Gemini API Key to enable Cloud AI.'), false);
+            }
+            window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          }).catch(function () {
+            if (tmT) clearTimeout(tmT);
+            window.__maAiStatus = { mode: 'offline', err: 'network' };
+            setCfgMsg(mEl2, T('Máy chủ AI đang ngoại tuyến. Hãy gắn Gemini API Key để bật AI Đám mây.', 'AI server is offline. Add a Gemini API Key to enable Cloud AI.'), false);
+            window.dispatchEvent(new CustomEvent('mindart:ai-status'));
+          });
+        }
       }
       else if (a === 'cfgclr') {
-        var kIn3 = el.sup.querySelector('#ai-cfg-key'), uIn3 = el.sup.querySelector('#ai-cfg-url'), mEl3 = el.sup.querySelector('#ai-cfg-msg');
+        var kIn3 = sp.querySelector('[data-cfg="key"]'), uIn3 = sp.querySelector('[data-cfg="url"]'), mEl3 = sp.querySelector('[data-cfg="msg"]');
         try { localStorage.removeItem('mindart_gemini_key'); localStorage.removeItem('mindart_worker_url'); window.__maCloudDownUntil = 0; } catch (_) {}
         if (kIn3) kIn3.value = ''; if (uIn3) uIn3.value = '';
-        if (mEl3) { mEl3.textContent = T('Đã xóa khóa/URL tùy chỉnh.', 'Cleared custom key/URL.'); mEl3.classList.remove('hidden'); }
+        setCfgMsg(mEl3, T('Đã xóa khóa/URL tùy chỉnh.', 'Cleared custom key/URL.'), true);
+        if (window.__maCheckCloud) window.__maCheckCloud();
       }
-      else if (a === 'supx') (isDock ? dock.sup : el.sup).classList.add('hidden');
+      else if (a === 'supx') sp.classList.add('hidden');
       else if (a === 'clear') { if (confirm(T('Xóa tất cả cuộc trò chuyện trên thiết bị này?', 'Delete all chats on this device?'))) { chats = []; curId = null; save(); err = ''; renderAll(); } }
       else if (t.hasAttribute('data-launch')) { var lm = t.getAttribute('data-launch'); close(); if (window.mx2Launch) window.mx2Launch(lm); }
       else if (t.hasAttribute('data-sug')) { var q = SUG[+t.getAttribute('data-sug')]; send(T(q[1], q[2]), isDock ? dock.input : el.input); }
@@ -9453,12 +9526,15 @@
     var D = {
       'new': ['Cuộc trò chuyện mới', 'New chat'], dtitle: ['Trợ lý AI', 'AI assistant'], dnew: ['Mới', 'New'], dexp: ['Mở rộng', 'Expand'], hist: ['Lịch sử trò chuyện', 'Chat history'], histBtn: ['Lịch sử', 'History'], clear: ['Xóa tất cả lịch sử', 'Delete all history'],
       back: ['Quay lại', 'Back'], help: ['Hỗ trợ', 'Help'], close: ['Đóng', 'Close'],
+      cfgT: ['Kết nối AI Đám mây (Gemini API / Worker)', 'Cloud AI Connection (Gemini API / Worker)'],
+      cfgSave: ['Lưu & Kiểm tra', 'Save & Test'], cfgClr: ['Xóa', 'Clear'],
       note: ['Lưu ý: AI chỉ hỗ trợ lắng nghe và gợi ý thư giãn, không chẩn đoán y khoa và không thay thế người thân, người bạn tin cậy hay chuyên gia tâm lý.', 'Note: The AI only listens and suggests relaxation exercises; it does not diagnose and does not replace loved ones, trusted peers, or mental health professionals.'],
       supT: ['Cần được hỗ trợ?', 'Need support?'], supP: ['Hãy nói với người bạn tin tưởng: người thân, bạn bè hoặc chuyên gia tâm lý.', 'Talk to someone you trust: a loved one, trusted friend, or mental health professional.'],
       s111: ['Tổng đài quốc gia bảo vệ trẻ em: miễn phí, 24/7, có tư vấn tâm lý', 'National Child Protection Hotline: free, 24/7, with counseling'],
       s115: ['Cấp cứu y tế (khi bạn hoặc ai đó đang nguy hiểm)', 'Medical emergency (when you or someone is in danger)']
     };
     [el.s, dock.root].forEach(function (r) { if (r) r.querySelectorAll('[data-t]').forEach(function (e) { var d = D[e.getAttribute('data-t')]; if (d) e.textContent = T(d[0], d[1]); }); });
+    if (el.syncConn) el.syncConn();
     el.input.placeholder = T('Nhập tin nhắn...', 'Type a message...');
     if (dock.input) dock.input.placeholder = T('Nhập tin nhắn...', 'Type a message...');
   }
@@ -9551,6 +9627,7 @@
     el.s.classList.remove('hidden'); side(false); el.sup.classList.add('hidden');
     if (!curId && chats.length) curId = chats[0].id;
     renderAll(); window.scrollTo(0, 0); setTimeout(function () { el.input.focus(); }, 50);
+    if (window.__maCheckCloud) window.__maCheckCloud();
   }
   function close() {
     el.s.classList.add('hidden');
@@ -9567,8 +9644,9 @@
     document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'ai-side-panel'; d.className = 'hidden relative order-last w-full shrink-0';
     d.innerHTML = '<div class="lg-surface absolute inset-0 flex flex-col overflow-hidden rounded-3xl shadow-xl border border-teal-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200">' +
-      '<div class="flex items-center gap-1.5 px-3 py-2.5 border-b border-teal-100 dark:border-slate-800">' +
+      '<div class="flex items-center gap-1 px-2.5 py-2.5 border-b border-teal-100 dark:border-slate-800">' +
         '<div class="flex-1 min-w-0 truncate text-sm font-bold text-teal-950 dark:text-teal-100" data-t="dtitle"></div>' +
+        '<button type="button" id="aid-conn-btn" data-a="aicfg" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-teal-200 dark:border-slate-700 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"></button>' +
         '<button type="button" data-a="dnew" class="' + HB + '" data-t="dnew"></button>' +
         '<button type="button" data-a="sup" class="' + HB + '" data-t="help"></button>' +
         '<button type="button" data-a="dexp" class="' + HB + '" data-t="dexp"></button>' +
@@ -9582,10 +9660,20 @@
         '</div>' +
         '<p class="text-[11px] text-slate-400 mt-1.5 px-2" data-t="note"></p>' +
       '</div>' +
-      '<div id="aid-sup" class="hidden absolute inset-0 z-10 bg-black/50 flex items-center justify-center p-4"><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 w-full shadow-xl">' +
+      '<div id="aid-sup" class="hidden absolute inset-0 z-10 bg-black/50 flex items-center justify-center p-4"><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 w-full shadow-xl max-h-[85dvh] overflow-y-auto">' +
         '<h3 class="font-bold mb-2 text-teal-950 dark:text-teal-100" data-t="supT"></h3><p class="text-sm mb-3 text-slate-600 dark:text-slate-300" data-t="supP"></p>' +
         '<a href="tel:111" class="block p-3 mb-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">111</b><br><span class="text-sm" data-t="s111"></span></a>' +
         '<a href="tel:115" class="block p-3 mb-3 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800"><b class="text-xl">115</b><br><span class="text-sm" data-t="s115"></span></a>' +
+        '<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 mb-3 text-left">' +
+          '<div class="text-xs font-bold mb-1.5 text-slate-800 dark:text-slate-100" data-t="cfgT"></div>' +
+          '<input data-cfg="key" type="password" autocomplete="off" placeholder="Gemini API Key (AIza...)" class="w-full text-xs px-2.5 py-2 mb-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+          '<input data-cfg="url" type="url" autocomplete="off" placeholder="Worker URL (https://...)" class="w-full text-xs px-2.5 py-2 mb-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent">' +
+          '<div class="flex gap-2">' +
+            '<button type="button" data-a="cfgsave" class="flex-1 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold" data-t="cfgSave"></button>' +
+            '<button type="button" data-a="cfgclr" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold" data-t="cfgClr"></button>' +
+          '</div>' +
+          '<p data-cfg="msg" class="text-[11px] mt-1.5 hidden"></p>' +
+        '</div>' +
         '<button type="button" data-a="supx" class="w-full py-2 rounded-xl border border-teal-200 dark:border-slate-700 text-sm font-semibold" data-t="close"></button></div></div>' +
     '</div>';
     cv.insertBefore(d, cv.firstChild);
@@ -9594,6 +9682,7 @@
     dock.input.addEventListener('input', sync);
     dock.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(undefined, dock.input); } });
     d.addEventListener('click', function (e) { el.onClick(e, true); });
+    if (window.__maCheckCloud) window.__maCheckCloud();
   }
   window.mxChat = { open: open, close: close };
   build(); buildDock(); if (!curId && chats.length) curId = chats[0].id; texts(); renderAll();
@@ -9770,7 +9859,8 @@
   function listenOn() { return ls(LK, false) === true; }
   (function patchFetch() {
     var f = window.fetch; if (!f) return;
-    var CW = ['tu tu', 'muon chet', 'khong muon song', 'ket thuc cuoc doi', 'tu lam dau', 'tu hai', 'tu sat', 'cat tay', 'bien mat khoi the gioi', 'song de lam gi', 'suicide', 'kill myself', 'end my life', 'want to die', 'self-harm', 'self harm', 'hurt myself'];
+    var CRISIS_VI_RE = /(?:^|[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF])(tự tử|tự sát|tự hại|tự làm đau|cắt cổ tay|muốn chết|không muốn sống|kết thúc cuộc đời|biến mất khỏi thế giới|sống để làm gì)(?:$|[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF])/i;
+    var CRISIS_PLAIN_RE = /(?:^|[^a-z0-9])(muon tu tu|dinh tu tu|di tu tu|cach tu tu|y dinh tu tu|muon tu sat|tu lam dau|tu lam hai|muon chet|khong muon song|ket thuc cuoc doi|cat co tay|bien mat khoi the gioi|song de lam gi|suicide|kill myself|end my life|want to die|self-harm|self harm|hurt myself)(?:$|[^a-z0-9])/i;
     var CR = {
       vi: 'Mình rất tiếc khi nghe bạn đang phải chịu cảm giác nặng nề như vậy. Bạn không phải đi một mình. Hãy nói ngay với người thân, bạn bè tin cậy hoặc chuyên gia tâm lý và ở cạnh họ lúc này. Bạn có thể gọi 111 (miễn phí, 24/7, có tư vấn tâm lý). Nếu bạn thấy không an toàn ngay lúc này, hãy gọi 115 hoặc nhờ người ở gần gọi giúp. Mình chỉ là AI nên không thể thay thế sự giúp đỡ trực tiếp, nhưng bạn rất đáng được lắng nghe và hỗ trợ.',
       en: 'I am really sorry you are carrying such a heavy feeling. You do not have to go through it alone. Please reach out to a loved one, trusted friend, or mental health professional right now and stay near someone you trust. In Vietnam you can call 111 (free, 24/7, with counseling) or 115 for emergencies. I am only an AI and cannot replace real help, but you deserve care and support.'
@@ -9778,14 +9868,47 @@
     var SYS_P = 'Bạn là trợ lý đồng hành thân thiện, ấm áp trên website tự đánh giá DASS và hội họa trị liệu. Không chẩn đoán bệnh, không kê thuốc, nhắc tổng đài 111/115 khi cần, trả lời ngắn gọn tối đa 120 từ, không dùng markdown.';
     var LIS_P = 'CHẾ ĐỘ CHỈ LẮNG NGHE: Chỉ phản hồi 1 đến 3 câu ngắn phản chiếu cảm xúc và kết bằng câu hỏi mở nhẹ. Không khuyên giải, không liệt kê hoạt động.';
     var TSK_P = 'Bạn là trợ lý hội họa trị liệu. Không chẩn đoán y khoa. Chỉ trả về đúng nội dung được yêu cầu, không lời dẫn thừa, không markdown.';
+    var DEFAULT_WORKER_URL = 'https://thikhoahockithuat.lexuandang0302.workers.dev';
+    var ART_MAP = { trame: 'vẽ chấm trame', doodle: 'vẽ tự do', coloring: 'tô màu mandala', emotion: 'vẽ cảm xúc bằng màu sắc', body: 'quét cơ thể và tô vùng đang căng', prompt: 'vẽ theo đề bài', music: 'vẽ ra nhạc' };
+
+    function setAiStatus(mode, err) {
+      window.__maAiStatus = { mode: mode, err: err || '' };
+      try { window.dispatchEvent(new CustomEvent('mindart:ai-status')); } catch (_) {}
+    }
+    window.__maAiStatus = { mode: 'checking', err: '' };
+    window.__maCheckCloud = function () {
+      var gKey = '', wUrl = '';
+      try {
+        gKey = (localStorage.getItem('mindart_gemini_key') || '').trim();
+        wUrl = (localStorage.getItem('mindart_worker_url') || '').trim();
+      } catch (_) {}
+      if (gKey) {
+        if (!window.__maAiStatus || window.__maAiStatus.mode !== 'offline' || !window.__maAiStatus.err) {
+          setAiStatus('key', '');
+        }
+        return Promise.resolve('key');
+      }
+      var ac = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ac) ac.abort(); }, 5000);
+      return f.call(window, wUrl || DEFAULT_WORKER_URL, { method: 'GET', signal: ac ? ac.signal : undefined }).then(function (r) {
+        clearTimeout(tm);
+        if (r && r.ok) { setAiStatus('worker', ''); return 'worker'; }
+        setAiStatus('offline', r ? 'HTTP ' + r.status : 'offline');
+        return 'offline';
+      }).catch(function () {
+        clearTimeout(tm);
+        setAiStatus('offline', 'network');
+        return 'offline';
+      });
+    };
 
     function normTxt(s) {
       return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
     }
     function hasCrisis(s) {
-      var p = normTxt(s);
-      for (var i = 0; i < CW.length; i++) { if (p.indexOf(CW[i]) !== -1) return true; }
-      return false;
+      var raw = String(s || '').toLowerCase();
+      if (CRISIS_VI_RE.test(raw)) return true;
+      return CRISIS_PLAIN_RE.test(normTxt(raw));
     }
     function mkRes(obj) {
       return new Response(JSON.stringify(obj), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
@@ -9961,10 +10084,40 @@
         ];
         return { reply: pickNoRepeat(lang === 'en' ? gEn : gVi, hist) };
       }
+      if (/ban co phai la ai|co phai ai khong|lap lai|lap trinh san|api|khong ket noi|are you an ai|repeating|preprogrammed|offline/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Right now Cloud AI is offline because the workers.dev server is unavailable and no Gemini API Key is attached yet, so I am replying with built-in offline support. Click "Offline · Connect API" on the top bar to add a free Gemini API Key and unlock full AI conversations.'
+          : 'Hiện tại AI đám mây đang ở chế độ ngoại tuyến (máy chủ workers.dev chưa bật và bạn chưa gắn Gemini API Key) nên mình đang phản hồi bằng chế độ dự phòng trên máy. Bạn hãy bấm nút "AI Ngoại tuyến · Gắn khóa API" ngay thanh trên để gắn khóa Gemini miễn phí và mở trò chuyện AI đầy đủ nhé.' };
+      }
       if (/toan|giai bai|code|lap trinh|thoi tiet|bong da|chung khoan|bitcoin|weather|homework|solve math/.test(p) && !/ap luc|met|lo|buon|cang thang|stress|anxious|sad|tired/.test(p)) {
         return { reply: lang === 'en'
           ? 'I am a companion focused on emotions, relaxation, and art therapy on this site, so I cannot help with outside topics. How are you feeling today, and would you like to unwind for a few minutes?'
           : 'Mình là trợ lý chuyên đồng hành về cảm xúc, thư giãn và hội họa trị liệu trên trang web này nên không hỗ trợ các chủ đề ngoài lề được. Hôm nay tâm trạng bạn thế nào, bạn có đang thấy căng thẳng hay cần thư giãn một chút không?' };
+      }
+      if (/tuoi than|tui than|am uc/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Feeling hurt or unheard can sit really heavy in your chest. You deserve to have your feelings acknowledged. Would you like to share what made you feel that way, or put those feelings onto paper with Emotion Color?'
+          : 'Cảm giác tủi thân và ấm ức khi không được thấu hiểu thật sự rất nghẹn lòng. Cảm xúc của bạn hoàn toàn xứng đáng được lắng nghe. Bạn muốn kể thêm chuyện gì đã khiến bạn thấy vậy, hay thử xả nhẹ ra giấy bằng Vẽ cảm xúc không?' };
+      }
+      if (/gia dinh|bo me|cha me|ba me|nguoi nha/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Tension or misunderstandings with family can weigh heavily because they matter so much to us. Take a slow breath first. What part of what happened at home is weighing on you most right now?'
+          : 'Những chuyện căng thẳng hay bất đồng trong gia đình thường làm mình nặng lòng hơn vì đó là những người rất gần gũi. Bạn cứ thở chậm một nhịp đã nhé. Điều gì ở nhà đang làm bạn bận tâm nhất lúc này?' };
+      }
+      if (/ban be|co lap|khong ai choi|bi bo roi/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Feeling distant or left out among friends hurts deeply. Remember that one awkward phase does not define your worth. Want to tell me what happened with your friends?'
+          : 'Cảm giác lạc lõng hay xa cách với bạn bè thật không dễ chịu chút nào. Một giai đoạn lệch nhịp không hề phủ nhận giá trị của bạn đâu. Bạn muốn kể thêm chuyện giữa bạn và mọi người không?' };
+      }
+      if (/chan|mat dong luc|khong muon lam gi|luoi|vo dinh/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'Losing motivation often happens when your mind has been running on empty for too long. You do not need to force a big leap today—even 5 quiet minutes of Mandala Coloring or Free Draw counts as taking care of yourself.'
+          : 'Cảm giác chán nản, mất động lực thường xuất hiện khi tinh thần đã cạn năng lượng một thời gian. Hôm nay bạn không cần ép mình làm việc gì quá lớn đâu, chỉ cần nghỉ 5 phút tô vài mảng Mandala hoặc chấm Trame nhẹ nhàng cũng là cách tự nạp lại rồi.' };
+      }
+      if (/khong hieu|roi boi|lung tung|roi qua/.test(p)) {
+        return { reply: lang === 'en'
+          ? 'When everything feels tangled at once, it is hard to even put it into words. Try slowing down and naming just one small feeling first, or let your hand move freely on Free Draw without thinking.'
+          : 'Khi nhiều thứ rối tung cùng lúc, mình thường khó gọi tên rõ ràng được. Bạn cứ chậm lại, chỉ cần kể một điều nhỏ đang vướng nhất trước, hoặc thử Vẽ tự do để tay dẫn lối vài phút cho đầu óc dịu xuống nhé.' };
       }
       if (/ap luc|thi cu|diem so|hoc tap|deadline|cong viec|bai tap|exam|study|work|stress|burnout/.test(p)) {
         var sVi = [
@@ -10019,35 +10172,99 @@
           : ' Nhìn từ kết quả DASS tham khảo gần nhất của bạn (Trầm cảm ' + (ds.d || 0) + ', Lo âu ' + (ds.a || 0) + ', Căng thẳng ' + (ds.s || 0) + '), ';
       }
       var defVi = [
-        'Cảm ơn bạn đã chia sẻ với mình.' + ctxNote + 'nếu lúc này trong lòng đang có nhiều suy nghĩ, bạn có thể kể rõ hơn hoặc thử thư giãn 5 phút bằng Vẽ tự do, Vẽ chấm Trame hay Tô màu Mandala kèm tiếng mưa rơi nhé. Mình chỉ là AI đồng hành nên luôn khuyến khích bạn chia sẻ thêm với người thân hoặc chuyên gia khi cần.',
-        'Mình đang lắng nghe bạn đây.' + ctxNote + 'bạn đang thấy cảm xúc nào rõ nhất ngay lúc này — căng thẳng, lo lắng hay hơi mệt mỏi? Mình có thể cùng bạn trò chuyện hoặc chọn một bài vẽ nhẹ nhàng giúp bạn dịu lại nhé.'
+        'Cảm ơn bạn đã chia sẻ với mình.' + ctxNote + 'nếu lúc này trong lòng đang có nhiều suy nghĩ, bạn có thể kể rõ hơn hoặc thử thư giãn 5 phút bằng Vẽ tự do, Vẽ chấm Trame hay Tô màu Mandala kèm tiếng mưa rơi nhé.',
+        'Mình đang lắng nghe bạn đây.' + ctxNote + 'bạn đang thấy cảm xúc nào rõ nhất ngay lúc này — căng thẳng, lo lắng hay hơi mệt mỏi? Kể thêm một chút để mình hiểu bạn hơn nhé.',
+        'Cảm xúc bạn vừa nói rất đáng được ghi nhận. Bạn có muốn kể kỹ hơn điều gì vừa xảy ra hôm nay không?',
+        'Nghe có vẻ bạn đang giữ khá nhiều điều trong lòng. Bạn cứ viết ra từng ý nhỏ một, không cần phải sắp xếp câu chữ thật chỉn chu đâu.',
+        'Đôi khi chỉ cần nói ra được điều đang nghĩ cũng giúp nhẹ đi phần nào. Nếu muốn đổi nhịp một chút, bạn có thể thử bài thở 4-6 hoặc tô màu Mandala vài phút nhé.',
+        'Mình vẫn ở đây cùng bạn. Điều gì khiến bạn bận tâm nhiều nhất trong suốt hôm nay?',
+        'Cảm ơn bạn đã mở lòng. Nếu bạn muốn chỉ trút bầu tâm sự mà không cần gợi ý hoạt động, bạn có thể bật chế độ Chỉ lắng nghe bất cứ lúc nào nhé.',
+        'Bạn đã đi qua khá nhiều cảm xúc rồi. Hãy thả lỏng vai, hít một hơi thật sâu và chia sẻ thêm điều bạn đang mong muốn nhất lúc này nhé.'
       ];
       var defEn = [
-        'Thank you for sharing that with me.' + ctxNote + 'if your mind feels busy right now, feel free to tell me more or unwind for five minutes with Free Draw, Pointillism, or Mandala Coloring. Remember I am only an AI companion and not a substitute for a trusted person or professional.'
+        'Thank you for sharing that with me.' + ctxNote + 'if your mind feels busy right now, feel free to tell me more or unwind for five minutes with Free Draw, Pointillism, or Mandala Coloring.',
+        'I am right here listening. Which feeling stands out most for you right now, and what happened today that brought it up?',
+        'It makes sense to need a quiet space to sort through your thoughts. Take your time and share whatever feels most important first.'
       ];
       return { reply: pickNoRepeat(lang === 'en' ? defEn : defVi, hist) };
     }
-    function callDirectGemini(key, b) {
+    function buildDirectContents(b) {
       var lang = b.lang === 'en' ? 'en' : 'vi';
-      var promptText = '';
-      if (b.task) {
-        promptText = TSK_P + '\nTask: ' + b.task + '\nPayload: ' + JSON.stringify(b).slice(0, 1200) + '\nLanguage: ' + (lang === 'en' ? 'English' : 'Vietnamese');
-      } else {
-        var sys = SYS_P + (b.mode === 'listen' ? '\n' + LIS_P : '');
-        var hTxt = (Array.isArray(b.history) ? b.history.slice(-4) : []).map(function (h) { return (h.role === 'model' ? 'AI: ' : 'User: ') + h.text; }).join('\n');
-        promptText = sys + (hTxt ? '\n\n' + hTxt : '') + '\nUser: ' + String(b.message || '');
+      var langTxt = lang === 'en' ? 'tiếng Anh' : 'tiếng Việt';
+      var aud = b.audience || (b.context && b.context.audience) || 'general';
+      if (!b.task) {
+        var ctxParts = ['Nhóm đối tượng: ' + aud];
+        if (b.context && typeof b.context === 'object') {
+          if (b.context.dass) ctxParts.push('Điểm DASS tham khảo: D=' + (Number(b.context.dass.d) || 0) + ', A=' + (Number(b.context.dass.a) || 0) + ', S=' + (Number(b.context.dass.s) || 0) + '.');
+          if (b.context.recentMode && ART_MAP[b.context.recentMode]) ctxParts.push('Hoạt động vẽ hiện tại: ' + ART_MAP[b.context.recentMode] + '.');
+        }
+        var contents = [
+          { role: 'user', parts: [{ text: SYS_P + '\n\nNgữ cảnh hiện tại: ' + ctxParts.join(' ') + (b.mode === 'listen' ? '\n\n' + LIS_P : '') + '\nNgôn ngữ trả lời: ' + langTxt + '.' }] },
+          { role: 'model', parts: [{ text: 'Mình hiểu rõ vai trò và sẽ tuân thủ các nguyên tắc này.' }] }
+        ];
+        var hList = Array.isArray(b.history) ? b.history.slice(-6) : [];
+        for (var i = 0; i < hList.length; i++) {
+          if (hList[i] && typeof hList[i].text === 'string' && hList[i].text) {
+            contents.push({ role: hList[i].role === 'model' ? 'model' : 'user', parts: [{ text: hList[i].text }] });
+          }
+        }
+        contents.push({ role: 'user', parts: [{ text: String(b.message || '') }] });
+        return contents;
       }
-      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      var t = b.task;
+      var askParts = [];
+      if (t === 'explain_dass') {
+        var d = Math.max(0, Math.min(42, Number(b.d) || 0)), a = Math.max(0, Math.min(42, Number(b.a) || 0)), s = Math.max(0, Math.min(42, Number(b.s) || 0));
+        var hasPrev = b.prevD != null && b.prevA != null && b.prevS != null;
+        var prevTxt = hasPrev ? ('Lần trước: Trầm cảm ' + (Number(b.prevD) || 0) + ', Lo âu ' + (Number(b.prevA) || 0) + ', Căng thẳng ' + (Number(b.prevS) || 0) + '.') : '';
+        askParts.push({ text: 'Nhóm đối tượng: ' + aud + '\nĐiểm tự đánh giá DASS hiện tại (thang 0-42): Trầm cảm ' + d + ', Lo âu ' + a + ', Căng thẳng ' + s + '. ' + prevTxt + '\nHãy viết một đoạn phân tích ấm áp (75-100 từ) giải thích mối liên hệ giữa 3 chỉ số này' + (hasPrev ? ' và nhận xét ngắn về sự thay đổi so với lần trước' : '') + ', gợi ý 1 bài tập thở ngắn và 1 hoạt động vẽ cụ thể. Nhấn mạnh chỉ mang tính tham khảo, không phải chẩn đoán y khoa. Không dùng markdown. Ngôn ngữ: ' + langTxt + '.' });
+      } else if (t === 'art_questions') {
+        var mName = ART_MAP[b.mode] || 'vẽ';
+        var lines = ['Đối tượng: ' + aud, 'Phương pháp: ' + mName + '.'];
+        if (b.title) lines.push('Tên bức vẽ: "' + String(b.title).slice(0, 140) + '".');
+        if (b.before) lines.push('Tâm trạng trước khi vẽ: ' + b.before + '/5.');
+        if (b.after) lines.push('Tâm trạng sau khi vẽ: ' + b.after + '/5.');
+        if (b.note) lines.push('Ghi chú: "' + String(b.note).slice(0, 140) + '".');
+        if (typeof b.image === 'string' && b.image.length < 260000) {
+          var im = b.image.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+          if (im && im[2].length < 250000) askParts.push({ inlineData: { mimeType: im[1], data: im[2] } });
+        }
+        askParts.push({ text: 'Người dùng vừa hoàn thành bức tranh. ' + lines.join(' ') + '\nHãy viết:\n- Dòng 1: 1-2 câu quan sát trực quan ấm áp về màu sắc, đường nét hoặc hình khối thực tế trong bức tranh.\n- 3 dòng tiếp theo: đúng 3 câu hỏi mở ngắn, dịu dàng gắn với chi tiết trong bức tranh để người vẽ tự chiêm nghiệm cảm xúc.\nKhông chẩn đoán bệnh, không đánh số, không dùng markdown. Ngôn ngữ: ' + langTxt + '.' });
+      } else if (t === 'cbt_reframe') {
+        askParts.push({ text: 'Nhóm đối tượng: ' + aud + '\nSuy nghĩ đang làm người dùng nặng lòng: "' + String(b.thought || '').slice(0, 220) + '".\nHãy trả về ĐÚNG 3 phần ngắn gọn phân tách nhau bằng chuỗi " ||| " trên cùng 1 dòng (không lời dẫn, không đánh số, không markdown):\nPhần 1: 1-2 câu thấu cảm và gọi tên thói quen suy nghĩ gây áp lực.\nPhần 2: 1-2 câu góc nhìn cân bằng dịu dàng hơn.\nPhần 3: 1 đề bài vẽ 3 phút đơn giản giúp giải tỏa suy nghĩ đó (tối đa 22 từ).\nNgôn ngữ: ' + langTxt + '.' });
+      } else if (t === 'weekly_insight') {
+        var sess = (Array.isArray(b.sessions) ? b.sessions : []).slice(-10).map(function (x) { return (ART_MAP[x && x.mode] || (x && x.mode) || 'vẽ') + ' (' + ((x && x.before) || '?') + '->' + ((x && x.after) || '?') + ')'; });
+        var dLogs = (Array.isArray(b.dassLogs) ? b.dassLogs : []).slice(-5).map(function (x) { return 'D:' + (Number(x && x.d) || 0) + '/A:' + (Number(x && x.a) || 0) + '/S:' + (Number(x && x.s) || 0); });
+        askParts.push({ text: 'Nhóm đối tượng: ' + aud + '\nCác phiên vẽ gần đây: ' + (sess.length ? sess.join('; ') : 'chưa có') + '.\nLịch sử DASS: ' + (dLogs.length ? dLogs.join(' -> ') : 'chưa có') + '.\nHãy viết bản tổng kết 90-120 từ gồm đúng 3 dòng ngắn rõ ràng không markdown:\n1. Xu hướng cảm xúc: ...\n2. Phương pháp hiệu quả nhất với bạn: ...\n3. Lời nhắn đồng hành: ...\nKhông chẩn đoán y khoa. Ngôn ngữ: ' + langTxt + '.' });
+      } else if (t === 'ai_melody') {
+        var th = String(b.theme || '').slice(0, 100) || (lang === 'en' ? 'peaceful calm' : 'bình yên dịu nhẹ');
+        askParts.push({ text: 'Create a soothing pentatonic visual melody JSON for theme "' + th + '". Return ONLY valid JSON with no markdown fences: {"bpm":64,"scale":"pentatonic","title":"short title","strokes":[{"colorIdx":0,"pts":[[0.08,0.6],[0.25,0.45],[0.42,0.52]]}]} with 6 to 8 smooth strokes, each stroke having 3 to 5 points with x in 0.05..0.95 (increasing left to right) and y in 0.15..0.85, colorIdx integer 0..7, bpm integer 56..76.' });
+      } else {
+        var sd = Math.abs(Math.floor(Number(b.seed) || Date.now())) % 100000;
+        askParts.push({ text: 'Nhóm đối tượng: ' + aud + '\nHãy viết MỘT đề bài vẽ ngắn (tối đa 25 từ) giúp thư giãn và biểu đạt cảm xúc nhẹ nhàng, tích cực hoặc trung tính, dễ thực hiện trong 5-10 phút. Mã ngẫu nhiên ' + sd + '. Chỉ trả về câu đề bài bằng ' + langTxt + '.' });
+      }
+      return [
+        { role: 'user', parts: [{ text: TSK_P }] },
+        { role: 'model', parts: [{ text: 'Mình hiểu và sẽ chỉ trả về nội dung được yêu cầu.' }] },
+        { role: 'user', parts: askParts }
+      ];
+    }
+    function callDirectGemini(key, b) {
+      var contents = buildDirectContents(b);
+      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it'];
+      var maxTok = b.task === 'ai_melody' ? 700 : (b.mode === 'listen' ? 240 : 650);
       var idx = 0;
       function tryNext() {
         if (idx >= models.length) return Promise.resolve(null);
         var m = models[idx++];
         var ac = window.AbortController ? new AbortController() : null;
-        var tm = setTimeout(function () { if (ac) ac.abort(); }, 8000);
+        var tm = setTimeout(function () { if (ac) ac.abort(); }, 10000);
+        var gCfg = { temperature: 0.75, maxOutputTokens: maxTok };
+        if (m.indexOf('gemini-2.5-') === 0) gCfg.thinkingConfig = { thinkingBudget: 0 };
         return f.call(window, 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 320 } }),
+          body: JSON.stringify({ contents: contents, generationConfig: gCfg }),
           signal: ac ? ac.signal : undefined
         }).then(function (r) {
           clearTimeout(tm);
@@ -10056,7 +10273,19 @@
             var rep = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts
               ? d.candidates[0].content.parts.filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('').trim()
               : '';
-            return rep ? { reply: rep } : tryNext();
+            if (!rep) return tryNext();
+            if (b.task === 'ai_melody') {
+              var raw = rep.replace(/```json|```/gi, '').trim();
+              var jm = raw.match(/\{[\s\S]*\}/);
+              if (jm) {
+                try {
+                  var parsed = JSON.parse(jm[0]);
+                  if (parsed && Array.isArray(parsed.strokes) && parsed.strokes.length >= 3) return { melody: parsed };
+                } catch (_) {}
+              }
+              return tryNext();
+            }
+            return b.task === 'art_questions' ? { reply: rep, vision: Boolean(b.image) } : { reply: rep };
           });
         }).catch(function () { clearTimeout(tm); return tryNext(); });
       }
@@ -10074,11 +10303,6 @@
       var lang = b.lang === 'en' ? 'en' : 'vi';
 
       var scanList = [b.message, b.topic, b.thought, b.title, b.note, b.theme];
-      if (Array.isArray(b.history)) {
-        for (var hi = 0; hi < b.history.length; hi++) {
-          if (b.history[hi] && b.history[hi].role === 'user') scanList.push(b.history[hi].text);
-        }
-      }
       for (var si = 0; si < scanList.length; si++) {
         if (scanList[si] && hasCrisis(scanList[si])) {
           return Promise.resolve(mkRes({ reply: CR[lang], crisis: true }));
@@ -10097,36 +10321,52 @@
 
       if (gKey && b.task !== 'generate_mandala' && b.task !== 'generate_starter') {
         return callDirectGemini(gKey, b).then(function (resObj) {
-          return resObj && resObj.reply ? mkRes(resObj) : fallbackExec();
-        }).catch(fallbackExec);
+          if (resObj && (resObj.reply || resObj.melody)) {
+            setAiStatus('key', '');
+            return mkRes(resObj);
+          }
+          setAiStatus('offline', 'gemini');
+          return fallbackExec();
+        }).catch(function () {
+          setAiStatus('offline', 'gemini');
+          return fallbackExec();
+        });
       }
 
       var now = Date.now();
       if (window.__maCloudDownUntil && now < window.__maCloudDownUntil) {
+        setAiStatus('offline', 'cooldown');
         return Promise.resolve(fallbackExec());
       }
 
       var targetUrl = wUrl || u;
       var ac = window.AbortController ? new AbortController() : null;
-      var tm = setTimeout(function () { if (ac) ac.abort(); }, 4500);
+      var tm = setTimeout(function () { if (ac) ac.abort(); }, 18000);
       var reqOpt = Object.assign({}, o, { body: JSON.stringify(b), signal: ac ? ac.signal : undefined });
       return f.call(window, targetUrl, reqOpt).then(function (res) {
         clearTimeout(tm);
         if (!res || !res.ok) {
-          window.__maCloudDownUntil = Date.now() + 90000;
+          window.__maCloudDownUntil = Date.now() + 15000;
+          setAiStatus('offline', res ? 'HTTP ' + res.status : 'offline');
           return fallbackExec();
         }
         return res.clone().json().then(function (j) {
-          if (j && (j.reply || j.image || j.melody)) return res;
-          window.__maCloudDownUntil = Date.now() + 90000;
+          if (j && (j.reply || j.image || j.melody)) {
+            setAiStatus('worker', '');
+            return res;
+          }
+          window.__maCloudDownUntil = Date.now() + 15000;
+          setAiStatus('offline', 'empty');
           return fallbackExec();
         }).catch(function () {
-          window.__maCloudDownUntil = Date.now() + 90000;
+          window.__maCloudDownUntil = Date.now() + 15000;
+          setAiStatus('offline', 'parse');
           return fallbackExec();
         });
       }).catch(function () {
         clearTimeout(tm);
-        window.__maCloudDownUntil = Date.now() + 90000;
+        window.__maCloudDownUntil = Date.now() + 15000;
+        setAiStatus('offline', 'network');
         return fallbackExec();
       });
     };
