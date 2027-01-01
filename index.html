@@ -4067,6 +4067,13 @@
         margin-bottom: 0.35rem !important;
         font-size: 0.8rem !important;
       }
+      #dass-right-col > .grid {
+        flex: 3 1 auto !important;
+        min-height: 0 !important;
+        grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+        align-content: stretch !important;
+        align-items: stretch !important;
+      }
       #dass-right-col .grid,
       #mx2-methods {
         gap: 0.45rem !important;
@@ -4077,6 +4084,8 @@
         padding: 0.52rem 0.75rem !important;
         gap: 0.55rem !important;
         border-radius: 13px !important;
+        height: 100% !important;
+        align-items: center !important;
       }
       #dass-right-col .btn-art-mode .text-\[11px\],
       #mx2-methods > button .text-\[11px\],
@@ -4088,8 +4097,15 @@
         line-height: 1.34 !important;
       }
       #dass-right-col > div:last-child {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
         padding-top: 0.45rem !important;
-        margin-top: auto !important;
+        margin-top: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #mx-ai-open {
+        flex: 1 1 auto !important;
       }
       #dass-tab-progress svg[viewBox="0 0 320 120"] {
         max-height: 104px !important;
@@ -4507,7 +4523,7 @@
             </button>
           </div>
 
-          <div class="mt-auto pt-2.5">
+          <div class="mt-2.5">
             <button id="mx-ai-open" type="button" class="w-full text-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 pointer-events-none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <div class="min-w-0"><div class="font-semibold text-xs mb-0.5">AI hỗ trợ tâm lý</div>
