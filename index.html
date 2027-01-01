@@ -3969,7 +3969,7 @@
       }
       #dass-tab-practice:not(.hidden) {
         gap: 0.85rem 1.15rem !important;
-        align-items: start !important;
+        align-items: stretch !important;
       }
       #dass-left-col {
         gap: 0.48rem !important;
@@ -4082,8 +4082,13 @@
         font-size: 0.78rem !important;
         line-height: 1.34 !important;
       }
-      #dass-right-col > div.mt-2\.5 {
-        margin-top: 0.45rem !important;
+      #dass-right-col > div:last-child {
+        padding-top: 0.45rem !important;
+        margin-top: auto !important;
+      }
+      #dass-tab-progress svg[viewBox="0 0 320 120"] {
+        max-height: 104px !important;
+        width: 100% !important;
       }
       #dass-tab-today .p-4,
       #dass-tab-progress .p-4,
@@ -4169,6 +4174,9 @@
         height: clamp(220px, calc(100dvh - 16.5rem), 580px) !important;
         max-height: 100% !important;
       }
+    }
+    @media (min-width: 1024px) and (max-height: 820px) {
+      #dass-tab-progress svg[viewBox="0 0 320 120"] { max-height: 86px !important; }
     }
     @media (min-width: 1024px) and (max-height: 700px) {
       #dass-result-title { font-size: 1.06rem !important; }
@@ -4429,8 +4437,8 @@
         <button type="button" role="tab" aria-selected="false" data-dtab="progress" class="dass-tab-btn"><span class="sm:hidden">Tiến triển</span><span class="hidden sm:inline">Tiến triển &amp; Cơ sở khoa học</span></button>
       </div>
 
-      <div id="dass-tab-practice" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-        <div id="dass-left-col" class="mx-dass-only lg:col-span-5 flex flex-col gap-3.5 min-w-0">
+      <div id="dass-tab-practice" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+        <div id="dass-left-col" class="mx-dass-only lg:col-span-5 h-full flex flex-col gap-3.5 min-w-0">
           <div class="grid grid-cols-3 gap-2.5">
             <div class="text-left">
               <div class="text-xs font-medium leading-tight">Trầm cảm</div>
@@ -4458,21 +4466,23 @@
             </div>
           </div>
 
-          <div id="dass-rec-box" class="flex flex-col gap-2.5">
+          <div id="dass-rec-box" class="flex-1 flex flex-col justify-between gap-2.5">
             <div class="min-w-0 text-xs">
               <div class="font-semibold text-sm flex items-center mb-1"><i data-lucide="compass" class="w-4 h-4 mr-1.5 shrink-0"></i>Gợi ý liệu pháp:</div>
               <p id="recommendation-text" class="leading-relaxed">...</p>
             </div>
-            <button id="btn-rec-start" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold whitespace-nowrap">
-              <span id="btn-rec-start-label">Bắt đầu ngay</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 pointer-events-none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-            <button id="btn-ai-explain-dass" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs">AI giải thích chi tiết kết quả này</button>
-            <div id="ai-dass-explanation" class="hidden text-xs leading-relaxed"></div>
+            <div class="flex flex-col gap-2 mt-auto pt-1">
+              <button id="btn-rec-start" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold whitespace-nowrap">
+                <span id="btn-rec-start-label">Bắt đầu ngay</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 pointer-events-none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button id="btn-ai-explain-dass" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs">AI giải thích chi tiết kết quả này</button>
+              <div id="ai-dass-explanation" class="hidden text-xs leading-relaxed"></div>
+            </div>
           </div>
         </div>
 
-        <div id="dass-right-col" class="lg:col-span-7 flex flex-col min-w-0">
+        <div id="dass-right-col" class="lg:col-span-7 h-full flex flex-col min-w-0">
           <h3 class="text-xs font-medium mb-2.5">Chọn phương pháp trị liệu:</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button data-mode="trame" class="btn-art-mode text-left">
@@ -4492,7 +4502,7 @@
             </button>
           </div>
 
-          <div class="mt-2.5">
+          <div class="mt-auto pt-2.5">
             <button id="mx-ai-open" type="button" class="w-full text-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 pointer-events-none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <div class="min-w-0"><div class="font-semibold text-xs mb-0.5">AI hỗ trợ tâm lý</div>
@@ -10856,7 +10866,7 @@
     if (!cmpEl) return;
     var progHtml = '';
     if (a.length < 2) {
-      progHtml = '<div class="' + CARD + '"><div class="font-semibold text-xs mb-1">' + T('Tiến triển điểm DASS', 'DASS progress') + '</div><p class="text-xs text-slate-500 dark:text-slate-400">' + T('Bạn cần làm bài đánh giá ít nhất 2 lần để so sánh tiến triển theo thời gian.', 'Take the assessment at least twice to compare progress over time.') + '</p></div>';
+      progHtml = '<div class="' + CARD + ' h-full flex flex-col justify-between gap-3"><div><div class="font-semibold text-xs mb-1.5">' + T('Tiến triển điểm DASS', 'DASS progress') + '</div><p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-2.5">' + T('Bạn cần làm bài đánh giá ít nhất 2 lần để so sánh tiến triển theo thời gian.', 'Take the assessment at least twice to compare progress over time.') + '</p><div class="flex flex-wrap gap-1.5"><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90" style="color:#1a73e8">' + T('Trầm cảm', 'Depression') + '</span><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90" style="color:#e37400">' + T('Lo âu', 'Anxiety') + '</span><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90" style="color:#d93025">' + T('Căng thẳng', 'Stress') + '</span></div></div><div><button type="button" data-a="prog" class="' + PRI + '">' + T('Xem lịch sử đánh giá', 'View assessment history') + '</button></div></div>';
     } else {
       var cur = a[a.length - 1], prev = a[a.length - 2], days = Math.max(0, Math.round((cur.t - prev.t) / 86400000));
       var dims = [['d', 'Trầm cảm', 'Depression'], ['a', 'Lo âu', 'Anxiety'], ['s', 'Căng thẳng', 'Stress']], down = 0, up = 0;
@@ -10873,19 +10883,20 @@
       var r = a.slice(-10), W = 320, Hh = 120, px = function (i) { return 24 + i * (W - 48) / (r.length - 1); }, py = function (v) { return 100 - Math.min(v, 42) / 42 * 82; };
       var line = function (k, c) { var pts = r.map(function (x, i) { return [px(i), py(x[k])]; }); return '<polyline fill="none" stroke="' + c + '" stroke-width="2" points="' + pts.map(function (q) { return q.join(','); }).join(' ') + '"/>' + pts.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" fill="' + c + '"/>'; }).join(''); };
       var grid = [0, 14, 28, 42].map(function (v) { return '<line x1="14" x2="' + (W - 8) + '" y1="' + py(v) + '" y2="' + py(v) + '" stroke="#94a3b8" stroke-opacity=".25"/><text x="0" y="' + (py(v) + 4) + '" font-size="9" fill="#94a3b8">' + v + '</text>'; }).join('');
-      progHtml = '<div class="' + CARD + '"><div class="flex items-center justify-between gap-2 mb-2"><div class="font-semibold text-xs">' + T('So với lần làm trước', 'Compared with last time') + ' <span class="ml-1 font-normal text-slate-500 dark:text-slate-400">(' + (days ? days + ' ' + T('ngày trước', 'days ago') : T('hôm nay', 'today')) + ')</span></div>' +
+      progHtml = '<div class="' + CARD + ' h-full flex flex-col justify-between"><div class="flex items-center justify-between gap-2 mb-2"><div class="font-semibold text-xs">' + T('So với lần làm trước', 'Compared with last time') + ' <span class="ml-1 font-normal text-slate-500 dark:text-slate-400">(' + (days ? days + ' ' + T('ngày trước', 'days ago') : T('hôm nay', 'today')) + ')</span></div>' +
         '<button type="button" data-a="prog" class="min-h-[36px] px-3 py-1.5 inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-lg text-xs font-semibold">' + T('Xem chi tiết', 'Details') + '</button></div>' +
         '<div class="grid grid-cols-3 gap-2">' + cols + '</div>' +
         '<svg viewBox="0 0 ' + W + ' ' + Hh + '" class="w-full mt-3">' + grid + line('d', '#1a73e8') + line('a', '#e37400') + line('s', '#d93025') + '</svg>' +
         '<div class="flex justify-center gap-4 text-[11px] mb-2"><span style="color:#1a73e8">' + T('Trầm cảm', 'Depression') + '</span><span style="color:#e37400">' + T('Lo âu', 'Anxiety') + '</span><span style="color:#d93025">' + T('Căng thẳng', 'Stress') + '</span></div>' +
         '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' + msg + '</p></div>';
     }
-    var sciCard = '<div class="' + CARD + ' flex flex-col justify-between gap-3"><div><div class="font-semibold text-xs mb-1.5">' + T('Cơ sở khoa học', 'Scientific background') + '</div>' +
+    var sciCard = '<div class="' + CARD + ' h-full flex flex-col justify-between gap-3"><div><div class="font-semibold text-xs mb-1.5">' + T('Cơ sở khoa học', 'Scientific background') + '</div>' +
       '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">' + T('Thang đo DASS-21/42 (Lovibond & Lovibond, 1995) kết hợp các phương pháp hội họa trị liệu như Mandala (Curry & Kasser, 2005), Vẽ tự do/Chấm định tâm và Quét cơ thể giúp thư giãn, điều hòa cảm xúc ngắn hạn.', 'DASS-21/42 (Lovibond & Lovibond, 1995) paired with art-based relaxation such as Mandala coloring (Curry & Kasser, 2005), mindful drawing, and body scan.') + '</p>' +
+      '<div class="flex flex-wrap gap-1.5 mb-2"><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90 text-slate-600 dark:text-slate-300">DASS-21/42 · Lovibond (1995)</span><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90 text-slate-600 dark:text-slate-300">Mandala · Curry &amp; Kasser (2005)</span><span class="text-[11px] px-2.5 py-1 rounded-full border border-[#dadce0]/80 dark:border-[#3c4043]/90 text-slate-600 dark:text-slate-300">CBT &amp; Grounding 5-4-3-2-1</span></div>' +
       '<p class="text-[11px] text-slate-500 dark:text-slate-400">' + T('Lưu ý: Toàn bộ điểm số và hoạt động chỉ mang tính tham khảo và hỗ trợ thư giãn, không phải chẩn đoán y khoa.', 'Note: Scores and activities are for self-reflection and relaxation only, not medical diagnosis.') + '</p></div>' +
       '<div><button type="button" data-a="sci" class="' + PRI + '">' + T('Xem đầy đủ tài liệu tham khảo', 'View full scientific references') + '</button></div></div>';
     var jCard = '<div class="' + CARD + ' mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs"><div class="font-semibold">' + T('AI Phân Tích Hành Trình & Quy Luật Cảm Xúc', 'AI Journey & Emotion Pattern Analysis') + '</div><div class="text-[11px] text-slate-500 dark:text-slate-400">' + T('Tổng hợp 10 phiên vẽ và 5 lần làm DASS gần nhất để tìm hoạt động hợp với bạn nhất.', 'Summarizes up to 10 recent drawings and 5 DASS logs to highlight what helps you most.') + '</div></div><button type="button" id="btn-ai-journey" data-a="journey" class="' + PRI + ' shrink-0">' + T('AI Phân Tích Hành Trình Của Bạn', 'Analyze My Journey with AI') + '</button></div><div id="tab3-ai-journey" class="hidden mt-3 p-3 rounded-md bg-[#f8f9fa] dark:bg-[#292a2d] border border-[#dadce0] dark:border-[#3c4043] text-xs leading-relaxed whitespace-pre-line"></div></div>';
-    cmpEl.innerHTML = jCard + '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">' + progHtml + sciCard + '</div>';
+    cmpEl.innerHTML = jCard + '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">' + progHtml + sciCard + '</div>';
   }
   window.__runAiJourney = function (outEl, btn) {
     if (!outEl) return;
@@ -11141,19 +11152,23 @@
     moreEl.innerHTML = mh;
     if (moreEl.nextSibling) moreEl.parentNode.appendChild(moreEl);
 
-    var h = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">' +
-      '<div class="' + CARD + ' min-w-0"><div class="font-semibold text-xs mb-2">' + T('Hôm nay bạn thấy thế nào?', 'How are you feeling today?') + '</div><div class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1">' + FEEL.map(function (x) {
+    var h = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">' +
+      '<div class="' + CARD + ' min-w-0 h-full flex flex-col"><div class="font-semibold text-xs mb-2">' + T('Hôm nay bạn thấy thế nào?', 'How are you feeling today?') + '</div><div class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1">' + FEEL.map(function (x) {
       return '<button type="button" data-a="feel:' + x[0] + '" class="min-h-[36px] shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-[11px] border ' + (x[0] === feelSel ? 'bg-[#1a73e8] text-white border-[#1a73e8] dark:bg-[#8ab4f8] dark:text-[#202124] dark:border-[#8ab4f8] font-semibold' : 'border-[#dadce0] dark:border-[#3c4043]') + '">' + T(x[1], x[2]) + '</button>';
     }).join('') + '</div>';
-    if (f) h += '<div class="mt-3 space-y-2">' + f[3].map(function (s) {
-      return '<div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-[#f1f3f4] dark:bg-[#292a2d] border border-[#dadce0] dark:border-[#3c4043]"><div class="text-xs"><b>' + modeName(s[0]) + '</b><br><span class="text-slate-500 dark:text-slate-400">' + T(s[1], s[2]) + '</span></div><button type="button" data-a="open:' + s[0] + '" class="' + PRI + ' shrink-0">' + T('Vẽ', 'Draw') + '</button></div>';
-    }).join('') + '</div>';
+    if (f) {
+      h += '<div class="mt-2.5 flex-1 flex flex-col justify-center gap-2">' + f[3].map(function (s) {
+        return '<div class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-md bg-[#f1f3f4] dark:bg-[#292a2d] border border-[#dadce0] dark:border-[#3c4043]"><div class="text-xs"><b>' + modeName(s[0]) + '</b><br><span class="text-slate-500 dark:text-slate-400">' + T(s[1], s[2]) + '</span></div><button type="button" data-a="open:' + s[0] + '" class="' + PRI + ' shrink-0">' + T('Vẽ', 'Draw') + '</button></div>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="mt-2.5 flex-1 flex items-center px-3 py-2.5 rounded-xl border border-dashed border-[#dadce0]/70 dark:border-[#3c4043]/80 bg-[#f8f9fa]/40 dark:bg-[#292a2d]/30 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">' + T('Chọn cảm xúc gần nhất với bạn ở trên để mở ngay 2 hoạt động vẽ hoặc thư giãn phù hợp và điều chỉnh đề bài hôm nay theo tâm trạng của bạn.', 'Select the feeling closest to yours above to unlock 2 tailored drawing or relaxation activities and match today\'s prompt to your mood.') + '</div>';
+    }
     h += '</div>';
 
-    h += '<div class="flex flex-col gap-4"><div class="' + CARD + '"><div class="flex items-center justify-between gap-2 mb-1"><div class="font-semibold text-xs">' + T('Đề bài gợi ý hôm nay', 'Suggested prompt today') + (f ? ' <span class="font-normal text-[11px] px-2 py-0.5 rounded bg-[#e8f0fe] dark:bg-[#303134] text-[#1a73e8] dark:text-[#8ab4f8]">' + T(f[1], f[2]) + '</span>' : '') + '</div>' +
+    h += '<div class="flex flex-col gap-4 h-full"><div class="' + CARD + ' flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-1"><div class="font-semibold text-xs">' + T('Đề bài gợi ý hôm nay', 'Suggested prompt today') + (f ? ' <span class="font-normal text-[11px] px-2 py-0.5 rounded bg-[#e8f0fe] dark:bg-[#303134] text-[#1a73e8] dark:text-[#8ab4f8]">' + T(f[1], f[2]) + '</span>' : '') + '</div>' +
       '<button type="button" data-a="newprompt" ' + (dailyBusy ? 'disabled' : '') + ' class="text-[11px] underline text-slate-500 dark:text-slate-400 disabled:opacity-40">' + T('Đổi đề khác', 'Another prompt') + '</button></div>' +
-      '<p id="mx2-daily-text" class="text-sm font-semibold text-[#202124] dark:text-[#e8eaed] mb-3">' + (dailyBusy ? T('Đang nghĩ đề bài cho bạn...', 'Thinking of a prompt for you...') : esc(dailyText())) + '</p>' +
-      '<button type="button" data-a="open:prompt" ' + (dailyBusy ? 'disabled' : '') + ' class="' + PRI + '">' + T('Vẽ theo đề này', 'Draw this prompt') + '</button></div>';
+      '<p id="mx2-daily-text" class="text-sm font-semibold text-[#202124] dark:text-[#e8eaed] mb-3">' + (dailyBusy ? T('Đang nghĩ đề bài cho bạn...', 'Thinking of a prompt for you...') : esc(dailyText())) + '</p></div>' +
+      '<div><button type="button" data-a="open:prompt" ' + (dailyBusy ? 'disabled' : '') + ' class="' + PRI + ' self-start">' + T('Vẽ theo đề này', 'Draw this prompt') + '</button></div></div>';
 
     h += '<div class="' + CARD + ' flex items-center justify-between gap-3"><div class="text-xs"><div class="font-semibold">' + T('Lộ trình 7 ngày', '7-day plan') + '</div><div class="text-slate-500 dark:text-slate-400">' +
       (p ? T(PLANS[p.focus].vi, PLANS[p.focus].en) + ' · ' + n + '/7' : T('Mỗi ngày một hoạt động nhỏ, hợp với điểm DASS hoặc tâm trạng của bạn.', 'One small activity a day, matched to your DASS result or mood.')) + '</div></div>' +
