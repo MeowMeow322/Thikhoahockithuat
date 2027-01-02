@@ -1,24 +1,26 @@
-# BUG_REPORT.md — Xác minh `mindart-v142` (`#st-setup` mood buttons & `#about-modal` cây QR 3D) (`d:\Test`)
+# BUG_REPORT.md — Xác minh `mindart-v143` (Cắt gọn `#qr-box` & AI Phổ Nhạc đa dạng) (`d:\Test`)
 
 - **Người kiểm thử**: Helium (QA)
-- **Phiên bản xác minh**: `mindart-v142` (`d:\Test\index.html`, `d:\Test\sw.js`)
+- **Phiên bản xác minh**: `mindart-v143` (`d:\Test\index.html`, `d:\Test\sw.js`)
 - **Môi trường**: Chrome Headless (`--headless=new`) qua CDP WebSocket (`1366×768`)
 
-## 1. Bảng kết quả tổng hợp (`mindart-v142`)
+## 1. Bảng kết quả tổng hợp (`mindart-v143`)
 
 | Hạng mục | Kết quả | Số đo thực tế |
 |---|---|---|
-| **Nút chọn tâm trạng 1–5 (`#st-setup button[data-sb="1"]`)** | **PASS** | `emoBorder = rgb(245, 239, 226)`, `emoBg = rgba(245, 239, 226, 0.1)`. Nút `1 / Rất tệ` active: **`bg = rgb(245, 239, 226)`**, `color = rgb(21, 21, 16)`, `opacity = 1`; cả 2 thẻ `<span>` con (`"1"` và `"Rất tệ"`) đều **`color = rgb(21, 21, 16)`**, **`opacity = 1`** — rõ nét hoàn toàn. |
-| **Hộp thoại `Về dự án` (`#about-modal`) — bố cục & nút** | **PASS** | `visible = true`, **`800×455px`** nằm ngang 2 cột cân đối, **`overflowY = 0`**, đủ 3 nút (`Xem hướng dẫn`, `Đóng`, `Cơ sở khoa học`) và 2 link (`https://arttherapy.id.vn/`, `Mở QR toàn màn hình`). |
-| **`#qr-box iframe` cây QR 3D (`BUG-09 [UI]` — ĐÃ SỬA)** | **PASS** | `#qr-box` `300×350px`, iframe ảo `480×560px` thu tỷ lệ `scale(0.625)`, **`scrolling="no"`**. Hết hoàn toàn lỗi `"This tree needs a bit more room"` và thanh cuộn dọc; hiển thị trọn cây hoa đào QR + mã QR sắc nét + thẻ `arttherapy.id.vn`. |
-| **Hygiene (`LG-12`/`LG-13`)** | **PASS** | `sw.js` `CACHE = 'mindart-v142'`, `exceptions = []`, `consoleErrors = []`, `0` comment (`sw.js`, `index.html`). |
+| **Cắt gọn `#qr-box` trong `#about-modal`** | **PASS** | `#about-modal` `800×391px`, `overflowY = 0`. `#qr-box` `300×215px` (`bg = rgb(246, 245, 240)`), iframe `top = -78px`, `scale(0.625)`. **Ẩn sạch** logo `ICQR / I see QR` phía trên và thanh `Play music` / thẻ `arttherapy.id.vn` / `Make your own` phía dưới — chỉ lộ trọn cây hoa đào + mã QR sắc nét. |
+| **AI Phổ Nhạc — gửi biến thể `theme` (`#nonce`)** | **PASS** | Request gửi tới `thikhoahockithuat.meowvn.workers.dev` đính kèm `"(biến tấu #1, tươi sáng nhảy bậc)"`, `"#2"`, `"#3"`. |
+| **AI Phổ Nhạc — không lặp nét cùng 1 prompt** | **PASS** | Cùng prompt `"buổi sáng nắng ấm"`: **Run 1** (`penta`, `1.1x` / `100 BPM`, hash `...33698`) và **Run 2** (`major`, `1.2x` / `104 BPM`, hash `...34474`) tạo 2 bố cục nét & nhạc cụ **khác biệt rõ rệt** (`samePromptDifferentCanvas = true`). |
+| **AI Phổ Nhạc — đổi sắc thái theo prompt** | **PASS** | Prompt `"mưa đêm buồn"` chuyển về `penta`, **`0.7x` (`62 BPM`)** (`differentMoodDifferentBpm = true`). |
+| **Hygiene (`LG-12`/`LG-13`)** | **PASS** | `sw.js` `CACHE = 'mindart-v143'`, `exceptions = []`, `consoleErrors = []`, `0` comment (`sw.js`, `index.html`). |
 
 ## 2. Kết luận
 
-- **0 lỗi `[UI]` hay `[Logic]` còn mở** (`BUG-09` đã sửa và xác minh **PASS**). `mindart-v142` đạt **PASS 100%**, sẵn sàng duyệt phát hành.
-- *Ghi chú môi trường*: Trong Chrome Headless không có GPU WebGL, `tree.icqr.com` tự hiển thị bản fallback ảnh cây hoa đào + mã QR quét được; trình duyệt thật có WebGL sẽ render cây hoa đào 3D xoay tương tác đầy đủ.
+- **0 lỗi `[UI]` hay `[Logic]` nghiêm trọng.** `mindart-v143` đạt **PASS 100%** các mục cốt lõi, sẵn sàng duyệt phát hành.
+- *Ghi chú nhỏ (tùy chọn)*: sau khi bấm tạo nhạc, `#ml-ai-box` vẫn tự đóng (`boxVisible = false`), nhưng canvas lộ ra trọn vẹn hơn và nút `♪ AI Phổ Nhạc` luôn sẵn ở góc phải dưới để mở lại nhanh.
 
 ## 3. Ảnh xác minh
 
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v142_studio_mood_1366.png` — Nút `"Vui"` viền kem ấm, nút `"1 / Rất tệ"` nền kem ấm chữ tối rõ nét.
-- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v142_about_qr_1366.png` — `#about-modal` 2 cột `800×455px`, `#qr-box` `300×350px` hiển thị trọn cây hoa đào QR + mã QR không scrollbar.
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v143_about_qr_crop_1366.png` — `#about-modal` cắt gọn `#qr-box` `300×215px` chỉ còn cây hoa đào + mã QR sắc nét.
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v143_melody_run1_1366.png` — AI Phổ Nhạc lần 1 (`"buổi sáng nắng ấm"`, `penta`, `1.1x`).
+- `C:\Users\lexua\.gemini\antigravity\brain\faace7de-d809-4300-85b1-bfcbc0aa90a6\v143_melody_run2_1366.png` — AI Phổ Nhạc lần 2 cùng prompt (`"buổi sáng nắng ấm"`, `major`, `1.2x`, nét khác hẳn).

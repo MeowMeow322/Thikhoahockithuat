@@ -1855,17 +1855,18 @@
     #about-modal #qr-box {
       position: relative;
       width: 264px;
-      height: 308px;
+      height: 190px;
       overflow: hidden;
       border-radius: 16px;
       margin: 0 auto;
+      background-color: #f6f5f0 !important;
     }
     #about-modal #qr-box iframe {
       position: absolute;
-      top: 0;
+      top: -69px;
       left: 0;
       width: 480px;
-      height: 560px;
+      height: 640px;
       border: 0;
       display: block;
       transform: scale(0.55);
@@ -1874,9 +1875,10 @@
     @media (min-width: 768px) {
       #about-modal #qr-box {
         width: 300px;
-        height: 350px;
+        height: 215px;
       }
       #about-modal #qr-box iframe {
+        top: -78px;
         transform: scale(0.625);
       }
     }
@@ -7674,7 +7676,7 @@
           <div class="grid grid-cols-2 gap-2"><button type="button" data-tour class="${BTN}">Xem hướng dẫn</button><button type="button" data-close class="${BTN}">Đóng</button></div>
         </div>
         <div class="md:col-span-5 flex flex-col items-center gap-2">
-          <div id="qr-box" class="border" style="background:var(--iuh-surface-alt);border-color:var(--iuh-pill-border)"></div>
+          <div id="qr-box" class="border" style="border-color:var(--iuh-pill-border)"></div>
           <a href="${SITE}" target="_blank" rel="noopener" class="text-xs font-medium break-all text-center underline" style="color:var(--iuh-cta-bg)">${SITE}</a>
           <a href="${QR_TREE_URL}" target="_blank" rel="noopener" class="text-[11px] text-slate-400 hover:underline text-center">Mở QR toàn màn hình</a>
         </div>
@@ -8451,23 +8453,140 @@
       cur = null; stopPreview(); draw();
     };
     cv.addEventListener('pointerup', end);
-    function localMelody(theme) {
-      const seed = Array.from(String(theme || 'calm')).reduce((a, c) => a + c.charCodeAt(0), 0);
+    let mlAiNonce = 0, mlPrevSig = '';
+    function normalizeMelodyStrokes(raw) {
       const out = [];
-      for (let i = 0; i < 7; i++) {
-        const ci = (seed + i) % INST.length;
-        const x0 = 0.06 + (i * 0.11) % 0.55;
-        const len = 0.22 + ((seed + i * 7) % 18) / 100;
-        const yBase = 0.22 + ((i * 13 + seed) % 55) / 100;
+      (Array.isArray(raw) ? raw : []).slice(0, 10).forEach((st) => {
+        const ci = Math.max(0, Math.min(INST.length - 1, Number(st.colorIdx ?? st.ci) || 0));
+        const pts = (Array.isArray(st.pts) ? st.pts : [])
+          .filter((p) => Array.isArray(p) && p.length >= 2)
+          .map((p) => [Math.max(0.04, Math.min(0.96, Number(p[0]) || 0.1)), Math.max(0.12, Math.min(0.88, Number(p[1]) || 0.5))]);
+        if (pts.length >= 2) out.push({ ci, pts });
+      });
+      return out;
+    }
+    function strokeSignature(arr) {
+      return (Array.isArray(arr) ? arr : []).map((st) => {
+        const p0 = st.pts[0], pm = st.pts[Math.floor(st.pts.length / 2)], p1 = st.pts[st.pts.length - 1];
+        return st.ci + ':' + Math.round(p0[0] * 20) + ',' + Math.round(p0[1] * 20) + '-' + Math.round(pm[0] * 20) + ',' + Math.round(pm[1] * 20) + '-' + Math.round(p1[0] * 20) + ',' + Math.round(p1[1] * 20);
+      }).join('|');
+    }
+    function isDiverseMelody(raw, prevSig) {
+      const norm = normalizeMelodyStrokes(raw);
+      if (norm.length < 5) return false;
+      const instSet = new Set(norm.map((s) => s.ci));
+      if (instSet.size < 3) return false;
+      const sig = strokeSignature(norm);
+      if (prevSig && sig === prevSig) return false;
+      const f0 = norm[0].pts[0];
+      if (Math.abs(f0[0] - 0.08) < 0.012 && Math.abs(f0[1] - 0.6) < 0.012) return false;
+      const lens = norm.map((s) => Math.abs(s.pts[s.pts.length - 1][0] - s.pts[0][0]));
+      const dys = norm.map((s) => s.pts[s.pts.length - 1][1] - s.pts[0][1]);
+      if ((Math.max(...lens) - Math.min(...lens) < 0.04) && (Math.max(...dys) - Math.min(...dys) < 0.04)) return false;
+      return true;
+    }
+    function detectMelodyMood(theme, nonce) {
+      const s = String(theme || '').toLowerCase();
+      if (/mưa|buồn|đêm|lạnh|tối|nhớ|sầu|rain|sad|night|blue|melancholy/.test(s)) return 'rain';
+      if (/nắng|vui|rừng|sáng|hạnh phúc|chim|hoa|mùa xuân|sun|happy|forest|bright|joy|morning|bird/.test(s)) return 'bright';
+      if (/sóng|biển|gió|mây|trôi|suối|nước|wave|sea|ocean|wind|cloud|river|breeze/.test(s)) return 'wave';
+      if (/tĩnh|thiền|ngủ|thư giãn|bình yên|yên bình|nhẹ|calm|zen|sleep|relax|peace|meditat|quiet/.test(s)) return 'zen';
+      if (/mạnh|bùng nổ|nhanh|hào hứng|sôi động|lửa|chiến|energy|fast|bold|fire|epic|excit|power/.test(s)) return 'energy';
+      const modes = ['wave', 'bright', 'zen', 'rain', 'energy'];
+      return modes[(nonce + Math.floor(Math.random() * modes.length)) % modes.length];
+    }
+    function composeMelody(theme, nonce) {
+      const mood = detectMelodyMood(theme, nonce);
+      let st = (Array.from(String(theme || 'calm')).reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 2166136261) ^ ((nonce + 1) * 2654435761) ^ Math.floor(Math.random() * 1e9)) >>> 0;
+      const rnd = () => { st = (st * 1664525 + 1013904223) >>> 0; return st / 4294967296; };
+      const clampX = (v) => Math.max(0.05, Math.min(0.95, v));
+      const clampY = (v) => Math.max(0.14, Math.min(0.86, v));
+      const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+      const cfgMap = {
+        rain: { label: 'Mưa đêm sâu lắng', scales: ['minor', 'penta'], bpmMin: 58, bpmMax: 68, bass: [4, 7], mid: [1, 2, 0], hi: [5, 6] },
+        bright: { label: 'Tươi sáng rộn ràng', scales: ['major', 'penta'], bpmMin: 86, bpmMax: 108, bass: [1, 7], mid: [0, 2, 3], hi: [5, 6] },
+        wave: { label: 'Sóng gió êm ả', scales: ['penta'], bpmMin: 64, bpmMax: 78, bass: [4, 7], mid: [0, 2, 3], hi: [6, 5] },
+        zen: { label: 'Thiền tĩnh tối giản', scales: ['penta'], bpmMin: 54, bpmMax: 64, bass: [4, 7], mid: [0, 2], hi: [5, 6] },
+        energy: { label: 'Nhịp điệu bùng nổ', scales: ['major', 'minor'], bpmMin: 96, bpmMax: 116, bass: [7, 4], mid: [3, 1, 0], hi: [5, 6, 2] }
+      };
+      const cfg = cfgMap[mood] || cfgMap.wave;
+      const sc = pick(cfg.scales);
+      const outBpm = Math.round(cfg.bpmMin + rnd() * (cfg.bpmMax - cfg.bpmMin));
+      const out = [];
+      const addPad = (x0, x1, y0, ci) => {
         const pts = [];
-        for (let k = 0; k < 5; k++) {
-          const x = Math.min(0.95, x0 + (len * k) / 4);
-          const y = Math.max(0.15, Math.min(0.85, yBase + Math.sin(k * 1.3 + i) * 0.08));
-          pts.push([x, y]);
+        const n = 4 + Math.floor(rnd() * 2);
+        for (let k = 0; k < n; k++) {
+          const t = k / (n - 1);
+          pts.push([clampX(x0 + (x1 - x0) * t), clampY(y0 + Math.sin(t * Math.PI) * (rnd() * 0.05 - 0.025))]);
         }
         out.push({ ci, pts });
+      };
+      const addArc = (x0, x1, y0, amp, nPts, ci, phase) => {
+        const pts = [];
+        for (let k = 0; k < nPts; k++) {
+          const t = k / (nPts - 1);
+          const y = y0 + Math.sin(t * Math.PI * (1.2 + rnd() * 1.1) + phase) * amp;
+          pts.push([clampX(x0 + (x1 - x0) * t), clampY(y)]);
+        }
+        out.push({ ci, pts });
+      };
+      const addArp = (x0, x1, yStart, yEnd, steps, ci) => {
+        const pts = [];
+        for (let k = 0; k < steps; k++) {
+          const t = k / (steps - 1);
+          const jitter = (k % 2 === 0 ? -0.025 : 0.025) * (0.6 + rnd() * 0.8);
+          pts.push([clampX(x0 + (x1 - x0) * t), clampY(yStart + (yEnd - yStart) * t + jitter)]);
+        }
+        out.push({ ci, pts });
+      };
+      const addDrop = (x0, y0, dx, dy, ci) => {
+        out.push({ ci, pts: [[clampX(x0), clampY(y0)], [clampX(x0 + dx * 0.5), clampY(y0 + dy * 0.45)], [clampX(x0 + dx), clampY(y0 + dy)]] });
+      };
+      addPad(0.06 + rnd() * 0.08, 0.52 + rnd() * 0.28, 0.74 + rnd() * 0.09, pick(cfg.bass));
+      if (mood === 'rain') {
+        addPad(0.45 + rnd() * 0.1, 0.92, 0.77 + rnd() * 0.07, pick(cfg.bass));
+        addArc(0.1 + rnd() * 0.08, 0.78 + rnd() * 0.12, 0.44 + rnd() * 0.12, 0.09 + rnd() * 0.05, 6 + Math.floor(rnd() * 3), pick(cfg.mid), rnd() * 6);
+        const drops = 3 + Math.floor(rnd() * 3);
+        for (let i = 0; i < drops; i++) {
+          addDrop(0.12 + i * (0.72 / drops) + rnd() * 0.07, 0.18 + rnd() * 0.22, 0.04 + rnd() * 0.04, 0.12 + rnd() * 0.14, pick(cfg.hi));
+        }
+        addArp(0.2 + rnd() * 0.15, 0.75 + rnd() * 0.12, 0.32 + rnd() * 0.1, 0.62 + rnd() * 0.08, 5, pick(cfg.mid));
+      } else if (mood === 'bright') {
+        addArp(0.07 + rnd() * 0.06, 0.44 + rnd() * 0.1, 0.66, 0.24 + rnd() * 0.1, 5 + Math.floor(rnd() * 2), pick(cfg.mid));
+        addArp(0.48 + rnd() * 0.06, 0.9, 0.58, 0.2 + rnd() * 0.12, 5, pick(cfg.mid));
+        addArc(0.14 + rnd() * 0.08, 0.84, 0.38 + rnd() * 0.1, 0.11 + rnd() * 0.06, 7, pick(cfg.mid), rnd() * 6);
+        const chirps = 3 + Math.floor(rnd() * 2);
+        for (let i = 0; i < chirps; i++) {
+          addDrop(0.16 + i * 0.2 + rnd() * 0.08, 0.26 + rnd() * 0.14, 0.05 + rnd() * 0.04, -(0.07 + rnd() * 0.08), pick(cfg.hi));
+        }
+      } else if (mood === 'wave') {
+        const ph = rnd() * 6;
+        addArc(0.06, 0.88 + rnd() * 0.06, 0.42 + rnd() * 0.08, 0.14 + rnd() * 0.05, 8, pick(cfg.mid), ph);
+        addArc(0.1 + rnd() * 0.06, 0.92, 0.56 + rnd() * 0.08, -(0.12 + rnd() * 0.05), 7, pick(cfg.mid), ph + 1.4);
+        addArp(0.15 + rnd() * 0.1, 0.55 + rnd() * 0.12, 0.62, 0.28, 5, pick(cfg.mid));
+        addDrop(0.24 + rnd() * 0.15, 0.22 + rnd() * 0.1, 0.07, 0.05, pick(cfg.hi));
+        addDrop(0.62 + rnd() * 0.18, 0.2 + rnd() * 0.12, 0.07, -0.05, pick(cfg.hi));
+        addPad(0.55 + rnd() * 0.08, 0.93, 0.72 + rnd() * 0.08, pick(cfg.bass));
+      } else if (mood === 'zen') {
+        addPad(0.38 + rnd() * 0.12, 0.92, 0.78 + rnd() * 0.06, pick(cfg.bass));
+        addArc(0.12 + rnd() * 0.08, 0.72 + rnd() * 0.16, 0.46 + rnd() * 0.1, 0.07 + rnd() * 0.04, 6, pick(cfg.mid), rnd() * 6);
+        const bells = 3 + Math.floor(rnd() * 2);
+        for (let i = 0; i < bells; i++) {
+          addDrop(0.14 + i * (0.72 / bells) + rnd() * 0.06, 0.18 + rnd() * 0.16, 0.06 + rnd() * 0.03, (rnd() - 0.5) * 0.04, pick(cfg.hi));
+        }
+        addArc(0.25 + rnd() * 0.12, 0.85, 0.58 + rnd() * 0.08, 0.06, 5, pick(cfg.mid), rnd() * 6);
+      } else {
+        addPad(0.06, 0.42, 0.8 + rnd() * 0.04, pick(cfg.bass));
+        addPad(0.48, 0.92, 0.76 + rnd() * 0.06, pick(cfg.bass));
+        addArp(0.08, 0.44, 0.68, 0.22, 6, pick(cfg.mid));
+        addArp(0.46, 0.86, 0.24, 0.64, 6, pick(cfg.mid));
+        addArc(0.16, 0.88, 0.42 + rnd() * 0.08, 0.16, 8, pick(cfg.mid), rnd() * 6);
+        for (let i = 0; i < 3; i++) {
+          addDrop(0.18 + i * 0.26 + rnd() * 0.06, 0.28 + rnd() * 0.14, 0.06, (i % 2 ? -0.1 : 0.1), pick(cfg.hi));
+        }
       }
-      return { bpm: 60 + (seed % 16), strokes: out };
+      return { bpm: outBpm, scale: sc, style: cfg.label, strokes: out.slice(0, 9) };
     }
     const mlAiBtn = $('ml-ai-gen'), mlAiInp = $('ml-ai-input'), mlAiMsg = $('ml-ai-msg');
     let mlAiBusy = false;
@@ -8475,42 +8594,49 @@
       if (mlAiBusy) return;
       const theme = String(themeText != null ? themeText : (mlAiInp ? mlAiInp.value : '')).trim() || 'Mưa đêm yên bình';
       if (mlAiInp) mlAiInp.value = theme;
+      mlAiNonce += 1;
+      const nonce = mlAiNonce;
+      const mood = detectMelodyMood(theme, nonce);
+      const hintMap = { rain: 'mưa đêm trầm lắng', bright: 'tươi sáng nhảy bậc', wave: 'lượn sóng đối âm', zen: 'thiền tĩnh tối giản', energy: 'nhịp bậc thang sôi động' };
+      const styleHint = hintMap[mood] || 'biến tấu mới';
+      const reqTheme = (theme + ' (biến tấu #' + nonce + ', ' + styleHint + ')').slice(0, 96);
       mlAiBusy = true;
       if (mlAiBtn) mlAiBtn.disabled = true;
-      if (mlAiMsg) { mlAiMsg.textContent = 'AI đang sáng tác giai điệu ngũ cung...'; mlAiMsg.classList.remove('hidden'); }
-      const applyMel = (mel) => {
+      if (mlAiMsg) { mlAiMsg.textContent = 'AI đang sáng tác giai điệu (' + styleHint + ')...'; mlAiMsg.classList.remove('hidden'); }
+      const applyMel = (mel, srcLabel) => {
         pushUndo();
-        strokes = [];
-        const raw = (mel && Array.isArray(mel.strokes)) ? mel.strokes : localMelody(theme).strokes;
-        raw.slice(0, 10).forEach((st) => {
-          const ci = Math.max(0, Math.min(INST.length - 1, Number(st.colorIdx ?? st.ci) || 0));
-          const pts = (Array.isArray(st.pts) ? st.pts : []).filter((p) => Array.isArray(p) && p.length >= 2).map((p) => [Math.max(0.04, Math.min(0.96, Number(p[0]) || 0.1)), Math.max(0.12, Math.min(0.88, Number(p[1]) || 0.5))]);
-          if (pts.length >= 2) strokes.push({ ci, pts });
-        });
-        if (!strokes.length) strokes = localMelody(theme).strokes;
-        bpm = Math.max(56, Math.min(76, Number(mel && mel.bpm) || 64));
-        scaleKey = 'penta';
-        const scSel = $('ml-scale'); if (scSel) scSel.value = 'penta';
+        let chosen = mel;
+        let norm = chosen && Array.isArray(chosen.strokes) ? normalizeMelodyStrokes(chosen.strokes) : [];
+        if (!isDiverseMelody(norm, mlPrevSig)) {
+          chosen = composeMelody(theme, nonce);
+          norm = normalizeMelodyStrokes(chosen.strokes);
+          srcLabel = chosen.style;
+        }
+        strokes = norm;
+        mlPrevSig = strokeSignature(strokes);
+        const rawScale = String(chosen && chosen.scale || '').toLowerCase();
+        scaleKey = SCALES[rawScale] ? rawScale : 'penta';
+        const scSel = $('ml-scale'); if (scSel) scSel.value = scaleKey;
+        bpm = Math.max(54, Math.min(116, Math.round(Number(chosen && chosen.bpm) || 72)));
         const spSlider = $('ml-speed'), spN = $('ml-speed-n');
-        if (spSlider) spSlider.value = String(Math.round((bpm / 90) * 100));
+        if (spSlider) spSlider.value = String(Math.max(50, Math.min(150, Math.round((bpm / 90) * 100))));
         if (spN) spN.textContent = (bpm / 90).toFixed(1) + 'x';
         draw();
         pause();
         play();
-        if (mlAiMsg) mlAiMsg.textContent = 'Đã vẽ giai điệu "' + theme + '" (' + bpm + ' BPM). Bạn có thể vẽ thêm nét nhạc của riêng mình!';
-        const aiBox = $('ml-ai-box'); if (aiBox) aiBox.classList.add('hidden');
+        if (mlAiMsg) mlAiMsg.textContent = 'Đã phối "' + theme + '" · ' + (srcLabel || styleHint) + ' (' + bpm + ' BPM). Bấm lại để tạo biến tấu mới!';
       };
       const acM = typeof AbortController === 'function' ? new AbortController() : null;
-      const tmM = acM ? setTimeout(() => acM.abort(), 14000) : null;
+      const tmM = acM ? setTimeout(() => acM.abort(), 26000) : null;
       const audM = (() => { try { return localStorage.getItem('mindart_audience') || 'general'; } catch (_) { return 'general'; } })();
       fetch('https://thikhoahockithuat.meowvn.workers.dev', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ task: 'ai_melody', theme, audience: audM, lang: (window.__lang && window.__lang() === 'en') ? 'en' : 'vi' }),
+        body: JSON.stringify({ task: 'ai_melody', theme: reqTheme, audience: audM, lang: (window.__lang && window.__lang() === 'en') ? 'en' : 'vi' }),
         signal: acM ? acM.signal : undefined
       }).then((r) => r.json().catch(() => ({}))).then((j) => {
-        if (j && j.melody && Array.isArray(j.melody.strokes)) applyMel(j.melody);
-        else applyMel(localMelody(theme));
-      }).catch(() => applyMel(localMelody(theme))).finally(() => {
+        if (j && j.melody && Array.isArray(j.melody.strokes) && isDiverseMelody(j.melody.strokes, mlPrevSig)) applyMel(j.melody, styleHint);
+        else { const fb = composeMelody(theme, nonce); applyMel(fb, fb.style); }
+      }).catch(() => { const fb = composeMelody(theme, nonce); applyMel(fb, fb.style); }).finally(() => {
         if (tmM) clearTimeout(tmM);
         mlAiBusy = false;
         if (mlAiBtn) mlAiBtn.disabled = false;
