@@ -8224,12 +8224,6 @@
         <button type="button" id="ml-toggle-ai" class="min-h-[36px] ml-auto px-3 py-1.5 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#303134] text-[#202124] dark:text-[#e8eaed] text-xs font-medium hover:border-[#1a73e8] whitespace-nowrap">♪ AI Phổ Nhạc</button>
       </div>
       <div id="ml-ai-box" class="shrink-0 hidden mt-2.5 p-2.5 rounded-md bg-[#f8f9fa] dark:bg-[#303134] border border-[#dadce0] dark:border-[#3c4043] text-xs">
-        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 mb-2 overflow-x-auto pb-1">
-          <button type="button" data-mltheme="Mưa đêm yên bình" class="min-h-[36px] shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#292a2d] text-[11px]">Mưa đêm yên bình</button>
-          <button type="button" data-mltheme="Nắng sớm rừng thông" class="min-h-[36px] shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#292a2d] text-[11px]">Nắng sớm rừng thông</button>
-          <button type="button" data-mltheme="Sóng biển vỗ về" class="min-h-[36px] shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#292a2d] text-[11px]">Sóng biển vỗ về</button>
-          <button type="button" data-mltheme="Tĩnh tâm sâu" class="min-h-[36px] shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md border border-[#dadce0] dark:border-[#3c4043] bg-white dark:bg-[#292a2d] text-[11px]">Tĩnh tâm sâu</button>
-        </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
           <input id="ml-ai-input" type="text" maxlength="80" placeholder="Nhập cảm xúc (vd: mưa đêm)..." class="min-w-0 w-full sm:w-auto sm:flex-1 px-2.5 py-2 rounded-md border border-[#80868b] bg-white dark:bg-[#202124] text-xs text-[#202124] dark:text-[#e8eaed]">
           <button type="button" id="ml-ai-gen" class="min-h-[36px] px-3 py-1.5 rounded-md bg-[#1a73e8] text-white dark:bg-[#8ab4f8] dark:text-[#202124] text-xs font-semibold whitespace-nowrap">AI Vẽ Giai Điệu</button>
@@ -8603,7 +8597,7 @@
       const reqTheme = (theme + ' (biến tấu #' + nonce + ', ' + styleHint + ')').slice(0, 96);
       mlAiBusy = true;
       if (mlAiBtn) mlAiBtn.disabled = true;
-      if (mlAiMsg) { mlAiMsg.textContent = 'AI đang sáng tác giai điệu (' + styleHint + ')...'; mlAiMsg.classList.remove('hidden'); }
+      if (mlAiMsg) { mlAiMsg.textContent = 'AI đang sáng tác giai điệu...'; mlAiMsg.classList.remove('hidden'); }
       const applyMel = (mel, srcLabel) => {
         pushUndo();
         let chosen = mel;
@@ -8625,7 +8619,7 @@
         draw();
         pause();
         play();
-        if (mlAiMsg) mlAiMsg.textContent = 'Đã phối "' + theme + '" · ' + (srcLabel || styleHint) + ' (' + bpm + ' BPM). Bấm lại để tạo biến tấu mới!';
+        if (mlAiMsg) mlAiMsg.textContent = 'Đã tạo giai điệu "' + theme + '" (' + bpm + ' BPM).';
       };
       const acM = typeof AbortController === 'function' ? new AbortController() : null;
       const tmM = acM ? setTimeout(() => acM.abort(), 26000) : null;
@@ -8646,7 +8640,6 @@
     const mlTogAi = $('ml-toggle-ai');
     if (mlTogAi) mlTogAi.addEventListener('click', () => { const b = $('ml-ai-box'); if (b) b.classList.toggle('hidden'); });
     if (mlAiBtn) mlAiBtn.addEventListener('click', () => runAiMelody());
-    sec.querySelectorAll('[data-mltheme]').forEach((b) => b.addEventListener('click', () => runAiMelody(b.getAttribute('data-mltheme'))));
     cv.addEventListener('pointercancel', end);
 
     function setTool(t) {
