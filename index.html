@@ -14666,7 +14666,7 @@
 
   var CURATED_RAW = [
     {
-      imgSrc: 'assets/gallery/hai-thieu-nu-va-em-be.jpg',
+      imgSrc: './assets/gallery/hai-thieu-nu-va-em-be.jpg?v=147',
       tVi: 'Hai thiếu nữ và em bé',
       tEn: 'Two Young Women and a Child',
       artist: 'Tô Ngọc Vân',
@@ -14677,7 +14677,7 @@
       dEn: 'Classic 1944 oil painting by Vietnamese master To Ngoc Van, capturing a serene domestic moment bathed in gentle Indochinese light.'
     },
     {
-      imgSrc: 'assets/gallery/gia-dinh-le-van-de.jpg',
+      imgSrc: './assets/gallery/gia-dinh-le-van-de.jpg?v=147',
       tVi: 'Gia đình (Trong gia đình)',
       tEn: 'The Family',
       artist: 'Lê Văn Đệ',
@@ -14688,7 +14688,7 @@
       dEn: 'Delicate 1933 silk painting by Le Van De, evoking warmth, tenderness, and quiet harmony within a traditional family setting.'
     },
     {
-      imgSrc: 'assets/gallery/cho-mien-nui.jpg',
+      imgSrc: './assets/gallery/cho-mien-nui.jpg?v=147',
       tVi: 'Chợ miền núi (Mountain Market)',
       tEn: 'Mountain Market',
       artist: 'Nguyễn Tường Lân',
@@ -14700,7 +14700,7 @@
       dEn: 'Vibrant highland market scene painted before 1946 by Nguyen Tuong Lan with expressive color and rhythmic brushwork.'
     },
     {
-      imgSrc: 'assets/gallery/thieu-nu-ben-hoa-hue.jpg',
+      imgSrc: './assets/gallery/thieu-nu-ben-hoa-hue.jpg?v=147',
       tVi: 'Thiếu nữ bên hoa huệ',
       tEn: 'Young Woman with Lily',
       artist: 'Tô Ngọc Vân',
@@ -14711,7 +14711,7 @@
       dEn: 'An iconic 1943 Vietnamese masterpiece by To Ngoc Van, radiating calm elegance through luminous ivory and soft green tones.'
     },
     {
-      imgSrc: 'assets/gallery/nhung-buoc-di-dau-tien.jpg',
+      imgSrc: './assets/gallery/nhung-buoc-di-dau-tien.jpg?v=147',
       tVi: 'Những bước đi đầu tiên (First Steps, after Millet)',
       tEn: 'First Steps, after Millet',
       artist: 'Vincent van Gogh',
@@ -14722,7 +14722,7 @@
       dEn: 'A tender 1890 painting by Vincent van Gogh after Millet, celebrating encouragement, warmth, and the joy of first steps.'
     },
     {
-      imgSrc: 'assets/gallery/nhung-nguoi-phu-nu-hai-o-liu.jpg',
+      imgSrc: './assets/gallery/nhung-nguoi-phu-nu-hai-o-liu.jpg?v=147',
       tVi: 'Những người phụ nữ hái ô liu (Women Picking Olives)',
       tEn: 'Women Picking Olives',
       artist: 'Vincent van Gogh',
@@ -14733,7 +14733,7 @@
       dEn: 'Swirling, meditative brushwork painted by Van Gogh at Saint-Remy in 1889, blending olive greens with warm Mediterranean light.'
     },
     {
-      imgSrc: 'assets/gallery/canh-dong-lua-mi-voi-cay-bach.jpg',
+      imgSrc: './assets/gallery/canh-dong-lua-mi-voi-cay-bach.jpg?v=147',
       tVi: 'Cánh đồng lúa mì với cây bách (Wheat Field with Cypresses)',
       tEn: 'Wheat Field with Cypresses',
       artist: 'Vincent van Gogh',
@@ -14744,7 +14744,7 @@
       dEn: 'Golden wheat and swirling Provencal clouds (1889), inviting the mind to breathe with the sweeping rhythm of nature.'
     },
     {
-      imgSrc: 'assets/gallery/chan-dung-tu-hoa-voi-mu-rom.jpg',
+      imgSrc: './assets/gallery/chan-dung-tu-hoa-voi-mu-rom.jpg?v=147',
       tVi: 'Chân dung tự họa với mũ rơm (Self-Portrait with a Straw Hat)',
       tEn: 'Self-Portrait with a Straw Hat',
       artist: 'Vincent van Gogh',
@@ -14923,13 +14923,21 @@
   }
 
   var curatedLoadPromise = null;
-  function loadImageUrl(u, withCors) {
+  function loadImageOnce(u, useCors) {
     return new Promise(function (resolve) {
       var im = new Image();
-      if (withCors && u.indexOf('http') === 0) im.crossOrigin = 'anonymous';
-      im.onload = function () { resolve(im); };
+      if (useCors) im.crossOrigin = 'anonymous';
+      im.onload = function () { resolve(im.naturalWidth > 0 ? im : null); };
       im.onerror = function () { resolve(null); };
       im.src = u;
+    });
+  }
+  function loadImageUrl(u) {
+    var isHttp = W.location && (W.location.protocol === 'http:' || W.location.protocol === 'https:');
+    return loadImageOnce(u, isHttp).then(function (im) {
+      if (im) return im;
+      var sep = u.indexOf('?') >= 0 ? '&' : '?';
+      return loadImageOnce(u + sep + '_r=' + Date.now(), false);
     });
   }
 
@@ -14938,25 +14946,43 @@
     for (var i = 0; i < curatedItems.length; i++) {
       var it = curatedItems[i];
       if (it && it.potCv && !curatedTexMap[it.id]) {
-        curatedTexMap[it.id] = createPotTexture(it.potCv, false, true);
+        var tx = createPotTexture(it.potCv, false, true);
+        if (tx) curatedTexMap[it.id] = tx;
       }
     }
+    hall.setAttribute('data-curated-tex', String(Object.keys(curatedTexMap).length));
   }
 
   function loadCuratedImagesAsync() {
+    var allReady = curatedItems.every(function (it) { return Boolean(it.rawImg && it.potCv); });
+    if (allReady) {
+      uploadCuratedTextures();
+      return Promise.resolve(curatedItems);
+    }
     if (curatedLoadPromise) return curatedLoadPromise;
     curatedLoadPromise = Promise.all(curatedItems.map(function (it) {
       if (it.rawImg && it.potCv) return Promise.resolve(it);
-      return loadImageUrl(it.imgSrc, false).then(function (im) {
+      return loadImageUrl(it.imgSrc).then(function (im) {
         if (!im) return null;
         it.rawImg = im;
         it.potCv = buildArchivalCardCanvas(im, 512, 1024);
         if (gl && !curatedTexMap[it.id]) {
-          curatedTexMap[it.id] = createPotTexture(it.potCv, false, true);
+          var tx = createPotTexture(it.potCv, false, true);
+          if (tx) curatedTexMap[it.id] = tx;
+          hall.setAttribute('data-curated-tex', String(Object.keys(curatedTexMap).length));
+          if (hallOpen && glOk && viewMode === 'gallery') renderHallFrame(performance.now());
         }
         return it;
       });
-    }));
+    })).then(function (res) {
+      var complete = curatedItems.every(function (it) { return Boolean(it.rawImg && it.potCv); });
+      if (!complete) curatedLoadPromise = null;
+      if (gl) {
+        uploadCuratedTextures();
+        if (hallOpen && glOk && viewMode === 'gallery') renderHallFrame(performance.now());
+      }
+      return res;
+    });
     return curatedLoadPromise;
   }
 
@@ -16774,6 +16800,10 @@
       } else {
         sl.item = wallItems[(sl.slotIndex + 4) % wallItems.length];
       }
+      if (i > 0 && slots[i - 1].item && sl.item && slots[i - 1].item.id === sl.item.id && wallItems.length > 1) {
+        var curWIdx = wallItems.indexOf(sl.item);
+        sl.item = wallItems[(curWIdx + 1) % wallItems.length];
+      }
     }
   }
 
@@ -16851,11 +16881,7 @@
     }).then(function (decoded) {
       userItems = decoded.filter(Boolean);
       allItems = userItems.concat(curatedItems);
-      if (userItems.length >= 8) {
-        wallItems = userItems.slice();
-      } else {
-        wallItems = userItems.concat(curatedItems.slice(0, 8 - userItems.length));
-      }
+      wallItems = userItems.concat(curatedItems);
       assignSlotsForOpeningView();
       clearLabelCache();
       rebuildPrintAndLabelBuffers();
@@ -16932,6 +16958,13 @@
         resizeHallCanvas();
         runOpeningIntro();
       }
+    });
+    loadCuratedImagesAsync().then(function () {
+      if (glOk) {
+        uploadCuratedTextures();
+        if (hallOpen && viewMode === 'gallery') renderHallFrame(performance.now());
+      }
+      refreshAllDomCrops();
     });
     refreshGalleryData();
   }
