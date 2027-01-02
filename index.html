@@ -3118,8 +3118,11 @@
     #lanterns-hall #ln-art-box {
       width: calc(360 * var(--w));
       aspect-ratio: 3 / 4.08;
-      background-color: #F7F3EB;
+      background-color: #18161E;
       background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+      cursor: zoom-in;
       box-shadow: 0 0 0 max(6px, calc(10 * var(--w))) var(--ln-mat), 0 calc(2 * var(--w)) calc(14 * var(--w)) calc(10 * var(--w)) rgba(0, 0, 0, 0.24);
       transition: box-shadow 0.25s ease, opacity 0.15s ease, background-color 0.25s ease;
     }
@@ -3571,10 +3574,229 @@
       font-weight: 500;
     }
     #lanterns-hall #ln-list-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 24px 18px;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      #lanterns-hall #ln-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 20px;
+      }
+    }
+    @media (min-width: 1024px) {
+      #lanterns-hall #ln-list-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px 22px;
+      }
+    }
+    #lanterns-hall #ln-list-grid .ln-card {
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    #lanterns-hall .ln-card-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18161E;
+      border: 1px solid var(--ln-ink-15);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+      margin-bottom: 10px;
+    }
+    #lanterns-hall .ln-card.is-user-card .ln-card-frame {
+      border-color: rgba(243, 181, 98, 0.72);
+      box-shadow: 0 10px 24px rgba(243, 181, 98, 0.16);
+    }
+    #lanterns-hall .ln-card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    #lanterns-hall .ln-card:hover .ln-card-photo {
+      transform: scale(1.04);
+    }
+    #lanterns-hall .ln-card-source {
+      font-family: var(--ln-mono);
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: var(--ln-ink-60);
+      margin-top: 3px;
+    }
+    #ln-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 14, 22, 0.76);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      #ln-lightbox {
+        background: rgba(18, 16, 24, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+    #ln-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #ln-lightbox .ln-lb-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(94vw, 1040px);
+      max-height: 92vh;
+      width: 100%;
+      padding: 18px 20px 16px;
+      border-radius: 20px;
+      background: rgba(28, 25, 36, 0.72);
+      border: 1px solid rgba(242, 236, 226, 0.18);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    #ln-lightbox .ln-lb-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 180px;
+    }
+    #ln-lb-img {
+      display: block;
+      max-width: min(86vw, 920px);
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #141219;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    #ln-lb-img.is-lowres {
+      max-width: min(86vw, 540px) !important;
+      max-height: 54vh !important;
+    }
+    #ln-lightbox .ln-lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 236, 226, 0.28);
+      background: rgba(20, 18, 26, 0.78);
+      color: var(--ln-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 3;
+    }
+    #ln-lightbox .ln-lb-nav:hover {
+      background: rgba(245, 239, 226, 0.18);
+      border-color: rgba(245, 239, 226, 0.55);
+    }
+    #ln-lb-prev { left: 6px; }
+    #ln-lb-next { right: 6px; }
+    #ln-lb-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 236, 226, 0.25);
+      background: rgba(20, 18, 26, 0.78);
+      color: var(--ln-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 4;
+    }
+    #ln-lb-close:hover {
+      background: rgba(245, 239, 226, 0.18);
+    }
+    #ln-lightbox .ln-lb-info {
+      width: 100%;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
-      column-gap: max(24px, calc(56 * var(--w)));
-      row-gap: max(32px, calc(46 * var(--w)));
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    #ln-lightbox .ln-lb-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 239, 226, 0.28);
+      font-family: var(--ln-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ln-chip-on);
+      margin-bottom: 4px;
+    }
+    #ln-lb-title {
+      margin: 0;
+      font-family: var(--ln-serif);
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 600;
+      color: var(--ln-ink);
+      line-height: 1.25;
+    }
+    #ln-lb-artist {
+      font-family: var(--ln-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ln-ink-60);
+      margin-top: 2px;
+    }
+    #ln-lb-source {
+      font-family: var(--ln-mono);
+      font-size: 11px;
+      color: var(--ln-ink-60);
+      margin-top: 4px;
+    }
+    #ln-lb-detail {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--ln-chip-on);
+      background: var(--ln-chip-on);
+      color: var(--ln-chip-ink);
+      font-family: var(--ln-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #ln-lb-detail:hover {
+      opacity: 0.92;
     }
 
     #ln-drawer-mask {
@@ -3939,14 +4161,6 @@
       }
       #ln-list {
         padding: 76px 18px 60px;
-      }
-      #lanterns-hall #ln-list-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 16px;
-      }
-      #lanterns-hall #ln-list-grid .ln-card {
-        width: 100%;
       }
       #ln-drawer {
         width: min(88vw, 380px);
@@ -5112,12 +5326,33 @@
         <h3 id="ln-list-title">PHÒNG TRANH — TẤT CẢ TÁC PHẨM</h3>
         <div class="ln-list-filters" id="ln-list-filters">
           <button type="button" class="ln-filter-pill is-on" data-ln-filter="all" id="ln-flt-all">Tất cả</button>
+          <button type="button" class="ln-filter-pill" data-ln-filter="vietnam" id="ln-flt-vn">Việt Nam</button>
+          <button type="button" class="ln-filter-pill" data-ln-filter="international" id="ln-flt-intl">Quốc tế</button>
           <button type="button" class="ln-filter-pill" data-ln-filter="mine" id="ln-flt-mine">Tranh của tôi</button>
-          <button type="button" class="ln-filter-pill" data-ln-filter="curated" id="ln-flt-curated">Bộ sưu tập mẫu</button>
           <button type="button" class="ln-filter-pill" data-ln-filter="saved" id="ln-flt-saved">Đã đánh dấu</button>
         </div>
       </div>
       <div id="ln-list-grid"></div>
+    </div>
+
+    <div id="ln-lightbox" role="dialog" aria-modal="true" aria-label="Xem tranh phóng to">
+      <div class="ln-lb-stage">
+        <button type="button" id="ln-lb-close" aria-label="Đóng">×</button>
+        <div class="ln-lb-img-wrap">
+          <button type="button" class="ln-lb-nav" id="ln-lb-prev" aria-label="Tranh trước">‹</button>
+          <img id="ln-lb-img" alt="">
+          <button type="button" class="ln-lb-nav" id="ln-lb-next" aria-label="Tranh sau">›</button>
+        </div>
+        <div class="ln-lb-info">
+          <div style="min-width:0;flex:1">
+            <span class="ln-lb-badge" id="ln-lb-badge"></span>
+            <h4 id="ln-lb-title"></h4>
+            <div id="ln-lb-artist"></div>
+            <div id="ln-lb-source"></div>
+          </div>
+          <button type="button" id="ln-lb-detail">Chi tiết &amp; Đóng khung</button>
+        </div>
+      </div>
     </div>
 
     <div id="ln-drawer-mask"></div>
@@ -14407,7 +14642,6 @@
   sync();
 })();
 </script>
-<script src="lanterns_sheet_data.js" defer></script>
 <script>
 (function () {
   var D = document, R = D.documentElement, W = window;
@@ -14423,74 +14657,102 @@
   var listEl = D.getElementById('ln-list');
   var drawerEl = D.getElementById('ln-drawer');
   var drawerMask = D.getElementById('ln-drawer-mask');
+  var lbEl = D.getElementById('ln-lightbox');
   if (!hall || !glCv) return;
   if (hall.classList.contains('is-closed')) hall.inert = true;
 
   var PROTO = 'https:' + '\x2f\x2f';
-  var SHEET_URLS = [
-    'lanterns-sheet.jpg',
-    PROTO + 'images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png&w=1744&q=85',
-    PROTO + 'd8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png'
-  ];
   var CHAT_API = PROTO + 'thikhoahockithuat.meowvn.workers.dev';
-  var SHEET_W = 1744, SHEET_H = 2336;
-  var COLS = [[0, 576], [588, 1159], [1169, 1743]];
-  var ROWS = [[0, 767], [778, 1536], [1546, 2335]];
 
   var CURATED_RAW = [
     {
-      tEn: 'Lantern Ghost', tVi: 'Đốm Đèn Đêm Sương',
-      artist: 'Edmund Greyle', year: '2024', price: 60,
-      dEn: 'A little sheet ghost in a lace collar carrying a lantern, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Một bóng nhỏ khoác cổ ren trắng nâng chiếc lồng đèn ấm áp giữa vườn hoa đêm tĩnh lặng, gợi cảm giác dẫn lối dịu dàng qua những khoảnh khắc mịt mờ.'
+      imgSrc: 'assets/gallery/hai-thieu-nu-va-em-be.jpg',
+      tVi: 'Hai thiếu nữ và em bé',
+      tEn: 'Two Young Women and a Child',
+      artist: 'Tô Ngọc Vân',
+      year: '1944',
+      group: 'vietnam',
+      source: 'Wikimedia Commons (Public Domain)',
+      dVi: 'Kiệt tác sơn dầu kinh điển của danh họa Tô Ngọc Vân (1944), khắc họa khoảnh khắc sum vầy êm đềm và ánh sáng dịu dàng đặc trưng của mỹ thuật Đông Dương.',
+      dEn: 'Classic 1944 oil painting by Vietnamese master To Ngoc Van, capturing a serene domestic moment bathed in gentle Indochinese light.'
     },
     {
-      tEn: 'Lady in Lilac', tVi: 'Quý Cô Sắc Tử Đinh Hương',
-      artist: 'Agatha Thorne', year: '2024', price: 65,
-      dEn: 'A gentle ghost lady in a high-necked Victorian gown, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Dáng hình thanh thoát trong chiếc đầm cổ cao sắc tử đinh hương dưới ánh nến vàng dịu, mang vẻ đẹp trầm tĩnh và sự chấp nhận dịu dàng với nội tâm.'
+      imgSrc: 'assets/gallery/gia-dinh-le-van-de.jpg',
+      tVi: 'Gia đình (Trong gia đình)',
+      tEn: 'The Family',
+      artist: 'Lê Văn Đệ',
+      year: '1933',
+      group: 'vietnam',
+      source: 'Wikimedia Commons (Public Domain)',
+      dVi: 'Tác phẩm lụa mềm mại của danh họa Lê Văn Đệ (1933), gợi cảm giác ấm áp, gắn kết và sự chở che trong không gian gia đình truyền thống.',
+      dEn: 'Delicate 1933 silk painting by Le Van De, evoking warmth, tenderness, and quiet harmony within a traditional family setting.'
     },
     {
-      tEn: 'The Swing', tVi: 'Chiếc Xích Đu Giữa Vườn Hồng',
-      artist: 'Percy Wick', year: '2023', price: 55,
-      dEn: 'A sheet ghost on a garden swing among the roses, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Khoảnh khắc đung đưa thư thái trên chiếc xích đu giữa khóm hồng dưới ánh trăng tròn, như một nhịp nghỉ ngơi nhẹ bẫng tách khỏi âu lo thường nhật.'
+      imgSrc: 'assets/gallery/cho-mien-nui.jpg',
+      tVi: 'Chợ miền núi (Mountain Market)',
+      tEn: 'Mountain Market',
+      artist: 'Nguyễn Tường Lân',
+      year: 'trước năm 1946',
+      group: 'vietnam',
+      lowRes: true,
+      source: 'Wikimedia Commons (Public Domain)',
+      dVi: 'Sắc màu phóng khoáng và nhịp điệu sinh động của phiên chợ vùng cao qua bút pháp biểu cảm của danh họa Nguyễn Tường Lân (trước năm 1946).',
+      dEn: 'Vibrant highland market scene painted before 1946 by Nguyen Tuong Lan with expressive color and rhythmic brushwork.'
     },
     {
-      tEn: 'Mirror Guest', tVi: 'Vị Khách Trong Gương Cổ',
-      artist: 'Hester Vane', year: '2024', price: 60,
-      dEn: 'A shy ghost peeking out of a gilded oval mirror, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Một ánh nhìn rụt rè khẽ ló qua khung gương bầu dục mạ vàng ấm ánh nến — ẩn dụ nhẹ nhàng cho cuộc trò chuyện thấu cảm với chính mình.'
+      imgSrc: 'assets/gallery/thieu-nu-ben-hoa-hue.jpg',
+      tVi: 'Thiếu nữ bên hoa huệ',
+      tEn: 'Young Woman with Lily',
+      artist: 'Tô Ngọc Vân',
+      year: '1943',
+      group: 'vietnam',
+      source: 'Wikimedia Commons (Public Domain)',
+      dVi: 'Một trong những biểu tượng đẹp nhất của hội họa Việt Nam hiện đại (1943), mang vẻ trầm lắng thanh tao với bảng màu trắng kem và xanh ngọc dịu mắt.',
+      dEn: 'An iconic 1943 Vietnamese masterpiece by To Ngoc Van, radiating calm elegance through luminous ivory and soft green tones.'
     },
     {
-      tEn: 'Night Tea', tVi: 'Tách Trà Đêm Ánh Nến',
-      artist: 'Ottoline Marsh', year: '2023', price: 55,
-      dEn: 'A ghost taking tea by candlelight, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Buổi thưởng trà tĩnh tại bên ngọn nến ấm giữa căn phòng sách yên ắng, nhắc ta chậm lại một nhịp và ủ ấm tâm trí sau ngày dài.'
+      imgSrc: 'assets/gallery/nhung-buoc-di-dau-tien.jpg',
+      tVi: 'Những bước đi đầu tiên (First Steps, after Millet)',
+      tEn: 'First Steps, after Millet',
+      artist: 'Vincent van Gogh',
+      year: '1890',
+      group: 'international',
+      source: 'The Met Museum Open Access / Wikimedia Commons (Public Domain)',
+      dVi: 'Bức họa đầy yêu thương của Vincent van Gogh (1890) vẽ lại từ Millet, tôn vinh niềm tin dịu dàng và sự nâng đỡ trong từng bước đi đầu đời.',
+      dEn: 'A tender 1890 painting by Vincent van Gogh after Millet, celebrating encouragement, warmth, and the joy of first steps.'
     },
     {
-      tEn: 'The Stairs', tVi: 'Bậc Thang Ánh Nến',
-      artist: 'Silas Gloam', year: '2024', price: 60,
-      dEn: 'Lantern-lit stairs with a tiny ghost at the top, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Những bậc cầu thang gỗ thắp nến ấm dẫn lên khung cửa trăng xanh, nơi mỗi bước nhỏ chậm rãi đều đưa ta tới khoảng thở thoáng đãng hơn.'
+      imgSrc: 'assets/gallery/nhung-nguoi-phu-nu-hai-o-liu.jpg',
+      tVi: 'Những người phụ nữ hái ô liu (Women Picking Olives)',
+      tEn: 'Women Picking Olives',
+      artist: 'Vincent van Gogh',
+      year: '1889',
+      group: 'international',
+      source: 'The Met Museum Open Access / Wikimedia Commons (Public Domain)',
+      dVi: 'Nét cọ uốn lượn giàu năng lượng chữa lành của Van Gogh tại Saint-Rémy (1889), hòa quyện sắc xanh ô liu và ánh nắng Địa Trung Hải.',
+      dEn: 'Swirling, meditative brushwork painted by Van Gogh at Saint-Remy in 1889, blending olive greens with warm Mediterranean light.'
     },
     {
-      tEn: 'Moon Visitor', tVi: 'Khách Viếng Bên Trăng',
-      artist: 'Beatrix Hollow', year: '2022', price: 55,
-      dEn: 'A ghost visitor resting by a moonlit window, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Phút nghỉ chân bình yên bên khung cửa sổ ngập ánh trăng đêm, nơi mọi suy nghĩ ngổn ngang được lắng xuống trong khoảng lặng dịu êm.'
+      imgSrc: 'assets/gallery/canh-dong-lua-mi-voi-cay-bach.jpg',
+      tVi: 'Cánh đồng lúa mì với cây bách (Wheat Field with Cypresses)',
+      tEn: 'Wheat Field with Cypresses',
+      artist: 'Vincent van Gogh',
+      year: '1889',
+      group: 'international',
+      source: 'The Met Museum Open Access / Wikimedia Commons (Public Domain)',
+      dVi: 'Bầu trời cuộn mây và sóng lúa mì vàng óng (1889) — một trong những kiệt tác thiên nhiên giúp tâm trí thả lỏng theo nhịp gió Provence.',
+      dEn: 'Golden wheat and swirling Provencal clouds (1889), inviting the mind to breathe with the sweeping rhythm of nature.'
     },
     {
-      tEn: 'Candle Hour', tVi: 'Giờ Thắp Nến Hành Lang',
-      artist: 'Ambrose Pell', year: '2024', price: 60,
-      dEn: 'A candle-lit hallway and a small ghost holding a candle, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Hành lang vòm ấm ánh nến với một ngọn lửa nhỏ kiên nhẫn bước tới — biểu tượng cho hy vọng nhỏ bé nhưng đủ soi sáng từng bước chân.'
-    },
-    {
-      tEn: 'Last Waltz', tVi: 'Điệu Waltz Dưới Ánh Đèn Chùm',
-      artist: 'Clementine Ash', year: '2023', price: 65,
-      dEn: 'Two ghosts waltzing beneath a chandelier, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.',
-      dVi: 'Điệu xoay nhẹ nhàng dưới chùm đèn pha lê ấm rực, tôn vinh sự kết nối, sẻ chia và cảm giác được đồng hành trong không gian an toàn.'
+      imgSrc: 'assets/gallery/chan-dung-tu-hoa-voi-mu-rom.jpg',
+      tVi: 'Chân dung tự họa với mũ rơm (Self-Portrait with a Straw Hat)',
+      tEn: 'Self-Portrait with a Straw Hat',
+      artist: 'Vincent van Gogh',
+      year: '1887',
+      group: 'international',
+      source: 'The Met Museum Open Access / Wikimedia Commons (Public Domain)',
+      dVi: 'Bức chân dung tự họa thời kỳ Paris (1887) với những nét chấm màu rực rỡ, thể hiện tinh thần quan sát nội tâm trung thực và đầy sức sống.',
+      dEn: 'A luminous 1887 Paris self-portrait built from lively color strokes, reflecting honest self-observation and inner vitality.'
     }
   ];
 
@@ -14561,34 +14823,25 @@
   var bagList = readJson(BAG_KEY, []);
   if (!Array.isArray(bagList)) bagList = [];
 
-  var sheetUrl = SHEET_URLS[0];
-  var sheetImg = null;
-  var sheetLoaded = false;
-
   var curatedItems = CURATED_RAW.map(function (raw, idx) {
-    var col = idx % 3, row = Math.floor(idx / 3);
-    var cx = COLS[col][0] + 6;
-    var cy = ROWS[row][0] + 6;
-    var cw = COLS[col][1] - COLS[col][0] - 12;
-    var ch = ROWS[row][1] - ROWS[row][0] - 12;
     return {
       id: 'c_' + idx,
       cIdx: idx,
       isUser: false,
+      imgSrc: raw.imgSrc,
       tEn: raw.tEn,
       tVi: raw.tVi,
       artist: raw.artist,
       year: raw.year,
-      price: raw.price,
+      group: raw.group,
+      lowRes: Boolean(raw.lowRes),
+      source: raw.source,
       dEn: raw.dEn,
       dVi: raw.dVi,
-      crop: { x: cx, y: cy, w: cw, h: ch },
-      uv: {
-        u0: cx / SHEET_W,
-        v0: cy / SHEET_H,
-        u1: (cx + cw) / SHEET_W,
-        v1: (cy + ch) / SHEET_H
-      }
+      rawImg: null,
+      potCv: null,
+      domCv: null,
+      uv: { u0: 0, v0: 0, u1: 1, v1: 1 }
     };
   });
 
@@ -14609,7 +14862,16 @@
   function itemYearMeta(it) {
     if (!it) return '';
     if (it.isUser) return it.dateShort + ' · ' + modeLabel(it.mode).toUpperCase();
-    return it.year + ' · ' + L('BẢN IN NGHỆ THUẬT', 'PRINT');
+    return it.year + ' · PUBLIC DOMAIN';
+  }
+  function itemGroupLabel(it) {
+    if (!it) return '';
+    if (it.isUser) return L('Tranh của tôi', 'My Drawing');
+    return it.group === 'vietnam' ? L('Việt Nam', 'Vietnam') : L('Quốc tế', 'International');
+  }
+  function itemSrcUrl(it) {
+    if (!it) return '';
+    return it.isUser ? (it.cardUrl || '') : (it.imgSrc || '');
   }
   function itemDesc(it) {
     if (!it) return '';
@@ -14638,20 +14900,12 @@
 
   function applyDomCrop(el, it) {
     if (!el || !it) return;
-    if (it.isUser && it.cardUrl) {
-      el.style.backgroundImage = 'url("' + it.cardUrl + '")';
-      el.style.backgroundSize = 'cover';
-      el.style.backgroundPosition = 'center center';
-      return;
-    }
-    var c = it.crop || curatedItems[0].crop;
-    var w = el.clientWidth || 180;
-    var h = el.clientHeight || Math.round(w * 4 / 3);
-    var sx = w / c.w;
-    var sy = h / c.h;
-    el.style.backgroundImage = 'url("' + sheetUrl + '")';
-    el.style.backgroundSize = (SHEET_W * sx).toFixed(2) + 'px ' + (SHEET_H * sy).toFixed(2) + 'px';
-    el.style.backgroundPosition = (-c.x * sx).toFixed(2) + 'px ' + (-c.y * sy).toFixed(2) + 'px';
+    var src = itemSrcUrl(it);
+    if (!src) return;
+    el.style.backgroundImage = 'url("' + src + '")';
+    el.style.backgroundPosition = 'center center';
+    el.style.backgroundRepeat = 'no-repeat';
+    el.style.backgroundSize = el.id === 'ln-art-box' ? 'contain' : 'cover';
   }
 
   var activeDomCrops = [];
@@ -14668,36 +14922,7 @@
     });
   }
 
-  var sheetScriptPromise = null;
-  function ensureSheetDataScript() {
-    if (W.__LANTERNS_SHEET_DATA) return Promise.resolve(W.__LANTERNS_SHEET_DATA);
-    if (sheetScriptPromise) return sheetScriptPromise;
-    sheetScriptPromise = new Promise(function (resolve) {
-      var existing = D.querySelector('script[src*="lanterns_sheet_data.js"]');
-      var done = false;
-      function finish() {
-        if (done) return;
-        done = true;
-        resolve(W.__LANTERNS_SHEET_DATA || null);
-      }
-      if (existing) {
-        existing.addEventListener('load', finish, { once: true });
-        existing.addEventListener('error', finish, { once: true });
-        setTimeout(finish, 1800);
-        return;
-      }
-      var s = D.createElement('script');
-      s.src = 'lanterns_sheet_data.js';
-      s.async = true;
-      s.onload = finish;
-      s.onerror = finish;
-      setTimeout(finish, 1800);
-      D.head.appendChild(s);
-    });
-    return sheetScriptPromise;
-  }
-
-  var sheetLoadPromise = null;
+  var curatedLoadPromise = null;
   function loadImageUrl(u, withCors) {
     return new Promise(function (resolve) {
       var im = new Image();
@@ -14708,61 +14933,31 @@
     });
   }
 
-  function loadSheetImageAsync() {
-    if (sheetLoaded && sheetImg) return Promise.resolve(sheetImg);
-    if (sheetLoadPromise) return sheetLoadPromise;
-    sheetLoadPromise = ensureSheetDataScript().then(function (dataUri) {
-      if (dataUri) {
-        return loadImageUrl(dataUri, false).then(function (im) {
-          if (im) {
-            sheetUrl = dataUri;
-            sheetImg = im;
-            sheetLoaded = true;
-            return im;
-          }
-          return null;
-        });
+  function uploadCuratedTextures() {
+    if (!gl) return;
+    for (var i = 0; i < curatedItems.length; i++) {
+      var it = curatedItems[i];
+      if (it && it.potCv && !curatedTexMap[it.id]) {
+        curatedTexMap[it.id] = createPotTexture(it.potCv, false, true);
       }
-      return null;
-    }).then(function (im) {
-      if (im) return im;
-      var isHttp = W.location && (W.location.protocol === 'http:' || W.location.protocol === 'https:');
-      var urls = isHttp ? SHEET_URLS : SHEET_URLS.slice(1);
-      var idx = 0;
-      function tryNext() {
-        if (idx >= urls.length) return Promise.resolve(null);
-        var u = urls[idx++];
-        return loadImageUrl(u, true).then(function (loadedIm) {
-          if (!loadedIm) return tryNext();
-          sheetUrl = u;
-          sheetImg = loadedIm;
-          sheetLoaded = true;
-          if (gl && !uploadSheetTexture()) {
-            return ensureSheetDataScript().then(function (dataUri) {
-              if (!dataUri) return loadedIm;
-              return loadImageUrl(dataUri, false).then(function (dIm) {
-                if (dIm) {
-                  sheetUrl = dataUri;
-                  sheetImg = dIm;
-                  sheetLoaded = true;
-                  return dIm;
-                }
-                return loadedIm;
-              });
-            });
-          }
-          return loadedIm;
-        });
-      }
-      return tryNext();
-    });
-    return sheetLoadPromise;
+    }
   }
 
-  function loadSheetImage(done) {
-    loadSheetImageAsync().then(function (im) {
-      if (typeof done === 'function') done(im);
-    });
+  function loadCuratedImagesAsync() {
+    if (curatedLoadPromise) return curatedLoadPromise;
+    curatedLoadPromise = Promise.all(curatedItems.map(function (it) {
+      if (it.rawImg && it.potCv) return Promise.resolve(it);
+      return loadImageUrl(it.imgSrc, false).then(function (im) {
+        if (!im) return null;
+        it.rawImg = im;
+        it.potCv = buildArchivalCardCanvas(im, 512, 1024);
+        if (gl && !curatedTexMap[it.id]) {
+          curatedTexMap[it.id] = createPotTexture(it.potCv, false, true);
+        }
+        return it;
+      });
+    }));
+    return curatedLoadPromise;
   }
 
   function readUserPaintingsFromIDB() {
@@ -15255,6 +15450,7 @@
   var bufPrints = null, bufLabels = null;
   var texSheetGL = null;
   var userTexMap = {};
+  var curatedTexMap = {};
   var labelTexCache = {};
 
   function createPotTexture(canvas, repeatS, useMip) {
@@ -15288,27 +15484,17 @@
     var c = D.createElement('canvas');
     c.width = sz; c.height = sz;
     var x = c.getContext('2d');
-    x.fillStyle = '#25212C';
+    x.fillStyle = '#F6F1E7';
     x.fillRect(0, 0, sz, sz);
-    for (var r = 0; r < ROWS.length; r++) {
-      for (var cl = 0; cl < COLS.length; cl++) {
-        var rx = (COLS[cl][0] / SHEET_W) * sz;
-        var ry = (ROWS[r][0] / SHEET_H) * sz;
-        var rw = ((COLS[cl][1] - COLS[cl][0]) / SHEET_W) * sz;
-        var rh = ((ROWS[r][1] - ROWS[r][0]) / SHEET_H) * sz;
-        x.fillStyle = '#F6F1E7';
-        x.fillRect(rx, ry, rw, rh);
-        var g = x.createRadialGradient(rx + rw * 0.5, ry + rh * 0.44, 2, rx + rw * 0.5, ry + rh * 0.48, Math.max(rw, rh) * 0.55);
-        g.addColorStop(0, 'rgba(255, 224, 168, 0.55)');
-        g.addColorStop(0.55, 'rgba(236, 214, 182, 0.22)');
-        g.addColorStop(1, 'rgba(218, 198, 174, 0.08)');
-        x.fillStyle = g;
-        x.fillRect(rx, ry, rw, rh);
-        x.strokeStyle = 'rgba(184, 137, 62, 0.32)';
-        x.lineWidth = 2;
-        x.strokeRect(rx + 4, ry + 4, rw - 8, rh - 8);
-      }
-    }
+    var g = x.createRadialGradient(sz * 0.5, sz * 0.44, 8, sz * 0.5, sz * 0.48, sz * 0.55);
+    g.addColorStop(0, 'rgba(255, 224, 168, 0.48)');
+    g.addColorStop(0.55, 'rgba(236, 214, 182, 0.2)');
+    g.addColorStop(1, 'rgba(218, 198, 174, 0.06)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, sz, sz);
+    x.strokeStyle = 'rgba(184, 137, 62, 0.32)';
+    x.lineWidth = 4;
+    x.strokeRect(18, 18, sz - 36, sz - 36);
     return createPotTexture(c, false, true);
   }
 
@@ -15390,23 +15576,6 @@
     x.fillStyle = g;
     x.fillRect(0, 0, 256, 256);
     return createPotTexture(c, false, true);
-  }
-
-  function uploadSheetTexture() {
-    if (!gl || !sheetImg) return null;
-    try {
-      var c = D.createElement('canvas');
-      c.width = 2048; c.height = 2048;
-      var x = c.getContext('2d');
-      x.drawImage(sheetImg, 0, 0, 2048, 2048);
-      var nextTex = createPotTexture(c, false, true);
-      if (!nextTex) return null;
-      if (texSheetGL) gl.deleteTexture(texSheetGL);
-      texSheetGL = nextTex;
-      return texSheetGL;
-    } catch (_) {
-      return null;
-    }
   }
 
   function truncateCtxText(ctx, str, maxW) {
@@ -15528,12 +15697,7 @@
     var lx = -PW * 0.5 + 0.46, ly = PY - PH * 0.5 - 0.42;
     for (var i = 0; i < slots.length; i++) {
       var sl = slots[i];
-      var it = sl.item || curatedItems[0];
-      var u0 = 0, v0 = 0, u1 = 1, v1 = 1;
-      if (!it.isUser && it.uv) {
-        u0 = it.uv.u0; v0 = it.uv.v0; u1 = it.uv.u1; v1 = it.uv.v1;
-      }
-      pushQuadLocal(pArr, sl, 0, PY, 0.080, PW, PH, u0, v0, u1, v1);
+      pushQuadLocal(pArr, sl, 0, PY, 0.080, PW, PH, 0, 0, 1, 1);
       pushQuadLocal(lArr, sl, lx, ly, 0.024, lw, lh, 0, 0, 1, 1);
     }
     if (!bufPrints) bufPrints = gl.createBuffer();
@@ -15670,7 +15834,7 @@
     texGlow = makePictureGlowTex();
     texShadow = makeShadowTex();
     texSheetGL = makeFallbackCuratedSheetTex();
-    if (sheetImg) uploadSheetTexture();
+    uploadCuratedTextures();
     rebuildPrintAndLabelBuffers();
     return true;
   }
@@ -15833,7 +15997,7 @@
       gl.uniform4f(loc.uTint, 1, 1, 1, 1);
       for (var i = 0; i < slots.length; i++) {
         var itm = slots[i].item;
-        var pTex = itm && itm.isUser ? userTexMap[itm.id] : texSheetGL;
+        var pTex = itm ? (itm.isUser ? userTexMap[itm.id] : (curatedTexMap[itm.id] || texSheetGL)) : texSheetGL;
         if (pTex) {
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, pTex);
@@ -15923,8 +16087,8 @@
 
   function syncHallTexts() {
     D.getElementById('ln-exit-lbl').textContent = L('Quay lại', 'Back');
-    D.getElementById('ln-logo-btn').textContent = L('Phòng tranh · MindArt', 'MindArt · Lanterns');
-    D.getElementById('ln-nav-gal').textContent = L('Hành lang 3D', 'Index');
+    D.getElementById('ln-logo-btn').textContent = L('Phòng tranh · MindArt', 'Art Gallery · MindArt');
+    D.getElementById('ln-nav-gal').textContent = L('Hành lang 3D', '3D Hall');
     D.getElementById('ln-nav-list').textContent = L('Tất cả tranh', 'Collection');
     D.getElementById('ln-nav-mine').textContent = L('Tranh của tôi', 'My Drawings');
     D.getElementById('ln-nav-pin').textContent = L('Mã PIN', 'PIN Lock');
@@ -15933,9 +16097,9 @@
     D.getElementById('ln-lang-code').textContent = isEn() ? 'EN' : 'VI';
     D.getElementById('ln-tog-gal').textContent = L('PHÒNG 3D', 'GALLERY');
     D.getElementById('ln-tog-list').textContent = L('DANH SÁCH', 'LIST');
-    D.getElementById('ln-headline').textContent = L('PHÒNG TRANH', 'HAUNTED HALL');
+    D.getElementById('ln-headline').textContent = L('PHÒNG TRANH', 'ART GALLERY');
     D.getElementById('ln-enter-col-lbl').textContent = L('XEM TOÀN BỘ TRANH', 'ENTER THE COLLECTION');
-    pillEl.textContent = L('MỞ TÁC PHẨM', 'OPEN THE PRINT');
+    pillEl.textContent = L('MỞ TÁC PHẨM', 'OPEN ARTWORK');
     D.getElementById('ln-view-room-lbl').textContent = L('Xem trong phòng 3D', 'View in room');
     D.getElementById('ln-lbl-paper').textContent = L('CHẤT LIỆU GIẤY', 'PAPER');
     D.getElementById('ln-lbl-size').textContent = L('KÍCH THƯỚC XUẤT TRANH', 'SIZE');
@@ -15944,12 +16108,14 @@
     D.getElementById('ln-add-bag').textContent = L('LƯU VÀO BỘ SƯU TẬP', 'ADD TO COLLECTION');
     D.getElementById('ln-dl-lbl').textContent = L('Tải tranh đóng khung', 'Download Framed');
     D.getElementById('ln-ai-lbl').textContent = L('AI cảm nhận tranh', 'AI Reflection');
-    D.getElementById('ln-band-heading').textContent = L('KHÁM PHÁ TIẾP TRONG PHÒNG TRANH', 'GET THE COLLECTION');
-    D.getElementById('ln-list-title').textContent = L('PHÒNG TRANH — TẤT CẢ TÁC PHẨM', 'HAUNTED HALL — ALL PRINTS');
+    D.getElementById('ln-band-heading').textContent = L('KHÁM PHÁ TIẾP TRONG PHÒNG TRANH', 'EXPLORE THE COLLECTION');
+    D.getElementById('ln-list-title').textContent = L('PHÒNG TRANH — TẤT CẢ TÁC PHẨM', 'ART GALLERY — PUBLIC DOMAIN');
     D.getElementById('ln-flt-all').textContent = L('Tất cả', 'All');
+    var fVn = D.getElementById('ln-flt-vn'); if (fVn) fVn.textContent = L('Việt Nam', 'Vietnam');
+    var fIntl = D.getElementById('ln-flt-intl'); if (fIntl) fIntl.textContent = L('Quốc tế', 'International');
     D.getElementById('ln-flt-mine').textContent = L('Tranh của tôi', 'My Drawings');
-    D.getElementById('ln-flt-curated').textContent = L('Bộ sưu tập mẫu', 'Curated');
     D.getElementById('ln-flt-saved').textContent = L('Đã đánh dấu', 'Saved');
+    var lbDet = D.getElementById('ln-lb-detail'); if (lbDet) lbDet.textContent = L('Chi tiết & Đóng khung', 'Details & Frame');
     D.getElementById('ln-drawer-heading').textContent = L('BỘ SƯU TẬP CỦA BẠN', 'YOUR COLLECTION');
     D.getElementById('ln-sub-lbl').textContent = L('Tổng tác phẩm đã lưu', 'Saved artworks');
     D.getElementById('ln-checkout-lbl').textContent = L('TẢI BẢNG TRƯNG BÀY', 'EXPORT GALLERY SHEET');
@@ -16055,18 +16221,18 @@
     badge.classList.toggle('is-user', Boolean(it.isUser));
     badge.textContent = it.isUser
       ? L('TRANH CỦA BẠN · ' + modeLabel(it.mode).toUpperCase(), 'YOUR ARTWORK · ' + modeLabel(it.mode).toUpperCase())
-      : L('BỘ SƯU TẬP TRƯNG BÀY · LANTERNS', 'CURATED EXHIBITION · LANTERNS');
+      : L('PHẠM VI CÔNG CỘNG · PUBLIC DOMAIN', 'PUBLIC DOMAIN · ' + itemGroupLabel(it).toUpperCase());
 
     D.getElementById('ln-p-title').textContent = itemTitle(it);
-    D.getElementById('ln-p-artist').textContent = itemArtist(it);
+    D.getElementById('ln-p-artist').textContent = itemArtist(it) + (it.isUser ? '' : (' (' + it.year + ')'));
     D.getElementById('ln-p-desc').textContent = itemDesc(it);
 
     if (it.isUser) {
       D.getElementById('ln-p-price').textContent = L('Bản gốc trị liệu · ' + it.dateFull, 'Therapeutic Original · ' + it.dateFull);
       D.getElementById('ln-p-submeta').textContent = L('Lưu trữ cục bộ 100% trong trình duyệt của bạn · Sẵn sàng đóng khung & tải về máy.', 'Stored 100% locally in your browser · Ready for custom framing & download.');
     } else {
-      D.getElementById('ln-p-price').textContent = L('Tranh mẫu trưng bày · Năm ' + it.year, 'Archival Exhibition Print · ' + it.year);
-      D.getElementById('ln-p-submeta').textContent = L('Bản trưng bày gợi cảm hứng ấm áp cho Phòng tranh khi bạn chưa vẽ nhiều tác phẩm.', 'Warm candlelit exhibition piece complementing your personal MindArt gallery.');
+      D.getElementById('ln-p-price').textContent = itemGroupLabel(it) + ' · ' + it.year;
+      D.getElementById('ln-p-submeta').textContent = it.source;
     }
 
     var extraBtn = D.getElementById('ln-extra-act-btn');
@@ -16114,7 +16280,7 @@
     for (var ci = 0; ci < count; ci++) {
       var cIdx = (idx + ci) % allItems.length;
       var cit = allItems[cIdx];
-      var subLine = cit.isUser ? (modeLabel(cit.mode) + ' · ' + cit.dateShort) : (cit.year + ' · ' + L('Tranh mẫu', 'Curated'));
+      var subLine = cit.isUser ? (modeLabel(cit.mode) + ' · ' + cit.dateShort) : (cit.year + ' · Public Domain');
       cardsHtml += '<button type="button" class="ln-card' + (cit.isUser ? ' is-user-card' : '') + '" data-ln-card="' + cIdx + '">' +
         '<div class="ln-card-img" data-ln-cimg="' + cIdx + '"></div>' +
         '<div class="ln-card-title">' + escHtml(itemTitle(cit)) + '</div>' +
@@ -16198,19 +16364,67 @@
     });
   }
 
+  var lastFilteredList = [];
+  var lbItems = [];
+  var lbIdx = 0;
+
+  function renderLightboxItem() {
+    if (!lbEl || !lbItems.length) return;
+    var it = lbItems[lbIdx] || lbItems[0];
+    var img = D.getElementById('ln-lb-img');
+    var badge = D.getElementById('ln-lb-badge');
+    var title = D.getElementById('ln-lb-title');
+    var artist = D.getElementById('ln-lb-artist');
+    var source = D.getElementById('ln-lb-source');
+    var prevB = D.getElementById('ln-lb-prev');
+    var nextB = D.getElementById('ln-lb-next');
+    if (img) {
+      img.src = itemSrcUrl(it);
+      img.alt = itemTitle(it) + ' — ' + itemArtist(it) + (it.isUser ? '' : (' (' + it.year + ')'));
+      img.classList.toggle('is-lowres', Boolean(it.lowRes));
+    }
+    if (badge) badge.textContent = itemGroupLabel(it);
+    if (title) title.textContent = itemTitle(it);
+    if (artist) artist.textContent = it.isUser ? (itemArtist(it) + ' · ' + it.dateShort) : (itemArtist(it) + ' (' + it.year + ')');
+    if (source) source.textContent = it.isUser ? L('Tác phẩm lưu cục bộ trên thiết bị của bạn', 'Stored locally on your device') : it.source;
+    var multi = lbItems.length > 1;
+    if (prevB) prevB.style.display = multi ? '' : 'none';
+    if (nextB) nextB.style.display = multi ? '' : 'none';
+  }
+
+  function openLightbox(items, idx) {
+    if (!lbEl || !items || !items.length) return;
+    lbItems = items.slice();
+    lbIdx = Math.max(0, Math.min(lbItems.length - 1, idx || 0));
+    renderLightboxItem();
+    lbEl.classList.add('is-open');
+  }
+
+  function closeLightbox() {
+    if (lbEl) lbEl.classList.remove('is-open');
+  }
+
+  function stepLightbox(delta) {
+    if (!lbItems.length) return;
+    lbIdx = (lbIdx + delta + lbItems.length) % lbItems.length;
+    renderLightboxItem();
+  }
+
   function renderListView() {
     var grid = D.getElementById('ln-list-grid');
     var q = searchQuery.trim().toLowerCase();
     var filtered = allItems.filter(function (it) {
+      if (listFilter === 'vietnam' && (it.isUser || it.group !== 'vietnam')) return false;
+      if (listFilter === 'international' && (it.isUser || it.group !== 'international')) return false;
       if (listFilter === 'mine' && !it.isUser) return false;
-      if (listFilter === 'curated' && it.isUser) return false;
       if (listFilter === 'saved' && !favMap[it.id]) return false;
       if (q) {
-        var hay = (itemTitle(it) + ' ' + itemArtist(it) + ' ' + itemYearMeta(it) + ' ' + itemDesc(it)).toLowerCase();
+        var hay = (itemTitle(it) + ' ' + itemArtist(it) + ' ' + itemYearMeta(it) + ' ' + (it.source || '') + ' ' + itemDesc(it)).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
     });
+    lastFilteredList = filtered;
 
     var pills = hall.querySelectorAll('[data-ln-filter]');
     for (var pi = 0; pi < pills.length; pi++) {
@@ -16221,26 +16435,22 @@
       var emptyTxt = listFilter === 'mine'
         ? L('Bạn chưa có bức tranh tự vẽ nào. Hãy bấm "Vẽ tranh mới" để sáng tác và treo tranh lên hành lang 3D.', 'You have no saved drawings yet. Click "Draw New" to create your first piece for the 3D gallery.')
         : L('Không tìm thấy tác phẩm phù hợp với bộ lọc hiện tại.', 'No artworks match the current filter.');
-      grid.innerHTML = '<div style="padding:48px 0;color:var(--ln-ink-60);font-size:15px">' + escHtml(emptyTxt) + '</div>';
+      grid.innerHTML = '<div style="grid-column:1 / -1;padding:48px 0;color:var(--ln-ink-60);font-size:15px">' + escHtml(emptyTxt) + '</div>';
       return;
     }
 
-    grid.innerHTML = filtered.map(function (it) {
-      var idx = allItems.indexOf(it);
-      var meta = it.isUser ? (L('Tranh của bạn · ', 'Your art · ') + it.dateShort) : (it.year + ' · ' + L('Tranh mẫu', 'Curated'));
-      return '<button type="button" class="ln-card' + (it.isUser ? ' is-user-card' : '') + '" data-ln-lcard="' + idx + '">' +
-        '<div class="ln-card-img" data-ln-limg="' + idx + '"></div>' +
-        '<div class="ln-card-title">' + escHtml(itemTitle(it)) + '</div>' +
-        '<div class="ln-card-artist">' + escHtml(itemArtist(it)) + '</div>' +
-        '<div class="ln-card-meta">' + escHtml(meta) + '</div></button>';
+    grid.innerHTML = filtered.map(function (it, fIdx) {
+      var src = itemSrcUrl(it);
+      var title = itemTitle(it);
+      var artistLine = it.isUser ? (itemArtist(it) + ' · ' + it.dateShort) : (itemArtist(it) + ' (' + it.year + ')');
+      var sourceLine = it.isUser ? L('Tranh của tôi · Lưu cục bộ', 'My Drawing · Local') : it.source;
+      var altTxt = title + ' — ' + artistLine;
+      return '<button type="button" class="ln-card' + (it.isUser ? ' is-user-card' : '') + '" data-ln-lcard="' + fIdx + '">' +
+        '<div class="ln-card-frame"><img src="' + escHtml(src) + '" loading="lazy" alt="' + escHtml(altTxt) + '" class="ln-card-photo"></div>' +
+        '<div class="ln-card-title">' + escHtml(title) + '</div>' +
+        '<div class="ln-card-artist">' + escHtml(artistLine) + '</div>' +
+        '<div class="ln-card-source">' + escHtml(sourceLine) + '</div></button>';
     }).join('');
-
-    var imgs = grid.querySelectorAll('[data-ln-limg]');
-    for (var i = 0; i < imgs.length; i++) {
-      var itemRef = allItems[+imgs[i].getAttribute('data-ln-limg')];
-      registerDomCrop(imgs[i], itemRef);
-    }
-    W.requestAnimationFrame(refreshAllDomCrops);
   }
 
   function findItemById(id) {
@@ -16340,20 +16550,15 @@
   }
 
   function drawItemArtworkToCtx(ctx, it, dx, dy, dw, dh) {
-    if (it.isUser) {
-      if (it.domCv) {
-        ctx.drawImage(it.domCv, dx, dy, dw, dh);
-        return true;
-      }
-      if (it.rawImg) {
-        var tmpCv = buildArchivalCardCanvas(it.rawImg, 568, 764);
-        it.domCv = tmpCv;
-        ctx.drawImage(tmpCv, dx, dy, dw, dh);
-        return true;
-      }
+    if (!it) return false;
+    if (it.domCv) {
+      ctx.drawImage(it.domCv, dx, dy, dw, dh);
+      return true;
     }
-    if (sheetImg && it.crop) {
-      ctx.drawImage(sheetImg, it.crop.x, it.crop.y, it.crop.w, it.crop.h, dx, dy, dw, dh);
+    if (it.rawImg) {
+      var tmpCv = buildArchivalCardCanvas(it.rawImg, 568, 764);
+      it.domCv = tmpCv;
+      ctx.drawImage(tmpCv, dx, dy, dw, dh);
       return true;
     }
     return false;
@@ -16646,10 +16851,10 @@
     }).then(function (decoded) {
       userItems = decoded.filter(Boolean);
       allItems = userItems.concat(curatedItems);
-      if (userItems.length >= 9) {
+      if (userItems.length >= 8) {
         wallItems = userItems.slice();
       } else {
-        wallItems = userItems.concat(curatedItems.slice(0, 9 - userItems.length));
+        wallItems = userItems.concat(curatedItems.slice(0, 8 - userItems.length));
       }
       assignSlotsForOpeningView();
       clearLabelCache();
@@ -16673,8 +16878,8 @@
     }
     if (!engineAsyncStarted) {
       engineAsyncStarted = true;
-      loadSheetImageAsync().then(function () {
-        if (glOk && sheetImg) uploadSheetTexture();
+      loadCuratedImagesAsync().then(function () {
+        if (glOk) uploadCuratedTextures();
         refreshAllDomCrops();
       });
       if (D.fonts && D.fonts.load) {
@@ -16718,7 +16923,7 @@
           userTexMap[uit.id] = createPotTexture(uit.potCv, false, true);
         }
       }
-      if (sheetImg) uploadSheetTexture();
+      uploadCuratedTextures();
       rebuildPrintAndLabelBuffers();
       renderHallFrame(performance.now());
     }
@@ -16750,6 +16955,7 @@
     hallOpen = false;
     detailTimers.forEach(clearTimeout);
     detailTimers = [];
+    closeLightbox();
     openDrawer(false);
     pillEl.classList.remove('is-on');
     flyerEl.style.display = 'none';
@@ -17001,9 +17207,7 @@
     var listCard = e.target.closest('[data-ln-lcard]');
     if (listCard) {
       var lIdx = +listCard.getAttribute('data-ln-lcard');
-      var lImg = listCard.querySelector('.ln-card-img');
-      var lRect = lImg ? lImg.getBoundingClientRect() : null;
-      openPrintPage(allItems[lIdx], lRect);
+      openLightbox(lastFilteredList.length ? lastFilteredList : allItems, lIdx);
       return;
     }
 
@@ -17061,6 +17265,29 @@
     renderListView();
   });
 
+  D.getElementById('ln-art-box').addEventListener('click', function () {
+    openLightbox(allItems, curDetailIdx);
+  });
+  if (lbEl) {
+    lbEl.addEventListener('click', function (e) {
+      if (e.target === lbEl) closeLightbox();
+    });
+  }
+  var lbCloseBtn = D.getElementById('ln-lb-close');
+  if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+  var lbPrevBtn = D.getElementById('ln-lb-prev');
+  if (lbPrevBtn) lbPrevBtn.addEventListener('click', function () { stepLightbox(-1); });
+  var lbNextBtn = D.getElementById('ln-lb-next');
+  if (lbNextBtn) lbNextBtn.addEventListener('click', function () { stepLightbox(1); });
+  var lbDetailBtn = D.getElementById('ln-lb-detail');
+  if (lbDetailBtn) {
+    lbDetailBtn.addEventListener('click', function () {
+      var it = lbItems[lbIdx] || allItems[curDetailIdx];
+      closeLightbox();
+      if (it) openPrintPage(it, null);
+    });
+  }
+
   D.getElementById('ln-view-room-btn').addEventListener('click', function () {
     returnToRoomOnLastItem();
   });
@@ -17115,6 +17342,23 @@
   });
 
   D.getElementById('ln-checkout-btn').addEventListener('click', exportCollectionContactSheet);
+
+  D.addEventListener('keydown', function (e) {
+    if (!lbEl || !lbEl.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      stepLightbox(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      stepLightbox(1);
+    }
+  }, true);
 
   D.addEventListener('keydown', function (e) {
     if (!hallOpen || R.getAttribute('data-hall-pin') === '1') return;
@@ -17172,7 +17416,7 @@
   function prewarmHall() {
     if (prewarmed) return;
     prewarmed = true;
-    loadSheetImageAsync();
+    loadCuratedImagesAsync();
     refreshGalleryData();
   }
   if (W.requestIdleCallback) {
