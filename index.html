@@ -1789,6 +1789,48 @@
       border: 1px solid var(--iuh-pill-border) !important;
       color: var(--iuh-text-sec) !important;
     }
+    #mx-body button[data-act="chal"]:not(.bg-emerald-600),
+    #mx-body button.bg-emerald-600:not([data-act="chal"]),
+    #mx-body button.bg-teal-600,
+    #mx-body button.bg-teal-700 {
+      background-color: var(--iuh-cta-bg) !important;
+      border: 1px solid var(--iuh-cta-bg) !important;
+      color: var(--iuh-cta-fg) !important;
+      border-radius: 9999px !important;
+      font-weight: 600 !important;
+    }
+    #mx-body button[data-act="chal"].bg-emerald-600 {
+      background-color: var(--iuh-surface-alt) !important;
+      border: 1px solid var(--iuh-cta-bg) !important;
+      color: var(--iuh-cta-bg) !important;
+      border-radius: 9999px !important;
+      font-weight: 600 !important;
+    }
+    #mx-body button:not([data-act^="copy:"]):not([data-act="chal"]):not(.bg-emerald-600):not(.bg-teal-600):not(.bg-teal-700):not([data-act="bg:clear"]):not(#mx-bg-opt-default):not(#mx-bg-opt-upload) {
+      background-color: var(--iuh-surface-alt) !important;
+      border: 1px solid var(--iuh-pill-border) !important;
+      color: var(--iuh-text) !important;
+      border-radius: 9999px !important;
+    }
+    #mx-body button:not([data-act^="copy:"]):not([data-act="chal"]):not(.bg-emerald-600):not(.bg-teal-600):not(.bg-teal-700):not([data-act="bg:clear"]):not(#mx-bg-opt-default):not(#mx-bg-opt-upload):hover {
+      background-color: var(--iuh-surface-hover) !important;
+      border-color: var(--iuh-border-strong) !important;
+    }
+    #mx-body :is(.bg-emerald-50, .dark\:bg-emerald-950, .bg-slate-50, .dark\:bg-slate-800, .bg-slate-100, .bg-white):not(button):not([data-act^="copy:"]) {
+      background-color: var(--iuh-surface-alt) !important;
+      border-color: var(--iuh-pill-border) !important;
+      color: var(--iuh-text) !important;
+    }
+    #mx-body input:not([type="range"]):not([type="checkbox"]),
+    #mx-body textarea,
+    #mx-body select {
+      background-color: var(--iuh-input-bg) !important;
+      border-color: var(--iuh-pill-border) !important;
+      color: var(--iuh-text) !important;
+    }
+    #mx-body .bg-emerald-500 {
+      background-color: var(--iuh-cta-bg) !important;
+    }
     #mx-modal button[data-act="close"],
     .mx2-modal .mx2-x,
     #btn-ai-result-x,
@@ -1876,18 +1918,24 @@
       background-color: var(--iuh-surface-hover) !important;
     }
     #calm-menu-panel [data-calm-row] > button {
-      width: 30px !important;
-      height: 30px !important;
-      min-width: 30px !important;
-      min-height: 30px !important;
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+      min-height: 38px !important;
+      padding: 0 !important;
       background-color: var(--iuh-surface-alt) !important;
       border: 1px solid var(--iuh-pill-border) !important;
-      color: var(--iuh-blue) !important;
+      color: var(--iuh-text) !important;
       border-radius: 9999px !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      font-weight: 600 !important;
+      font-size: 0.9rem !important;
+      font-weight: 700 !important;
+    }
+    #calm-menu-panel [data-calm-row] > button svg {
+      width: 20px !important;
+      height: 20px !important;
     }
 
     #music-preset-lofi,
