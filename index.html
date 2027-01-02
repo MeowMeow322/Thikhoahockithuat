@@ -316,9 +316,19 @@
       background-color: rgba(14, 14, 14, 0.82) !important;
     }
     html:has(#mx2-studio:not(.hidden)) body > header,
-    html:has(#mx2-studio:not(.hidden)) body > main,
-    html:has(#mx2-studio:not(.hidden)) body > footer {
+    html:has(#mx2-studio:not(.hidden)) body > main {
       visibility: hidden !important;
+    }
+    #mx2-studio:not(.hidden) {
+      bottom: 38px !important;
+    }
+    html:has(#mx2-studio:not(.hidden)) body > footer {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      z-index: 75 !important;
+      visibility: visible !important;
     }
 
     #aurevon-intro {
@@ -1006,7 +1016,7 @@
       color: #f5efe2 !important;
     }
 
-    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a="open:prompt"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button) {
+    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a^="open:"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button) {
       background-color: var(--iuh-cta-bg) !important;
       background-image: none !important;
       border: 1px solid var(--iuh-cta-bg) !important;
@@ -1016,10 +1026,10 @@
       box-shadow: none !important;
       transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a="open:prompt"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button, #ai-send, #aid-send) * {
+    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a^="open:"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button, #ai-send, #aid-send) * {
       color: inherit !important;
     }
-    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a="open:prompt"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button):hover:not(:disabled) {
+    :is(#btn-start-dass, #btn-rec-start, #btn-finish, #btn-ai-result-done, #ai-mandala-btn, #music-url-play, #btn-change-pattern, #btn-add-custom-color, #btn-ai-starter-gen, #btn-upload-image, #ml-play, #ml-ai-gen, #mx2-studio [data-st="done"], #mx2-studio [data-st="start"], #screen-ai [data-a="new"], #ai-side-panel [data-a="dnew"], #dass-tab-today [data-a^="open:"], #dass-tab-today [data-a="plan"], #dass-tab-today [data-a="grounding"], #dass-tab-today [data-a="cbt-open"], #dass-tab-progress [data-a="journey"], #dass-tab-progress [data-a="prog"], #dass-tab-progress [data-a="sci"], #mx-body button.bg-emerald-600, #mx-body button.bg-teal-600, #mx-body button.bg-teal-700, .mx2-modal button.bg-teal-600, #tour-next, #rest-toast button):hover:not(:disabled) {
       background-color: var(--iuh-cta-hover) !important;
       border-color: var(--iuh-cta-hover) !important;
       transform: translateY(-1px);
@@ -1833,8 +1843,9 @@
     }
     @media (min-width: 768px) {
       #mx2-plan > div,
-      #mx2-grounding > div {
-        max-width: min(94vw, 64rem) !important;
+      #mx2-grounding > div,
+      #mx2-sci > div {
+        max-width: min(94vw, 66rem) !important;
         width: 100% !important;
       }
     }
@@ -11875,11 +11886,14 @@
   var sciM = modal('mx2-sci', 66);
   function renderSci() {
     var sec = function (t, ps, refs) {
-      return '<h4 class="font-bold text-sm text-teal-900 dark:text-teal-200 mt-4 mb-1">' + t + '</h4>' + ps.map(function (p) { return '<p class="text-xs leading-relaxed mb-1.5">' + p + '</p>'; }).join('') +
-        '<ul class="text-[11px] text-slate-500 dark:text-slate-400 list-disc pl-4 space-y-0.5">' + refs.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>';
+      return '<div class="p-3 rounded-2xl border flex flex-col" style="background:var(--iuh-surface-alt);border-color:var(--iuh-pill-border)">' +
+        '<h4 class="font-bold text-xs mb-1" style="color:var(--iuh-text)">' + t + '</h4>' +
+        ps.map(function (p) { return '<p class="text-[11px] leading-relaxed mb-1.5" style="color:var(--iuh-text-sec)">' + p + '</p>'; }).join('') +
+        '<ul class="text-[10px] leading-snug text-slate-500 dark:text-slate-400 list-disc pl-3.5 space-y-0.5 mt-auto">' + refs.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>';
     };
     mb(sciM).innerHTML = '<h3 class="' + H3 + '">' + T('Cơ sở khoa học', 'Scientific background') + '</h3>' +
-      '<p class="text-xs text-slate-500 dark:text-slate-400">' + T('Các hoạt động trong trang này dựa trên những hướng nghiên cứu dưới đây. Đây là tóm tắt ngắn, bạn nên đọc bài gốc khi trích dẫn.', 'The activities here draw on the lines of research below. These are short summaries; please read the original papers before citing them.') + '</p>' +
+      '<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">' + T('Các hoạt động trong trang này dựa trên những hướng nghiên cứu dưới đây. Đây là tóm tắt ngắn, bạn nên đọc bài gốc khi trích dẫn.', 'The activities here draw on the lines of research below. These are short summaries; please read the original papers before citing them.') + '</p>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
       sec(T('Thang tự đánh giá DASS', 'The DASS self-report scale'), [T('DASS đo mức độ trầm cảm, lo âu và căng thẳng trong tuần qua. Bản DASS-21 có số liệu chuẩn và độ tin cậy tốt trên mẫu không lâm sàng, và đã được kiểm định tại Việt Nam. Đây là công cụ sàng lọc, không thay cho chẩn đoán.', 'The DASS measures depression, anxiety and stress over the past week. DASS-21 has good normative data and reliability in non-clinical samples and has been validated in Vietnam. It is a screening tool, not a diagnosis.')],
         ['Lovibond, S. H., &amp; Lovibond, P. F. (1995). <i>Manual for the Depression Anxiety Stress Scales</i> (2nd ed.). Psychology Foundation of Australia.', 'Henry, J. D., &amp; Crawford, J. R. (2005). The short-form version of the DASS-21. <i>British Journal of Clinical Psychology, 44</i>(2), 227–239.', 'Tran, T. D., Tran, T., &amp; Fisher, J. (2013). Validation of the DASS-21 in northern Vietnamese women. <i>BMC Psychiatry, 13</i>, 24.']) +
       sec(T('Vẽ và tô màu để giảm căng thẳng', 'Drawing and coloring to ease stress'), [T('Một nghiên cứu nhỏ cho thấy 45 phút tạo hình nghệ thuật làm giảm cortisol (hormone căng thẳng) ở phần lớn người tham gia. Nghiên cứu về tô mandala ghi nhận giảm lo âu ngắn hạn ở sinh viên; cần thêm nghiên cứu lớn hơn.', 'A small study found that 45 minutes of art making lowered cortisol (a stress hormone) in most participants. Studies of mandala coloring report short-term anxiety reduction in students; larger studies are still needed.')],
@@ -11894,9 +11908,11 @@
         [T('Một đường nét ngẫu nhiên ban đầu giúp phá vỡ nỗi ngại trang giấy trắng và khơi gợi tưởng tượng tự do. Việc viết/vẽ điều lo âu rồi quan sát nó tan đi giúp giảm mức độ ám ảnh nhận thức ngắn hạn.', 'An initial random curve eases blank-canvas anxiety and invites playful imagination. Visually dissolving written or drawn worries can reduce their immediate cognitive weight.')],
         ['Winnicott, D. W. (1971). <i>Therapeutic Consultations in Child Psychiatry</i>. Hogarth Press.',
          'Briñol, P., Gascó, M., Petty, R. E., &amp; Horcajo, J. (2012). Treating thoughts as material objects can increase or decrease their impact on evaluation. <i>Psychological Science</i>, 24(1), 41–47.']) +
-      '<h4 class="font-bold text-sm text-rose-700 dark:text-rose-300 mt-4 mb-1">' + T('Giới hạn cần biết', 'Limits to keep in mind') + '</h4>' +
-      '<ul class="text-xs leading-relaxed list-disc pl-4 space-y-1"><li>' + T('Nhiều nghiên cứu về vẽ và tô màu có quy mô nhỏ và đo hiệu quả ngắn hạn.', 'Many studies on drawing and coloring are small and measure short-term effects.') + '</li><li>' + T('Trang web hỗ trợ thư giãn và tự nhìn lại, không phải điều trị và không thay cho chuyên gia tâm lý.', 'This site supports relaxation and self-reflection; it is not treatment and does not replace a mental health professional.') + '</li><li>' + T('Các chỉ số như "mức độ gắn kết" hay "phong cách" là ước tính từ thao tác vẽ, không phải đánh giá tâm lý.', 'Indicators such as "engagement" or "style" are estimates from drawing actions, not psychological assessments.') + '</li><li>' + T('AI chỉ đặt câu hỏi gợi mở, không diễn giải bức vẽ.', 'The AI only asks open questions and does not interpret drawings.') + '</li></ul>' +
-      '<button type="button" data-a="x" class="' + PRI + ' w-full mt-5">' + T('Đóng', 'Close') + '</button>';
+      '</div>' +
+      '<div class="mt-2.5 p-3 rounded-2xl border" style="background:var(--iuh-surface-alt);border-color:var(--iuh-pill-border)">' +
+      '<h4 class="font-bold text-xs text-rose-400 mb-1">' + T('Giới hạn cần biết', 'Limits to keep in mind') + '</h4>' +
+      '<ul class="text-[11px] leading-snug list-disc pl-4 grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-0.5" style="color:var(--iuh-text-sec)"><li>' + T('Nhiều nghiên cứu về vẽ và tô màu có quy mô nhỏ và đo hiệu quả ngắn hạn.', 'Many studies on drawing and coloring are small and measure short-term effects.') + '</li><li>' + T('Trang web hỗ trợ thư giãn và tự nhìn lại, không phải điều trị và không thay cho chuyên gia tâm lý.', 'This site supports relaxation and self-reflection; it is not treatment and does not replace a mental health professional.') + '</li><li>' + T('Các chỉ số như "mức độ gắn kết" hay "phong cách" là ước tính từ thao tác vẽ, không phải đánh giá tâm lý.', 'Indicators such as "engagement" or "style" are estimates from drawing actions, not psychological assessments.') + '</li><li>' + T('AI chỉ đặt câu hỏi gợi mở, không diễn giải bức vẽ.', 'The AI only asks open questions and does not interpret drawings.') + '</li></ul></div>' +
+      '<div class="flex justify-end mt-3"><button type="button" data-a="x" class="' + PRI + ' px-6">' + T('Đóng', 'Close') + '</button></div>';
   }
   sciM.addEventListener('click', function (e) { if (e.target.closest('[data-a=x]')) hideM(sciM); });
   function openSci() { renderSci(); showM(sciM); }
